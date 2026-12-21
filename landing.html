@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#39a7c4">
+<title>NARE PEDIA | Platform Layanan Digital</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#fff;color:#17233b}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+
+:root{
+--blue:#168eb5;
+--cyan:#36bfd0;
+--dark:#101d3d;
+--muted:#718096;
+}
+
+/* HEADER */
+.ref-navbar{
+position:fixed;top:0;left:0;width:100%;z-index:1001;
+padding:13px 7%;min-height:78px;
+display:flex;align-items:center;justify-content:space-between;
+background:transparent;border-bottom:1px solid transparent;
+transition:.3s;
+}
+.ref-navbar.scrolled{
+background:#ffffffed;
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+border-bottom-color:#e8f0f3;
+box-shadow:0 5px 22px #102b3d12;
+}
+.ref-brand img{width:145px;height:55px;object-fit:contain;display:block}
+.ref-nav-links{display:flex;align-items:center;gap:30px}
+.ref-nav-links a{font-size:13px;font-weight:600;color:white;transition:.3s}
+.ref-nav-links a:hover{opacity:.7}
+.ref-navbar.scrolled .ref-nav-links a{color:#19394a}
+.ref-nav-actions{display:flex;gap:10px}
+.ref-btn{
+border:0;padding:12px 23px;border-radius:50px;
+font-size:13px;font-weight:700;display:inline-flex;
+align-items:center;justify-content:center;gap:8px;transition:.3s;
+}
+.ref-btn:hover{transform:translateY(-3px)}
+.ref-btn-white{background:white;color:#168eb5}
+.ref-btn-outline{background:transparent;border:1px solid #ffffffb8;color:white}
+.ref-btn-primary{
+background:linear-gradient(120deg,#168eb5,#36bfd0);
+color:white;box-shadow:0 8px 22px #168eb533;
+}
+.ref-navbar.scrolled .ref-btn-white{background:#168eb5;color:white}
+.ref-navbar.scrolled .ref-btn-outline{border-color:#168eb5;color:#168eb5}
+.ref-menu{
+display:none;border:1px solid #ffffff66;background:#ffffff16;
+color:white;border-radius:10px;padding:9px 12px;font-size:20px;line-height:1;
+}
+.ref-navbar.scrolled .ref-menu{color:#168eb5;border-color:#168eb544;background:#168eb50d}
+
+/* MOBILE MENU */
+.ref-nav-links.ref-nav-popup{
+display:flex;position:absolute;top:calc(100% + 10px);
+right:5%;left:auto;width:240px;height:auto;padding:10px;
+flex-direction:column;align-items:stretch;gap:2px;
+background:white;border:1px solid #e6eff2;border-radius:16px;
+box-shadow:0 15px 45px #102b3d20;opacity:0;visibility:hidden;
+transform:translateY(-8px) scale(.98);transform-origin:top right;
+transition:.22s ease;z-index:1002;
+}
+.ref-nav-links.ref-nav-popup.ref-nav-open{
+opacity:1;visibility:visible;transform:translateY(0) scale(1);
+}
+.ref-nav-links.ref-nav-popup a{
+color:#19394a;padding:13px 14px;border-radius:9px;font-size:13px;
+}
+.ref-nav-links.ref-nav-popup a:hover{background:#edf9fb;color:var(--blue);opacity:1}
+
+/* HEADER HALAMAN DALAM */
+body.auth-mode .ref-navbar{
+background:#ffffffed;
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+border-bottom:1px solid #e8f0f3;
+box-shadow:0 5px 22px #102b3d12;
+}
+body.auth-mode .ref-nav-links{display:flex}
+body.auth-mode .ref-nav-links a{color:#19394a}
+body.auth-mode .ref-nav-actions .ref-btn-white{background:white;color:#168eb5}
+body.auth-mode .ref-nav-actions .ref-btn-outline{background:transparent;border:1px solid #168eb5;color:#168eb5}
+body.auth-mode .ref-menu{display:none}
+
+/* HERO */
+.ref-home{background:white;color:#17233b}
+.ref-hero{
+min-height:650px;height:680px;max-height:850px;
+background:linear-gradient(120deg,#39a7c4,#43b7c7 55%,#2799bc);
+position:relative;overflow:hidden;display:flex;align-items:center;
+padding:125px 8% 120px;color:white;
+}
+.ref-hero-content{width:55%;max-width:650px;position:relative;z-index:5;animation:slide .9s ease both}
+.ref-hero-label{font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px;opacity:.9}
+.ref-hero h1{
+font-size:clamp(34px,4.2vw,55px);line-height:1.15;
+font-weight:800;letter-spacing:-2px;margin:0 0 20px;color:white;
+}
+.ref-hero-content>p{max-width:570px;font-size:14px;line-height:1.9;color:#ffffffe6;margin:0}
+.ref-hero-buttons{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.ref-hero-visual{
+position:absolute;right:7%;top:50%;transform:translateY(-50%);
+width:39%;max-width:460px;z-index:4;animation:float 5s ease-in-out infinite;
+}
+.ref-hero-visual img{width:100%;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 25px 35px #0d4b6e33)}
+
+/* WAVE */
+.ref-wave{position:absolute;bottom:-2px;left:0;width:100%;height:125px;overflow:hidden;line-height:0;z-index:6}
+.ref-wave svg{width:200%;height:100%;animation:wave 12s linear infinite}
+.ref-wave-back{bottom:13px;opacity:.55}
+.ref-wave-back svg{animation-duration:17s}
+
+/* STATS */
+.ref-stats{
+position:relative;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);
+gap:18px;max-width:850px;margin:-20px auto 0;padding:0 20px;
+}
+.ref-stats article{
+background:white;border-radius:18px;padding:25px 15px;text-align:center;
+box-shadow:0 8px 25px #1432501a;border:1px solid #f1f5f9;transition:.35s;
+}
+.ref-stats article:hover{transform:translateY(-9px);box-shadow:0 15px 35px #14325024}
+.ref-stats h2{color:#168eb5;font-size:27px;font-weight:800;margin:0 0 8px}
+.ref-stats p{color:#718096;font-size:12px;margin:0}
+
+/* SECTION */
+.ref-section{padding:100px 8%}
+.ref-section-heading{text-align:center;margin-bottom:50px}
+.ref-section-heading>span{color:#35bfd0;font-size:12px;letter-spacing:2px;font-weight:800}
+.ref-section-heading h2{font-size:34px;margin:12px 0 0;letter-spacing:-1px;color:#17233b}
+.ref-section-heading p{color:#718096;font-size:14px;margin:12px 0 0;line-height:1.8}
+
+/* ABOUT */
+.ref-about{background:#f5fbfd}
+.ref-about-content{
+max-width:1100px;margin:auto;display:grid;
+grid-template-columns:.8fr 1.2fr;align-items:center;gap:70px;
+}
+.ref-about-logo{
+background:white;padding:30px;border-radius:28px;
+box-shadow:0 15px 45px #1432500f;display:grid;place-items:center;min-height:280px;
+}
+.ref-about-logo img{width:100%;max-width:340px;height:auto;object-fit:contain}
+.ref-about-text h2{font-size:31px;margin:0 0 20px;color:#17233b}
+.ref-about-text p{font-size:14px;line-height:2;color:#718096;margin:0 0 18px}
+
+/* WHY */
+.why-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{
+position:relative;overflow:hidden;min-height:230px;padding:35px 30px;
+border-radius:22px;color:white;background:linear-gradient(120deg,#168eb5,#42becb);
+box-shadow:0 12px 30px #168eb526;transition:.35s ease;
+}
+.why-card h3{font-size:19px;font-weight:800;line-height:1.4;margin:0 0 15px;color:white}
+.why-card p{font-size:13px;line-height:1.9;color:#ffffffeb;margin:0}
+.why-card:hover{transform:translateY(-7px);box-shadow:0 18px 38px #168eb536}
+
+/* FAQ */
+.ref-faq{max-width:900px;margin:auto}
+.faq-item{
+background:white;border:1px solid #e7eff2;border-radius:15px;
+margin-bottom:13px;padding:0 23px;transition:.3s ease;
+box-shadow:0 5px 18px #14325006;
+}
+.faq-item:hover{border-color:#b9e4ec;box-shadow:0 8px 24px #168eb50d}
+.faq-item.active{border-color:#a9dfe8;background:#f8fdfe;box-shadow:0 8px 24px #168eb510}
+.faq-question{
+width:100%;border:0;background:none;text-align:left;display:flex;
+justify-content:space-between;align-items:center;gap:20px;
+color:#19394a;font-weight:750;font-size:14px;padding:22px 0;
+}
+.faq-question-text{line-height:1.6}
+.faq-icon{
+width:34px;height:34px;flex-shrink:0;border-radius:50%;
+display:grid;place-items:center;background:#eaf8fb;color:#168eb5;transition:.3s ease;
+}
+.faq-icon svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:.3s ease}
+.faq-item.active .faq-icon{background:linear-gradient(120deg,#168eb5,#36bfd0);color:white;transform:rotate(180deg)}
+.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq-answer-inner{overflow:hidden;color:#71858e;font-size:12px;line-height:1.9}
+.faq-item.active .faq-answer{grid-template-rows:1fr}
+.faq-item.active .faq-answer-inner{padding:0 48px 21px 0}
+
+/* TESTIMONIAL */
+.ref-testimonials{overflow:hidden}
+.testimonial-track{display:flex;gap:18px;width:max-content;animation:marquee 35s linear infinite}
+.testimonial-row{overflow:hidden;margin-bottom:18px}
+.testimonial-row.reverse .testimonial-track{animation-direction:reverse}
+.testimonial-card{
+width:290px;min-height:155px;border:1px solid #e8eff3;
+border-radius:17px;padding:23px;background:white;box-shadow:0 8px 25px #14325009;
+}
+.testimonial-card strong{font-size:13px;color:#19394a}
+.testimonial-stars{color:#ffb83e;margin:12px 0;font-size:14px;letter-spacing:2px}
+.testimonial-card p{font-size:12px;line-height:1.8;color:#718096;margin:0}
+
+/* CTA */
+.ref-cta{
+margin:70px auto;max-width:1100px;border-radius:30px;
+background:linear-gradient(120deg,#168eb5,#42becb);color:white;
+padding:60px 35px;text-align:center;position:relative;overflow:hidden;
+}
+.ref-cta h2{font-size:32px;margin:0 0 15px;color:white}
+.ref-cta p{font-size:14px;line-height:1.8;opacity:.9;margin:0 0 25px;color:white}
+.ref-cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* HALAMAN INFORMASI - DESAIN SAMA DENGAN LOGIN */
+.page-view{display:none;min-height:70vh}
+.page-view.active{display:block}
+
+.info-page{
+min-height:100vh;
+padding:125px 18px 80px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(120deg,#39a7c4,#43b7c7 55%,#2799bc);
+position:relative;
+overflow:hidden;
+}
+
+.info-page-inner{
+position:relative;
+z-index:2;
+width:100%;
+max-width:850px;
+margin:auto;
+padding:42px;
+background:#fff;
+border-radius:25px;
+box-shadow:0 25px 80px #104d6233;
+}
+
+.info-hero{
+text-align:center;
+margin-bottom:35px;
+}
+
+.info-hero h1{
+color:#19394a;
+font-size:30px;
+font-weight:800;
+margin:0 0 10px;
+letter-spacing:-1px;
+}
+
+.info-hero p{
+color:#81949b;
+font-size:13px;
+line-height:1.8;
+margin:0;
+}
+
+.info-document{
+background:transparent;
+border:0;
+border-radius:0;
+padding:0;
+box-shadow:none;
+}
+
+.info-document h2{
+color:#19394a;
+font-size:17px;
+font-weight:800;
+margin:30px 0 13px;
+}
+
+.info-document h2:first-child{margin-top:0}
+
+.info-document p{
+color:#637587;
+font-size:13px;
+line-height:1.9;
+margin:0 0 13px;
+}
+
+.info-document ul{
+padding-left:22px;
+margin:10px 0 17px;
+}
+
+.info-document li{
+color:#637587;
+font-size:13px;
+line-height:1.9;
+margin-bottom:7px;
+}
+
+.info-document strong{color:#19394a}
+.info-document a{color:var(--blue);font-weight:700}
+.info-document a:hover{text-decoration:underline}
+
+.info-contact{
+margin-top:30px;
+padding:20px 23px;
+background:#effafe;
+border:1px solid #d9f0f6;
+border-radius:13px;
+}
+
+.info-contact p{margin:0}
+.info-contact a{color:var(--blue);font-weight:800}
+
+.info-note{
+padding:16px 19px;
+margin:20px 0;
+border-left:3px solid var(--cyan);
+background:#f3fbfd;
+border-radius:0 10px 10px 0;
+}
+
+.info-note p{margin:0}
+
+.info-steps{counter-reset:step;list-style:none;padding:0!important}
+.info-steps li{
+position:relative;
+padding:4px 0 15px 45px;
+margin-bottom:10px;
+}
+
+.info-steps li:before{
+counter-increment:step;
+content:counter(step);
+position:absolute;
+left:0;
+top:0;
+width:30px;
+height:30px;
+display:grid;
+place-items:center;
+border-radius:50%;
+background:#e9f8fb;
+color:var(--blue);
+font-weight:800;
+font-size:12px;
+}
+
+/* AUTH */
+.auth-wrap{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:125px 18px 80px;
+background:linear-gradient(120deg,#39a7c4,#43b7c7 55%,#2799bc);
+position:relative;
+overflow:hidden;
+}
+
+.auth-card{
+position:relative;
+z-index:2;
+width:100%;
+max-width:460px;
+padding:40px;
+background:white;
+border-radius:25px;
+box-shadow:0 25px 80px #104d6233;
+}
+
+.auth-logo{display:block;width:150px;height:65px;object-fit:contain;margin:0 auto 22px}
+.auth-card h1{text-align:center;color:#19394a;font-size:27px;font-weight:800;margin:0 0 8px}
+.auth-desc{text-align:center;margin:0 0 28px;font-size:13px;line-height:1.7;color:#81949b}
+.auth-field{margin-bottom:17px}
+.auth-field label{display:block;color:#38545e;font-size:12px;font-weight:700;margin-bottom:8px}
+.auth-input-wrap{position:relative}
+.auth-field input{
+width:100%;height:49px;border:1px solid #dce9ec;border-radius:10px;
+padding:0 14px;outline:none;color:#19394a;background:#fbfefe;font-size:13px;transition:.2s;
+}
+.auth-field input:focus{border-color:#36a8bf;box-shadow:0 0 0 3px #36a8bf19;background:white}
+.auth-input-wrap input{padding-right:50px}
+.password-toggle{
+position:absolute;right:7px;top:50%;transform:translateY(-50%);
+width:36px;height:36px;border:0;background:transparent;color:#82969d;
+display:grid;place-items:center;border-radius:8px;
+}
+.password-toggle:hover{background:#edf9fb;color:var(--blue)}
+.password-toggle svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.auth-submit{
+width:100%;height:49px;border:0;border-radius:50px;
+background:linear-gradient(120deg,#168eb5,#36bfd0);
+color:white;font-size:13px;font-weight:800;margin-top:8px;
+box-shadow:0 8px 22px #168eb533;transition:.3s;
+}
+.auth-submit:hover{transform:translateY(-3px);box-shadow:0 12px 25px #168eb544}
+.auth-divider{display:flex;align-items:center;gap:13px;margin:23px 0;color:#a0adb2;font-size:11px;font-weight:600}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:#e7eff2;flex:1}
+.google-btn{
+width:100%;height:47px;display:flex;align-items:center;justify-content:center;gap:11px;
+border:1px solid #dce9ec;border-radius:50px;background:white;color:#38545e;
+font-size:12px;font-weight:700;transition:.25s;
+}
+.google-btn:hover{background:#f7fcfd;border-color:#9dd7e1;transform:translateY(-2px)}
+.google-btn img{width:19px;height:19px;object-fit:contain}
+.auth-links{display:flex;justify-content:flex-start;gap:10px;margin-top:20px;font-size:12px;color:var(--blue)}
+.auth-links a:hover{text-decoration:underline}
+.auth-bottom{text-align:center;margin:25px 0 0;font-size:12px;color:#81949b}
+.auth-bottom a{color:var(--blue);font-weight:800}
+.auth-back{display:block;text-align:center;margin-top:22px;color:#80949b;font-size:12px}
+.auth-back:hover{color:var(--blue)}
+.auth-message{display:none;padding:11px 13px;margin-bottom:17px;border-radius:9px;font-size:12px;line-height:1.6}
+.auth-message.error{display:block;background:#fff2f2;color:#c0392b;border:1px solid #f5d1d1}
+.auth-message.success{display:block;background:#effbf5;color:#188653;border:1px solid #ccebd9}
+.password-hint{font-size:10px;color:#91a0a5;margin-top:7px;line-height:1.5}
+body.auth-mode .ref-footer{margin-top:0}
+
+/* FOOTER */
+.ref-footer{background:#101d3d;color:white;padding:70px 8% 0;margin-top:80px}
+.ref-footer-container{
+max-width:1250px;margin:auto;display:grid;
+grid-template-columns:1.5fr repeat(4,minmax(0,1fr));
+gap:25px;padding-bottom:50px;align-items:start;
+}
+.ref-footer-brand{max-width:290px}
+.ref-footer-brand img{width:155px;height:65px;object-fit:contain;object-position:left center;margin-bottom:17px}
+.ref-footer-brand p{color:#b5c1d8;font-size:12px;line-height:1.9;margin:0 0 18px}
+.ref-footer-inline-link{
+color:#42c5d5;font-weight:700;text-decoration:underline;
+text-decoration-color:#42c5d580;text-underline-offset:3px;
+}
+.ref-footer-inline-link:hover{color:white}
+.ref-footer-location{color:#c5d0e3;font-size:12px;line-height:2}
+.ref-footer-column{min-width:0}
+.ref-footer-column h3{font-size:14px;font-weight:800;margin:0 0 22px;color:white}
+.ref-footer-column ul{list-style:none;padding:0;margin:0}
+.ref-footer-column li{margin-bottom:13px}
+.ref-footer-column a{color:#b5c1d8;font-size:12px;line-height:1.7;transition:.25s}
+.ref-footer-column a:hover{color:#42c5d5;padding-left:4px}
+.ref-footer-email-row{
+max-width:1250px;margin:auto;display:flex;justify-content:center;
+align-items:center;padding:24px 0;border-top:1px solid #ffffff1f;
+}
+.ref-footer-email{
+display:inline-flex;align-items:center;justify-content:center;
+padding:11px 22px;border:1px solid #ffffff30;border-radius:50px;
+background:#ffffff0a;color:#d8f6fb;font-size:12px;font-weight:600;
+letter-spacing:.2px;transition:.25s;
+}
+.ref-footer-email:hover{background:#168eb5;border-color:#36bfd0;color:white}
+.ref-footer-bottom{
+border-top:1px solid #ffffff1f;min-height:75px;
+display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.ref-footer-bottom p{color:#9eabc5;font-size:11px;margin:0}
+.ref-footer-legal{display:flex;justify-content:flex-end;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.ref-footer-legal a{color:#b5c1d8;font-size:11px;transition:.25s}
+.ref-footer-legal a:hover{color:#42c5d5}
+
+/* ANIMATION */
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 15px))}}
+@keyframes slide{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+.ref-footer-container{grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 20px}
+.ref-footer-brand{grid-column:1/-1;max-width:100%}
+}
+
+@media(max-width:850px){
+.ref-navbar{padding:10px 5%;min-height:68px}
+.ref-brand img{width:120px;height:48px}
+.ref-nav-links{display:none}
+.ref-menu{display:flex;align-items:center;justify-content:center;margin-left:12px}
+.ref-nav-links.ref-nav-popup{display:flex}
+.ref-nav-actions{margin-left:auto}
+.ref-nav-actions .ref-btn{padding:10px 15px;font-size:11px}
+
+body.auth-mode .ref-menu{display:flex}
+body.auth-mode .ref-nav-links:not(.ref-nav-popup){display:none}
+body.auth-mode .ref-nav-links.ref-nav-popup{display:flex}
+
+.ref-hero{min-height:700px;height:auto;padding:125px 7% 150px;display:block}
+.ref-hero-content{width:100%}
+.ref-hero h1{font-size:39px}
+.ref-hero-visual{position:relative;right:auto;top:auto;transform:none;width:75%;max-width:360px;margin:35px auto 0;animation:mobilefloat 5s ease-in-out infinite}
+.ref-wave{height:90px}
+.ref-stats{grid-template-columns:1fr;max-width:400px;margin-top:15px}
+.ref-about-content{grid-template-columns:1fr;gap:35px}
+.ref-section{padding:75px 6%}
+.why-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@keyframes mobilefloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+@media(max-width:600px){
+.why-grid{grid-template-columns:1fr;max-width:420px}
+.why-card{min-height:190px;padding:30px 25px}
+.faq-item{padding:0 16px}
+.faq-question{font-size:13px;gap:12px}
+.faq-icon{width:30px;height:30px}
+.faq-item.active .faq-answer-inner{padding:0 0 18px}
+
+.info-page{padding:100px 15px 55px}
+.info-page-inner{padding:29px 22px;border-radius:21px}
+.info-hero{margin-bottom:25px}
+.info-hero h1{font-size:25px}
+.info-hero p{font-size:12px}
+.info-document h2{font-size:16px}
+.info-document p,.info-document li{font-size:12px}
+.info-contact{padding:17px}
+.info-steps li{padding-left:40px}
+
+.ref-footer{padding:55px 7% 0;margin-top:55px}
+.ref-footer-container{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;padding-bottom:30px}
+.ref-footer-brand{grid-column:1/-1}
+.ref-footer-column h3{font-size:13px;margin-bottom:17px}
+.ref-footer-column a{font-size:11px}
+.ref-footer-email-row{padding:22px 0}
+.ref-footer-bottom{padding:22px 0;flex-direction:column;align-items:center;text-align:center;gap:17px}
+.ref-footer-legal{justify-content:center;gap:12px 16px}
+.ref-footer-legal a{font-size:10px}
+
+.auth-wrap{padding:105px 15px 55px}
+.auth-card{padding:29px 22px;border-radius:21px}
+.auth-card h1{font-size:24px}
+body.auth-mode .ref-navbar{padding:9px 5%;min-height:62px}
+body.auth-mode .ref-brand img{width:100px;height:43px}
+body.auth-mode .ref-nav-actions{gap:6px}
+body.auth-mode .ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
+}
+
+@media(max-width:520px){
+.ref-navbar{padding:9px 5%;min-height:62px}
+.ref-brand img{width:100px;height:43px}
+.ref-nav-actions{gap:6px}
+.ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
+.ref-menu{font-size:18px;padding:8px 10px}
+.ref-nav-links.ref-nav-popup{right:5%;width:220px}
+.ref-hero{padding-top:115px}
+.ref-hero h1{font-size:34px}
+.ref-hero-content>p{font-size:13px}
+.ref-hero-visual{width:90%}
+.ref-section-heading h2{font-size:27px}
+.ref-about-text h2{font-size:26px}
+.ref-cta{margin:35px 5%;padding:45px 20px}
+.ref-cta h2{font-size:26px}
+}
+
+@media(max-width:360px){
+.ref-footer-container{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ref-footer-brand{grid-column:1/-1}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="ref-navbar" id="navbar">
+<a href="#home" class="ref-brand" aria-label="NARE PEDIA - Beranda">
+<img src="https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png" alt="NARE PEDIA">
+</a>
+
+<nav class="ref-nav-links" id="navLinks" aria-label="Navigasi utama">
+<a href="#home" onclick="closeMenu()">Utama</a>
+<a href="#layanan" onclick="closeMenu()">Layanan</a>
+<a href="#tentang" onclick="closeMenu()">Tentang</a>
+<a href="#kontak" onclick="closeMenu()">Kontak</a>
+</nav>
+
+<div class="ref-nav-actions">
+<a class="ref-btn ref-btn-white" href="#login">Masuk</a>
+<a class="ref-btn ref-btn-outline" href="#register">Daftar</a>
+</div>
+
+<button class="ref-menu" id="menuButton" type="button" onclick="toggleMenu()" aria-label="Buka menu" aria-expanded="false">☰</button>
+</header>
+
+<!-- BERANDA -->
+<main id="homePage" class="page-view active">
+<div class="ref-home">
+
+<section class="ref-hero" id="home">
+<div class="ref-hero-content">
+<div class="ref-hero-label">SELAMAT DATANG DI NARE PEDIA</div>
+<h1>Kebutuhan Digital<br>Lebih Praktis.</h1>
+<p>Temukan berbagai kebutuhan digital melalui platform NARE PEDIA. Nikmati pengalaman menggunakan layanan yang praktis, mudah dipahami, dan nyaman digunakan.</p>
+<div class="ref-hero-buttons">
+<a href="#nokos" class="ref-btn ref-btn-white">Lihat Layanan</a>
+<a href="#login" class="ref-btn ref-btn-outline">Masuk</a>
+</div>
+</div>
+
+<div class="ref-hero-visual">
+<img src="https://www.image2url.com/r2/default/images/1795764113511-4f7941ad-bac8-433d-b89a-c412b610c931.png" alt="Ilustrasi NARE PEDIA">
+</div>
+
+<div class="ref-wave ref-wave-back">
+<svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+<path fill="#fff" d="M0,70 C180,120 280,20 470,55 C670,95 760,130 960,65 C1150,0 1290,50 1440,35 L1440,150 L0,150 Z"/>
+<path fill="#fff" d="M0,70 C180,120 280,20 470,55 C670,95 760,130 960,65 C1150,0 1290,50 1440,35 L1440,150 L0,150 Z" transform="translate(1440 0)"/>
+</svg>
+</div>
+
+<div class="ref-wave">
+<svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+<path fill="#fff" d="M0,85 C170,35 280,130 480,90 C670,45 760,20 950,85 C1130,145 1280,65 1440,90 L1440,150 L0,150 Z"/>
+<path fill="#fff" d="M0,85 C170,35 280,130 480,90 C670,45 760,20 950,85 C1130,145 1280,65 1440,90 L1440,150 L0,150 Z" transform="translate(1440 0)"/>
+</svg>
+</div>
+</section>
+
+<section class="ref-stats">
+<article><h2>24/7</h2><p>Akses Platform</p></article>
+<article><h2>Digital</h2><p>Layanan Modern</p></article>
+<article><h2>Praktis</h2><p>Pengalaman Pengguna</p></article>
+</section>
+
+<section class="ref-section" id="layanan">
+<div class="ref-section-heading">
+<span>PLATFORM NARE PEDIA</span>
+<h2>Kenapa Memilih NARE PEDIA?</h2>
+<p>Kami berupaya menghadirkan pengalaman layanan digital yang mudah dan nyaman.</p>
+</div>
+<div class="why-grid">
+<article class="why-card"><h3>Praktis Digunakan</h3><p>Nikmati pengalaman menjelajahi layanan digital dengan tampilan yang sederhana, rapi, dan mudah dipahami.</p></article>
+<article class="why-card"><h3>Akses Fleksibel</h3><p>Buka NARE PEDIA melalui smartphone, tablet, maupun desktop kapan pun kamu membutuhkan akses.</p></article>
+<article class="why-card"><h3>Dukungan Pelanggan</h3><p>Butuh bantuan? Tim Customer Service siap menjadi tempat bertanya melalui kanal komunikasi resmi.</p></article>
+</div>
+</section>
+
+<section class="ref-section" id="faq" style="background:#fbfefe">
+<div class="ref-section-heading">
+<span>PUSAT INFORMASI</span>
+<h2>Ada yang Ingin Ditanyakan?</h2>
+<p>Temukan informasi seputar akun, layanan, pemesanan, dan bantuan NARE PEDIA di sini.</p>
+</div>
+<div class="ref-faq">
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana cara mulai menggunakan NARE PEDIA?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Buat akun melalui halaman Daftar. Setelah akun berhasil dibuat, masuk menggunakan email dan password untuk mulai menjelajahi layanan yang tersedia.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana proses melakukan pemesanan layanan?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Masuk ke akun NARE PEDIA, pilih layanan yang tersedia, kemudian baca detail serta ketentuannya. Ikuti instruksi pemesanan yang ditampilkan pada platform sampai proses pemesanan selesai.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Di mana saya bisa melihat harga dan detail layanan?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Informasi harga dan detail layanan dapat dilihat melalui katalog setelah kamu masuk ke akun. Pastikan membaca deskripsi, harga, dan ketentuan sebelum melakukan pemesanan.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana jika pesanan saya mengalami kendala?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Siapkan ID atau informasi pesanan yang mengalami kendala, lalu hubungi Customer Service melalui WhatsApp atau Telegram resmi agar tim dapat membantu melakukan pengecekan.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana cara menghubungi Customer Service?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Kamu bisa menghubungi Customer Service melalui WhatsApp di 0858-1777-1741, Telegram @csnarepedia, atau email support@narepedia.biz.id. Jam layanan mengikuti informasi operasional yang diumumkan NARE PEDIA.</div></div>
+</div>
+
+</div>
+</section>
+
+<section class="ref-section ref-about" id="tentang">
+<div class="ref-about-content">
+<div class="ref-about-logo"><img src="https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png" alt="Logo NARE PEDIA"></div>
+<div class="ref-about-text">
+<span class="ref-hero-label" style="color:#168eb5">TENTANG KAMI</span>
+<h2>Mengenal NARE PEDIA</h2>
+<p>NARE PEDIA merupakan platform layanan digital yang menghadirkan berbagai solusi modern dalam satu tempat. Kami berupaya menyediakan pengalaman yang praktis, mudah dipahami, dan nyaman digunakan melalui satu platform.</p>
+<p>Melalui pilihan produk dan layanan digital, pengguna dapat menemukan kebutuhan yang tersedia, mempelajari informasi layanan, serta mengelola pesanan melalui akun masing-masing.</p>
+<a href="#about" class="ref-btn ref-btn-white" style="background:#168eb5;color:white">Selengkapnya tentang kami</a>
+</div>
+</div>
+</section>
+
+<section class="ref-section ref-testimonials" id="testimoni">
+<div class="ref-section-heading">
+<span>PENGALAMAN PENGGUNA</span>
+<h2>Pengalaman Pengguna</h2>
+<p>Baca pengalaman dan tanggapan pengguna NARE PEDIA.</p>
+</div>
+
+<div class="testimonial-row">
+<div class="testimonial-track">
+<div class="testimonial-card"><strong>Nadia Putri</strong><div class="testimonial-stars">★★★★★</div><p>Tampilan platformnya mudah dipahami dan pilihan layanan digitalnya cukup lengkap.</p></div>
+<div class="testimonial-card"><strong>Rizky Ramadhan</strong><div class="testimonial-stars">★★★★★</div><p>Informasi harga dan detail layanan bisa dibaca lebih dulu sebelum melakukan pemesanan.</p></div>
+<div class="testimonial-card"><strong>Aulia Safitri</strong><div class="testimonial-stars">★★★★★</div><p>Menu yang tersedia tertata rapi, jadi lebih mudah menemukan layanan yang dibutuhkan.</p></div>
+<div class="testimonial-card"><strong>Dimas Pratama</strong><div class="testimonial-stars">★★★★★</div><p>Platform dapat dibuka lewat HP dan tampilannya tetap nyaman digunakan.</p></div>
+<div class="testimonial-card"><strong>Fajar Maulana</strong><div class="testimonial-stars">★★★★★</div><p>Detail layanan membantu memahami ketentuan sebelum memutuskan untuk memesan.</p></div>
+<div class="testimonial-card"><strong>Nadia Putri</strong><div class="testimonial-stars">★★★★★</div><p>Tampilan platformnya mudah dipahami dan pilihan layanan digitalnya cukup lengkap.</p></div>
+</div>
+</div>
+
+<div class="testimonial-row reverse">
+<div class="testimonial-track">
+<div class="testimonial-card"><strong>Ari Wibowo</strong><div class="testimonial-stars">★★★★★</div><p>Navigasi layanan terasa sederhana sehingga lebih mudah menemukan kategori yang dicari.</p></div>
+<div class="testimonial-card"><strong>Siti Rahma</strong><div class="testimonial-stars">★★★★★</div><p>Informasi pada setiap layanan membantu memahami pilihan sebelum membuat pesanan.</p></div>
+<div class="testimonial-card"><strong>Bagas Pratama</strong><div class="testimonial-stars">★★★★★</div><p>Tampilan di perangkat mobile terasa nyaman dan mudah digunakan.</p></div>
+<div class="testimonial-card"><strong>Intan Permata</strong><div class="testimonial-stars">★★★★★</div><p>Susunan menu dan detail produk membuat proses mencari layanan lebih praktis.</p></div>
+<div class="testimonial-card"><strong>Yoga Saputra</strong><div class="testimonial-stars">★★★★★</div><p>Petunjuk yang tersedia cukup jelas untuk membantu memahami alur pemesanan.</p></div>
+<div class="testimonial-card"><strong>Ari Wibowo</strong><div class="testimonial-stars">★★★★★</div><p>Navigasi layanan terasa sederhana sehingga lebih mudah menemukan kategori yang dicari.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ref-cta" id="kontak">
+<h2>Butuh Bantuan?</h2>
+<p>Tim Customer Service siap membantu melalui kanal komunikasi resmi NARE PEDIA.</p>
+<div class="ref-cta-actions">
+<a href="#komunitas" class="ref-btn ref-btn-white">Bergabung ke Komunitas</a>
+<a href="#customer-service" class="ref-btn ref-btn-outline">Hubungi Customer Service</a>
+</div>
+</section>
+
+</div>
+</main>
+
+<!-- TENTANG KAMI -->
+<section class="page-view info-page" id="aboutPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Tentang NARE PEDIA</h1>
+<p>Mengenal platform dan komitmen layanan digital NARE PEDIA.</p>
+</div>
+<div class="info-document">
+<h2>1. Mengenal NARE PEDIA</h2>
+<p>NARE PEDIA merupakan platform layanan digital yang menyediakan akses ke berbagai kebutuhan digital melalui satu tempat. Platform ini dirancang agar pengguna dapat menemukan informasi, memahami pilihan layanan, dan mengelola aktivitas dengan lebih praktis.</p>
+<h2>2. Tujuan Kami</h2>
+<p>Kami berupaya menghadirkan pengalaman penggunaan yang sederhana, informatif, dan mudah diakses melalui berbagai perangkat.</p>
+<h2>3. Layanan Platform</h2>
+<p>NARE PEDIA menyediakan informasi dan akses ke layanan digital, termasuk layanan nomor virtual atau Nokos apabila tersedia pada katalog. Ketersediaan produk, harga, dan ketentuan dapat berubah mengikuti informasi yang ditampilkan.</p>
+<h2>4. Komitmen Pelayanan</h2>
+<ul>
+<li>Menyediakan informasi layanan yang mudah dipahami.</li>
+<li>Mengupayakan proses penggunaan platform yang praktis.</li>
+<li>Menyediakan kanal Customer Service untuk pertanyaan dan kendala.</li>
+<li>Mengembangkan platform sesuai kebutuhan operasional.</li>
+</ul>
+<div class="info-contact"><p><strong>Ingin mengenal layanan kami lebih lanjut?</strong><br>Hubungi <a href="https://wa.me/6285817771741" target="_blank" rel="noopener">Customer Service NARE PEDIA</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CUSTOMER SERVICE -->
+<section class="page-view info-page" id="customer-servicePage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Customer Service</h1>
+<p>Pusat bantuan dan informasi untuk pengguna NARE PEDIA.</p>
+</div>
+<div class="info-document">
+<h2>1. Pusat Bantuan</h2>
+<p>Customer Service NARE PEDIA menjadi kanal komunikasi untuk membantu pengguna mendapatkan informasi mengenai akun, layanan, transaksi, dan kendala penggunaan platform.</p>
+<h2>2. Informasi yang Perlu Disiapkan</h2>
+<p>Agar proses pengecekan lebih mudah, siapkan informasi yang relevan dengan pertanyaan atau kendala kamu.</p>
+<ul>
+<li>Alamat email akun yang terdaftar.</li>
+<li>ID pesanan atau nomor transaksi jika berkaitan dengan pemesanan.</li>
+<li>Waktu transaksi dan nominal pembayaran jika berkaitan dengan deposit.</li>
+<li>Deskripsi kendala serta tangkapan layar apabila diperlukan.</li>
+</ul>
+<h2>3. Kanal Komunikasi Resmi</h2>
+<ul>
+<li>WhatsApp: <a href="https://wa.me/6285817771741" target="_blank" rel="noopener">0858-1777-1741</a></li>
+<li>Telegram: <a href="https://t.me/csnarepedia" target="_blank" rel="noopener">@csnarepedia</a></li>
+<li>Email: <a href="mailto:support@narepedia.biz.id">support@narepedia.biz.id</a></li>
+</ul>
+<div class="info-note"><p>Jam operasional dan waktu respons dapat mengikuti pengumuman resmi NARE PEDIA. Hindari membagikan password atau kode keamanan akun kepada siapa pun.</p></div>
+<div class="info-contact"><p><strong>Butuh bantuan sekarang?</strong><br>Silakan hubungi <a href="https://wa.me/6285817771741" target="_blank" rel="noopener">WhatsApp Customer Service</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- KOMUNITAS -->
+<section class="page-view info-page" id="komunitasPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Komunitas NARE PEDIA</h1>
+<p>Ikuti kanal resmi untuk mendapatkan informasi dan pembaruan.</p>
+</div>
+<div class="info-document">
+<h2>1. Tentang Komunitas</h2>
+<p>Komunitas NARE PEDIA merupakan kanal untuk mengikuti informasi, pengumuman, dan pembaruan seputar platform serta layanan yang tersedia.</p>
+<h2>2. Manfaat Bergabung</h2>
+<ul>
+<li>Mendapatkan informasi dan pengumuman resmi.</li>
+<li>Mengetahui pembaruan layanan dan informasi operasional.</li>
+<li>Mengikuti informasi kegiatan atau pemberitahuan komunitas.</li>
+</ul>
+<h2>3. Kanal Komunitas</h2>
+<p>Kamu dapat mengikuti kanal WhatsApp resmi melalui tautan berikut:</p>
+<div class="info-contact"><p><strong>Komunitas WhatsApp NARE PEDIA</strong><br><a href="https://whatsapp.com/channel/0029Vb7bNDf4Y9lh1BfabT0X" target="_blank" rel="noopener">Bergabung ke Kanal WhatsApp</a></p></div>
+<h2>4. Etika Komunitas</h2>
+<ul>
+<li>Gunakan bahasa yang sopan dan saling menghargai.</li>
+<li>Jangan menyebarkan informasi palsu atau tautan berbahaya.</li>
+<li>Jangan membagikan informasi pribadi maupun data akun.</li>
+<li>Ikuti aturan yang berlaku pada kanal komunitas.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- PANDUAN -->
+<section class="page-view info-page" id="panduanPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Panduan Layanan</h1>
+<p>Panduan umum untuk menggunakan platform NARE PEDIA.</p>
+</div>
+<div class="info-document">
+<h2>1. Membuat Akun</h2>
+<ul class="info-steps">
+<li>Buka halaman Daftar pada NARE PEDIA.</li>
+<li>Isi nama lengkap, email aktif, dan password.</li>
+<li>Periksa kembali informasi yang dimasukkan.</li>
+<li>Lanjutkan proses pendaftaran sesuai instruksi platform.</li>
+</ul>
+<h2>2. Masuk ke Akun</h2>
+<ul class="info-steps">
+<li>Buka halaman Masuk.</li>
+<li>Masukkan email dan password yang terdaftar.</li>
+<li>Tekan tombol Masuk untuk melanjutkan.</li>
+</ul>
+<h2>3. Memilih Layanan</h2>
+<ul class="info-steps">
+<li>Buka katalog layanan setelah masuk.</li>
+<li>Pilih kategori atau produk yang dibutuhkan.</li>
+<li>Baca deskripsi, harga, ketersediaan, dan ketentuan.</li>
+<li>Lanjutkan pemesanan apabila sudah memahami informasinya.</li>
+</ul>
+<h2>4. Memantau Pesanan</h2>
+<p>Periksa halaman riwayat atau daftar pesanan pada akun untuk melihat informasi status pesanan, apabila fitur tersebut tersedia.</p>
+<h2>5. Meminta Bantuan</h2>
+<p>Jika mengalami kendala, hubungi Customer Service dengan menyertakan informasi pesanan yang relevan. Jangan mengirimkan password atau kode keamanan akun.</p>
+<div class="info-contact"><p><strong>Perlu bantuan?</strong><br><a href="https://wa.me/6285817771741" target="_blank" rel="noopener">Hubungi Customer Service</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- SYARAT DAN KETENTUAN -->
+<section class="page-view info-page" id="termsPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Syarat &amp; Ketentuan</h1>
+<p>Ketentuan penggunaan layanan dan platform NARE PEDIA.</p>
+</div>
+<div class="info-document">
+<h2>1. Pendahuluan</h2>
+<p>Selamat datang di NARE PEDIA. Dengan mengakses dan menggunakan situs serta layanan NARE PEDIA, pengguna dianggap telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan yang berlaku.</p>
+<p>Apabila pengguna tidak menyetujui ketentuan ini, pengguna disarankan untuk tidak menggunakan layanan NARE PEDIA.</p>
+
+<h2>2. Definisi</h2>
+<p>Dalam Syarat dan Ketentuan ini, istilah berikut memiliki arti:</p>
+<ul>
+<li><strong>NARE PEDIA</strong> adalah platform penyedia layanan digital, termasuk layanan nomor virtual atau Nokos sesuai ketersediaan.</li>
+<li><strong>Pengguna</strong> adalah setiap individu yang mengakses atau menggunakan layanan NARE PEDIA.</li>
+<li><strong>Layanan</strong> adalah seluruh fitur dan fasilitas yang tersedia pada platform.</li>
+<li><strong>Akun</strong> adalah identitas pengguna untuk mengakses layanan.</li>
+<li><strong>Saldo</strong> adalah nilai dana yang tersedia pada akun pengguna untuk melakukan transaksi.</li>
+</ul>
+
+<h2>3. Ketentuan Akun Pengguna</h2>
+<ul>
+<li>Pengguna wajib memberikan informasi yang benar saat melakukan pendaftaran.</li>
+<li>Pengguna bertanggung jawab menjaga kerahasiaan email, password, dan informasi akun.</li>
+<li>Setiap aktivitas yang dilakukan melalui akun menjadi tanggung jawab pemilik akun.</li>
+<li>Pengguna dilarang menggunakan akun untuk aktivitas yang melanggar hukum.</li>
+<li>NARE PEDIA dapat membatasi atau menangguhkan akun apabila ditemukan indikasi penyalahgunaan layanan.</li>
+</ul>
+
+<h2>4. Ketentuan Penggunaan Layanan</h2>
+<ul>
+<li>Pengguna wajib menggunakan layanan sesuai fungsi dan tujuan yang telah ditentukan.</li>
+<li>Layanan hanya boleh digunakan untuk aktivitas yang sah dan tidak melanggar ketentuan hukum.</li>
+<li>Pengguna dilarang menggunakan layanan untuk penipuan, spam, ancaman, atau tindakan merugikan pihak lain.</li>
+<li>Pengguna wajib membaca ketentuan layanan sebelum melakukan pemesanan.</li>
+<li>NARE PEDIA tidak menjamin seluruh layanan dapat digunakan pada setiap aplikasi atau platform pihak ketiga.</li>
+</ul>
+
+<h2>5. Transaksi dan Pembayaran</h2>
+<ul>
+<li>Pengguna wajib memastikan nominal dan metode pembayaran sebelum melakukan transaksi.</li>
+<li>Saldo yang berhasil masuk akan ditambahkan sesuai sistem dan ketentuan yang berlaku.</li>
+<li>Pengguna bertanggung jawab memastikan informasi transaksi yang diberikan sudah benar.</li>
+<li>Jika terjadi kendala transaksi, pengguna dapat menghubungi Customer Service dengan menyertakan bukti transaksi.</li>
+<li>NARE PEDIA dapat melakukan pemeriksaan terhadap transaksi yang dianggap tidak wajar.</li>
+</ul>
+
+<h2>6. Batasan Tanggung Jawab</h2>
+<p>NARE PEDIA berupaya menyediakan layanan yang stabil dan dapat digunakan dengan baik. Namun, NARE PEDIA tidak menjamin layanan akan selalu tersedia tanpa gangguan.</p>
+<p>NARE PEDIA tidak bertanggung jawab atas kegagalan layanan yang disebabkan kebijakan aplikasi pihak ketiga, gangguan jaringan, pembatasan operator, atau faktor lain di luar kendali platform.</p>
+
+<h2>7. Perubahan Layanan dan Ketentuan</h2>
+<p>NARE PEDIA dapat melakukan perubahan, pembaruan, penambahan, atau penghentian fitur layanan sesuai kebutuhan operasional.</p>
+<p>Syarat dan Ketentuan dapat diperbarui dari waktu ke waktu. Pengguna disarankan memeriksa halaman ini secara berkala.</p>
+
+<h2>8. Penutup</h2>
+<p>Dengan menggunakan layanan NARE PEDIA, pengguna menyatakan telah membaca dan menyetujui ketentuan yang tercantum pada halaman ini.</p>
+<div class="info-contact"><p><strong>Butuh bantuan?</strong><br>Hubungi <a href="https://wa.me/6285817771741" target="_blank" rel="noopener">WhatsApp NARE PEDIA</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- KEBIJAKAN PRIVASI -->
+<section class="page-view info-page" id="privacyPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Kebijakan Privasi</h1>
+<p>Informasi mengenai pengelolaan data dan privasi pengguna NARE PEDIA.</p>
+</div>
+<div class="info-document">
+<h2>1. Pendahuluan</h2>
+<p>NARE PEDIA menghargai privasi pengguna. Kebijakan ini menjelaskan secara umum jenis informasi yang dapat diberikan pengguna ketika mengakses atau menggunakan platform serta bagaimana informasi tersebut digunakan untuk mendukung layanan.</p>
+
+<h2>2. Informasi yang Dapat Dikumpulkan</h2>
+<p>Sesuai fitur yang digunakan, informasi yang dapat diproses antara lain:</p>
+<ul>
+<li>Informasi identitas akun seperti nama dan alamat email.</li>
+<li>Informasi transaksi, pembayaran, dan riwayat pemesanan.</li>
+<li>Informasi teknis penggunaan situs seperti jenis perangkat dan aktivitas akses.</li>
+<li>Informasi yang pengguna berikan ketika menghubungi Customer Service.</li>
+</ul>
+
+<h2>3. Penggunaan Informasi</h2>
+<p>Informasi dapat digunakan untuk:</p>
+<ul>
+<li>Membuat dan mengelola akun pengguna.</li>
+<li>Memproses transaksi serta pemesanan layanan.</li>
+<li>Memberikan informasi terkait akun atau pesanan.</li>
+<li>Menangani pertanyaan, laporan, dan permintaan bantuan.</li>
+<li>Menjaga keamanan serta meningkatkan kualitas platform.</li>
+</ul>
+
+<h2>4. Keamanan Informasi</h2>
+<p>NARE PEDIA berupaya menerapkan langkah yang wajar untuk menjaga informasi pengguna. Namun, pengguna juga wajib menjaga keamanan perangkat, email, password, dan akses akun masing-masing.</p>
+<p>Jangan membagikan password, kode OTP pribadi, atau informasi autentikasi kepada pihak lain.</p>
+
+<h2>5. Cookie dan Teknologi Sejenis</h2>
+<p>Platform dapat menggunakan cookie atau teknologi sejenis apabila diperlukan untuk mendukung fungsi situs, menjaga sesi pengguna, dan memahami penggunaan platform. Pengaturan cookie dapat bergantung pada browser yang digunakan.</p>
+
+<h2>6. Layanan Pihak Ketiga</h2>
+<p>Beberapa proses dapat melibatkan penyedia layanan pihak ketiga, misalnya penyedia pembayaran atau infrastruktur teknologi. Penggunaan layanan pihak ketiga dapat tunduk pada kebijakan privasi masing-masing penyedia.</p>
+
+<h2>7. Penyimpanan dan Penghapusan Informasi</h2>
+<p>Informasi dapat disimpan selama diperlukan untuk mendukung layanan, memenuhi kewajiban yang berlaku, menyelesaikan transaksi, atau menangani sengketa. Permintaan terkait informasi akun dapat disampaikan melalui Customer Service dan akan ditinjau sesuai ketentuan yang berlaku.</p>
+
+<h2>8. Perubahan Kebijakan</h2>
+<p>Kebijakan Privasi dapat diperbarui sewaktu-waktu. Perubahan akan ditampilkan melalui halaman ini dan pengguna disarankan memeriksanya secara berkala.</p>
+
+<div class="info-contact"><p><strong>Pertanyaan mengenai privasi?</strong><br>Kirimkan pertanyaan ke <a href="mailto:admin@narepedia.biz.id">admin@narepedia.biz.id</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- KEBIJAKAN PENGGUNAAN LAYANAN -->
+<section class="page-view info-page" id="policyPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Kebijakan Penggunaan Layanan</h1>
+<p>Pedoman penggunaan layanan digital NARE PEDIA secara bertanggung jawab.</p>
+</div>
+<div class="info-document">
+<h2>1. Ruang Lingkup</h2>
+<p>Kebijakan ini berlaku bagi pengguna yang mengakses dan menggunakan produk maupun layanan yang tersedia pada platform NARE PEDIA.</p>
+
+<h2>2. Penggunaan yang Diperbolehkan</h2>
+<ul>
+<li>Menggunakan layanan sesuai fungsi dan deskripsi yang tercantum.</li>
+<li>Memeriksa detail produk dan ketentuan sebelum melakukan pemesanan.</li>
+<li>Memberikan informasi transaksi yang benar dan diperlukan.</li>
+<li>Menghubungi Customer Service apabila membutuhkan bantuan.</li>
+</ul>
+
+<h2>3. Penggunaan yang Dilarang</h2>
+<ul>
+<li>Melakukan tindakan penipuan atau penyalahgunaan sistem.</li>
+<li>Menggunakan layanan untuk aktivitas ilegal atau merugikan pihak lain.</li>
+<li>Mengganggu keamanan, stabilitas, atau operasional platform.</li>
+<li>Menggunakan akun orang lain tanpa izin.</li>
+<li>Mengirimkan informasi palsu untuk mengajukan klaim atau komplain.</li>
+<li>Menggunakan layanan untuk melanggar aturan aplikasi atau platform pihak ketiga.</li>
+</ul>
+
+<h2>4. Ketentuan Produk dan Layanan</h2>
+<p>Setiap layanan dapat memiliki karakteristik, batasan, harga, masa berlaku, dan ketentuan berbeda. Pengguna wajib membaca informasi produk yang ditampilkan sebelum melakukan transaksi.</p>
+
+<h2>5. Ketersediaan Layanan</h2>
+<p>Ketersediaan layanan dapat dipengaruhi oleh stok, penyedia, sistem, jaringan, atau faktor eksternal lainnya. Informasi ketersediaan yang ditampilkan pada platform menjadi acuan pada saat pengguna melakukan pemesanan.</p>
+
+<h2>6. Penanganan Pelanggaran</h2>
+<p>Apabila ditemukan dugaan penyalahgunaan atau pelanggaran kebijakan, NARE PEDIA dapat melakukan pemeriksaan dan mengambil tindakan yang sesuai, termasuk membatasi akses akun atau transaksi sesuai ketentuan yang berlaku.</p>
+
+<h2>7. Bantuan dan Pengaduan</h2>
+<p>Pengguna dapat menyampaikan pertanyaan atau pengaduan melalui kanal Customer Service resmi dengan menyertakan informasi yang relevan.</p>
+<div class="info-contact"><p><strong>Customer Service</strong><br><a href="https://wa.me/6285817771741" target="_blank" rel="noopener">Hubungi melalui WhatsApp</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- REFUND -->
+<section class="page-view info-page" id="refundPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Kebijakan Refund &amp; Garansi</h1>
+<p>Ketentuan pengajuan pengembalian dana dan penanganan kendala layanan.</p>
+</div>
+<div class="info-document">
+<h2>1. Pendahuluan</h2>
+<p>Kebijakan Refund dan Garansi ini menjelaskan proses penanganan permintaan pengembalian dana atau penyelesaian kendala atas pesanan di NARE PEDIA.</p>
+<p>Setiap permintaan akan ditinjau berdasarkan jenis produk, status pesanan, informasi transaksi, serta ketentuan yang berlaku pada saat pemesanan.</p>
+
+<h2>2. Ketentuan Pengajuan</h2>
+<ul>
+<li>Pengguna harus menyampaikan ID pesanan atau bukti transaksi yang relevan.</li>
+<li>Pengguna wajib menjelaskan kendala secara jelas dan sesuai kondisi sebenarnya.</li>
+<li>Pengajuan perlu dilakukan melalui kanal Customer Service resmi.</li>
+<li>Pengguna tidak diperkenankan mengubah atau memanipulasi bukti transaksi.</li>
+</ul>
+
+<h2>3. Kondisi yang Dapat Ditinjau</h2>
+<p>Permintaan dapat ditinjau apabila terdapat kendala yang berkaitan dengan pemrosesan pesanan, ketidaksesuaian layanan, atau kondisi lain yang memenuhi ketentuan produk terkait.</p>
+
+<h2>4. Kondisi yang Perlu Diperhatikan</h2>
+<ul>
+<li>Kesalahan pemilihan produk atau layanan oleh pengguna.</li>
+<li>Penggunaan layanan yang tidak sesuai deskripsi atau petunjuk.</li>
+<li>Kendala yang berasal dari kebijakan atau sistem pihak ketiga.</li>
+<li>Pesanan yang telah digunakan atau diproses sesuai ketentuan produk.</li>
+<li>Pengajuan tanpa informasi pendukung yang memadai.</li>
+</ul>
+<p>Kondisi tersebut tidak otomatis menentukan hasil pengajuan. Setiap kasus akan diperiksa berdasarkan detail transaksi dan ketentuan produk.</p>
+
+<h2>5. Proses Pemeriksaan</h2>
+<ul class="info-steps">
+<li>Hubungi Customer Service melalui kanal resmi.</li>
+<li>Sampaikan ID pesanan, bukti transaksi, dan penjelasan kendala.</li>
+<li>Tim melakukan pemeriksaan berdasarkan informasi yang tersedia.</li>
+<li>Hasil pemeriksaan dan langkah selanjutnya akan diinformasikan kepada pengguna.</li>
+</ul>
+
+<h2>6. Pengembalian Dana</h2>
+<p>Apabila pengajuan disetujui, mekanisme pengembalian dana akan diinformasikan oleh Customer Service sesuai metode transaksi dan ketentuan yang berlaku. Waktu penyelesaian dapat berbeda bergantung pada proses sistem dan penyedia pembayaran.</p>
+
+<h2>7. Penutup</h2>
+<p>NARE PEDIA berupaya menangani setiap pengajuan secara objektif berdasarkan informasi transaksi dan ketentuan produk yang berlaku.</p>
+<div class="info-contact"><p><strong>Ingin mengajukan pemeriksaan pesanan?</strong><br>Hubungi <a href="https://wa.me/6285817771741" target="_blank" rel="noopener">Customer Service NARE PEDIA</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- NOKOS -->
+<section class="page-view info-page" id="nokosPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Layanan Nokos</h1>
+<p>Informasi mengenai layanan nomor virtual untuk kebutuhan verifikasi.</p>
+</div>
+<div class="info-document">
+<h2>1. Apa Itu Nokos?</h2>
+<p>Nokos atau nomor kosong merupakan istilah yang umum digunakan untuk menyebut nomor virtual atau nomor telepon yang dapat digunakan untuk menerima kode verifikasi pada layanan tertentu, sesuai dukungan penyedia dan platform tujuan.</p>
+
+<h2>2. Kegunaan Layanan</h2>
+<p>Layanan nomor virtual dapat digunakan untuk kebutuhan verifikasi akun atau layanan digital yang mengizinkan penggunaan nomor tersebut. Pengguna wajib memastikan penggunaan sesuai ketentuan platform tujuan.</p>
+
+<h2>3. Cara Memilih Nomor</h2>
+<ul class="info-steps">
+<li>Masuk ke akun NARE PEDIA.</li>
+<li>Buka katalog atau kategori layanan Nokos.</li>
+<li>Pilih negara dan aplikasi tujuan apabila pilihan tersebut tersedia.</li>
+<li>Periksa harga, ketersediaan, serta ketentuan produk.</li>
+<li>Lanjutkan pemesanan sesuai instruksi pada platform.</li>
+</ul>
+
+<h2>4. Penerimaan Kode Verifikasi</h2>
+<p>Jika pesanan berhasil diproses, informasi nomor dan status penerimaan kode akan ditampilkan sesuai sistem layanan. Ketersediaan kode dapat dipengaruhi oleh operator, penyedia nomor, dan kebijakan aplikasi tujuan.</p>
+
+<h2>5. Hal yang Perlu Diperhatikan</h2>
+<ul>
+<li>Tidak semua nomor dapat digunakan pada seluruh aplikasi.</li>
+<li>Keberhasilan verifikasi bergantung pada dukungan platform tujuan.</li>
+<li>Periksa masa berlaku dan ketentuan penggunaan sebelum memesan.</li>
+<li>Jangan gunakan nomor virtual untuk aktivitas yang melanggar hukum.</li>
+<li>Jangan menggunakan layanan untuk penipuan, spam, atau penyalahgunaan identitas.</li>
+</ul>
+
+<h2>6. Kendala Layanan</h2>
+<p>Apabila mengalami kendala pada pesanan, simpan ID pesanan dan informasi yang tersedia, kemudian hubungi Customer Service untuk pemeriksaan berdasarkan ketentuan produk.</p>
+<div class="info-contact"><p><strong>Siap melihat layanan Nokos?</strong><br><a href="#login">Masuk ke akun NARE PEDIA</a> untuk melihat katalog layanan yang tersedia.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="page-view info-page" id="cara-kerjaPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Cara Kerja NARE PEDIA</h1>
+<p>Kenali alur penggunaan layanan dari pendaftaran hingga pemesanan.</p>
+</div>
+<div class="info-document">
+<h2>1. Buat Akun</h2>
+<p>Daftarkan akun NARE PEDIA menggunakan informasi yang benar dan email yang dapat kamu akses.</p>
+
+<h2>2. Masuk ke Platform</h2>
+<p>Setelah memiliki akun, masuk menggunakan email dan password yang telah didaftarkan.</p>
+
+<h2>3. Pilih Layanan</h2>
+<p>Jelajahi katalog dan pilih produk sesuai kebutuhan. Baca informasi harga, detail, ketersediaan, serta ketentuan sebelum melakukan pemesanan.</p>
+
+<h2>4. Lakukan Pembayaran</h2>
+<p>Ikuti instruksi pembayaran atau penggunaan saldo yang tersedia pada platform. Pastikan nominal dan detail transaksi sudah benar.</p>
+
+<h2>5. Proses Pesanan</h2>
+<p>Setelah transaksi terkonfirmasi, pesanan akan diproses sesuai sistem dan ketentuan produk yang dipilih.</p>
+
+<h2>6. Periksa Hasil Pesanan</h2>
+<p>Pantau status pesanan melalui akun apabila fitur riwayat pesanan tersedia. Ikuti instruksi yang ditampilkan pada halaman pesanan.</p>
+
+<h2>7. Hubungi Customer Service</h2>
+<p>Jika terdapat kendala, hubungi Customer Service dengan menyertakan informasi pesanan agar dapat dilakukan pengecekan.</p>
+
+<div class="info-note"><p>Alur dan fitur dapat berbeda tergantung jenis layanan yang dipilih. Selalu ikuti instruksi terbaru yang ditampilkan pada platform.</p></div>
+<div class="info-contact"><p><strong>Mulai menggunakan NARE PEDIA</strong><br><a href="#register">Buat akun sekarang</a> untuk menjelajahi layanan.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CARA DEPOSIT -->
+<section class="page-view info-page" id="depositPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Cara Deposit</h1>
+<p>Panduan umum menambahkan saldo ke akun NARE PEDIA.</p>
+</div>
+<div class="info-document">
+<h2>1. Masuk ke Akun</h2>
+<p>Masuk ke akun NARE PEDIA menggunakan email dan password yang telah terdaftar.</p>
+
+<h2>2. Buka Menu Deposit</h2>
+<p>Setelah masuk, cari menu Deposit atau Tambah Saldo apabila fitur tersebut tersedia pada akun.</p>
+
+<h2>3. Masukkan Nominal</h2>
+<p>Tentukan nominal deposit sesuai kebutuhan dan batas transaksi yang ditampilkan pada platform. Periksa kembali nominal sebelum melanjutkan.</p>
+
+<h2>4. Pilih Metode Pembayaran</h2>
+<p>Pilih metode pembayaran yang tersedia. Informasi biaya tambahan, jika ada, akan mengikuti rincian transaksi yang ditampilkan.</p>
+
+<h2>5. Selesaikan Pembayaran</h2>
+<p>Lakukan pembayaran sesuai instruksi dan pastikan nominal serta tujuan pembayaran sudah benar. Simpan bukti pembayaran sampai transaksi terkonfirmasi.</p>
+
+<h2>6. Periksa Saldo</h2>
+<p>Setelah pembayaran berhasil diverifikasi, periksa saldo akun. Waktu pemrosesan dapat berbeda sesuai metode pembayaran dan sistem yang digunakan.</p>
+
+<h2>7. Jika Saldo Belum Masuk</h2>
+<p>Apabila saldo belum bertambah setelah pembayaran, jangan langsung melakukan pembayaran berulang. Hubungi Customer Service dan lampirkan ID transaksi serta bukti pembayaran.</p>
+
+<div class="info-note"><p>Metode pembayaran, nominal minimum, biaya, dan waktu pemrosesan mengikuti informasi yang ditampilkan pada halaman deposit saat transaksi dilakukan.</p></div>
+<div class="info-contact"><p><strong>Butuh bantuan deposit?</strong><br><a href="https://wa.me/6285817771741" target="_blank" rel="noopener">Hubungi Customer Service</a>.</p></div>
+</div>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section class="page-view" id="loginPage">
+<div class="auth-wrap">
+<div class="auth-card">
+<img class="auth-logo" src="https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png" alt="NARE PEDIA">
+<h1>Selamat Datang!</h1>
+<p class="auth-desc">Masuk ke akun NARE PEDIA kamu.</p>
+<div class="auth-message" id="loginMessage" role="alert"></div>
+<form id="loginForm">
+<div class="auth-field">
+<label for="loginEmail">Email</label>
+<input type="email" id="loginEmail" placeholder="Masukkan email" autocomplete="email" required>
+</div>
+<div class="auth-field">
+<label for="loginPassword">Password</label>
+<div class="auth-input-wrap">
+<input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password" required>
+<button class="password-toggle" type="button" onclick="togglePassword('loginPassword',this)" aria-label="Tampilkan password">
+<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+</div>
+<button class="auth-submit" type="submit">Masuk ke Akun</button>
+</form>
+<div class="auth-divider">ATAU MASUK DENGAN</div>
+<button class="google-btn" type="button" onclick="googleLogin()">
+<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">Masuk dengan Google
+</button>
+<div class="auth-links"><a href="#forgot-password">Lupa password?</a></div>
+<p class="auth-bottom">Belum punya akun? <a href="#register">Daftar sekarang</a></p>
+<a class="auth-back" href="#home">← Kembali ke Beranda</a>
+</div>
+</div>
+</section>
+
+<!-- REGISTER -->
+<section class="page-view" id="registerPage">
+<div class="auth-wrap">
+<div class="auth-card">
+<img class="auth-logo" src="https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png" alt="NARE PEDIA">
+<h1>Buat Akun</h1>
+<p class="auth-desc">Daftar dan mulai menggunakan NARE PEDIA.</p>
+<div class="auth-message" id="registerMessage" role="alert"></div>
+<form id="registerForm">
+<div class="auth-field">
+<label for="registerName">Nama Lengkap</label>
+<input type="text" id="registerName" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+</div>
+<div class="auth-field">
+<label for="registerEmail">Email</label>
+<input type="email" id="registerEmail" placeholder="Masukkan email" autocomplete="email" required>
+</div>
+<div class="auth-field">
+<label for="registerPassword">Password</label>
+<div class="auth-input-wrap">
+<input type="password" id="registerPassword" minlength="8" placeholder="Minimal 8 karakter" autocomplete="new-password" required>
+<button class="password-toggle" type="button" onclick="togglePassword('registerPassword',this)" aria-label="Tampilkan password">
+<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+<div class="password-hint">Gunakan minimal 8 karakter untuk password akun kamu.</div>
+</div>
+<div class="auth-field">
+<label for="registerConfirm">Konfirmasi Password</label>
+<div class="auth-input-wrap">
+<input type="password" id="registerConfirm" minlength="8" placeholder="Ulangi password" autocomplete="new-password" required>
+<button class="password-toggle" type="button" onclick="togglePassword('registerConfirm',this)" aria-label="Tampilkan password">
+<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+</div>
+<button class="auth-submit" type="submit">Daftar Sekarang</button>
+</form>
+<div class="auth-divider">ATAU DAFTAR DENGAN</div>
+<button class="google-btn" type="button" onclick="googleLogin()">
+<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">Daftar dengan Google
+</button>
+<p class="auth-bottom">Sudah punya akun? <a href="#login">Masuk</a></p>
+<a class="auth-back" href="#home">← Kembali ke Beranda</a>
+</div>
+</div>
+</section>
+
+<!-- LUPA PASSWORD -->
+<section class="page-view" id="forgot-passwordPage">
+<div class="auth-wrap">
+<div class="auth-card">
+<img class="auth-logo" src="https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png" alt="NARE PEDIA">
+<h1>Lupa Password?</h1>
+<p class="auth-desc">Masukkan email untuk proses pemulihan akun.</p>
+<div class="auth-message" id="forgotMessage" role="alert"></div>
+<form id="forgotForm">
+<div class="auth-field">
+<label for="forgotEmail">Email</label>
+<input type="email" id="forgotEmail" placeholder="Alamat email terdaftar" autocomplete="email" required>
+</div>
+<button class="auth-submit" type="submit">Kirim Instruksi</button>
+</form>
+<a class="auth-back" href="#login">← Kembali ke Login</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ref-footer" id="footer">
+<div class="ref-footer-container">
+<div class="ref-footer-brand">
+<a href="#home"><img src="https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png" alt="NARE PEDIA"></a>
+<p>
+NARE PEDIA adalah platform penyedia layanan nomor virtual
+<a class="ref-footer-inline-link" href="#nokos">Nokos</a>
+untuk verifikasi OTP berbagai aplikasi. Cepat, otomatis 24 jam, dan mudah digunakan.
+</p>
+<div class="ref-footer-location">Platform Digital NARE PEDIA<br>Indonesia</div>
+</div>
+
+<div class="ref-footer-column">
+<h3>Layanan</h3>
+<ul>
+<li><a href="#nokos">Semua Layanan</a></li>
+<li><a href="#nokos">Nokos</a></li>
+<li><a href="#deposit">Cara Deposit</a></li>
+<li><a href="#cara-kerja">Cara Kerja</a></li>
+<li><a href="#panduan">Panduan Layanan</a></li>
+</ul>
+</div>
+
+<div class="ref-footer-column">
+<h3>Informasi</h3>
+<ul>
+<li><a href="#about">Tentang Kami</a></li>
+<li><a href="#panduan">Blog</a></li>
+<li><a href="#komunitas">Komunitas</a></li>
+<li><a href="#kontak">Kontak</a></li>
+</ul>
+</div>
+
+<div class="ref-footer-column">
+<h3>Customer Service</h3>
+<ul>
+<li><a href="#customer-service">Hubungi CS</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#customer-service">Status Layanan</a></li>
+</ul>
+</div>
+
+<div class="ref-footer-column">
+<h3>Akun</h3>
+<ul>
+<li><a href="#login">Masuk</a></li>
+<li><a href="#register">Daftar</a></li>
+<li><a href="#login">Dashboard</a></li>
+</ul>
+</div>
+</div>
+
+<div class="ref-footer-email-row">
+<a class="ref-footer-email" href="mailto:admin@narepedia.biz.id">admin@narepedia.biz.id</a>
+</div>
+
+<div class="ref-footer-bottom">
+<p>Copyright © <span id="year">2026</span> NARE PEDIA. All Rights Reserved.</p>
+<div class="ref-footer-legal">
+<a href="#terms">Syarat &amp; Ketentuan</a>
+<a href="#privacy">Kebijakan Privasi</a>
+<a href="#policy">Kebijakan Penggunaan Layanan</a>
+<a href="#refund">Kebijakan Refund &amp; Garansi</a>
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* MENU */
+function toggleMenu(){
+const nav=document.getElementById("navLinks");
+const button=document.getElementById("menuButton");
+
+if(nav.classList.contains("ref-nav-open")){
+closeMenu();
+return;
+}
+
+nav.classList.add("ref-nav-popup","ref-nav-open");
+button.setAttribute("aria-expanded","true");
+button.setAttribute("aria-label","Tutup menu");
+button.textContent="×";
+}
+
+function closeMenu(){
+const nav=document.getElementById("navLinks");
+const button=document.getElementById("menuButton");
+
+nav.classList.remove("ref-nav-open");
+button.setAttribute("aria-expanded","false");
+button.setAttribute("aria-label","Buka menu");
+button.textContent="☰";
+}
+
+/* FAQ */
+function toggleFaq(button){
+const currentItem=button.closest(".faq-item");
+const isOpen=currentItem.classList.contains("active");
+
+document.querySelectorAll(".faq-item").forEach(item=>{
+item.classList.remove("active");
+const question=item.querySelector(".faq-question");
+if(question)question.setAttribute("aria-expanded","false");
+});
+
+if(!isOpen){
+currentItem.classList.add("active");
+button.setAttribute("aria-expanded","true");
+}
+}
+
+/* PASSWORD */
+function togglePassword(inputId,button){
+const input=document.getElementById(inputId);
+const isPassword=input.type==="password";
+
+input.type=isPassword?"text":"password";
+button.setAttribute("aria-label",isPassword?"Sembunyikan password":"Tampilkan password");
+
+button.innerHTML=isPassword
+? `<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.3 3.3-.7"/></svg>`
+: `<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+}
+
+/* PESAN FORM */
+function showMessage(id,message,type){
+const element=document.getElementById(id);
+element.textContent=message;
+element.className="auth-message "+type;
+}
+
+/* LOGIN DEMO */
+document.getElementById("loginForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+
+if(!email||!password){
+showMessage("loginMessage","Email dan password wajib diisi.","error");
+return;
+}
+
+showMessage("loginMessage","Form login sudah siap. Hubungkan form ini ke backend autentikasi NARE PEDIA untuk memproses login.","success");
+});
+
+/* REGISTER DEMO */
+document.getElementById("registerForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const password=document.getElementById("registerPassword").value;
+const confirm=document.getElementById("registerConfirm").value;
+
+if(password.length<8){
+showMessage("registerMessage","Password minimal harus 8 karakter.","error");
+return;
+}
+
+if(password!==confirm){
+showMessage("registerMessage","Konfirmasi password tidak sama.","error");
+return;
+}
+
+showMessage("registerMessage","Form pendaftaran sudah siap. Hubungkan ke backend autentikasi NARE PEDIA untuk membuat akun.","success");
+});
+
+/* FORGOT PASSWORD DEMO */
+document.getElementById("forgotForm").addEventListener("submit",function(event){
+event.preventDefault();
+showMessage("forgotMessage","Form pemulihan sudah siap. Hubungkan ke sistem email reset password untuk mengirim instruksi.","success");
+});
+
+/* GOOGLE */
+function googleLogin(){
+alert("Login Google belum terhubung. Untuk mengaktifkannya, hubungkan tombol ini ke Google OAuth atau Firebase Authentication.");
+}
+
+/* ROUTING */
+const routes={
+home:"homePage",
+about:"aboutPage",
+"customer-service":"customer-servicePage",
+komunitas:"komunitasPage",
+panduan:"panduanPage",
+terms:"termsPage",
+privacy:"privacyPage",
+policy:"policyPage",
+refund:"refundPage",
+nokos:"nokosPage",
+"cara-kerja":"cara-kerjaPage",
+deposit:"depositPage",
+login:"loginPage",
+register:"registerPage",
+"forgot-password":"forgot-passwordPage"
+};
+
+const homeSections=["home","layanan","tentang","kontak","faq","testimoni"];
+
+function showPage(){
+const hash=location.hash.replace("#","").split("?")[0]||"home";
+
+if(homeSections.includes(hash)){
+document.body.classList.remove("auth-mode");
+
+document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
+document.getElementById("homePage").classList.add("active");
+
+document.getElementById("navbar").style.display="flex";
+document.getElementById("footer").style.display="block";
+
+closeMenu();
+
+if(hash!=="home"){
+requestAnimationFrame(()=>{
+const target=document.getElementById(hash);
+
+if(target){
+const headerOffset=90;
+const targetPosition=target.getBoundingClientRect().top+window.scrollY-headerOffset;
+window.scrollTo({top:targetPosition,behavior:"smooth"});
+}
+});
+}else{
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+updateNavbar();
+return;
+}
+
+const page=routes[hash]||"homePage";
+
+document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+
+/*
+SEMUA HALAMAN SELAIN HOME MENGGUNAKAN MODE HEADER PUTIH.
+HEADER DAN FOOTER TETAP DITAMPILKAN.
+*/
+const isInnerPage=page!=="homePage";
+
+document.body.classList.toggle("auth-mode",isInnerPage);
+
+document.getElementById("navbar").style.display="flex";
+document.getElementById("footer").style.display="block";
+
+closeMenu();
+window.scrollTo({top:0,behavior:"instant"});
+updateNavbar();
+}
+
+/* HEADER SCROLL */
+function updateNavbar(){
+const navbar=document.getElementById("navbar");
+if(!navbar)return;
+
+if(document.body.classList.contains("auth-mode")){
+navbar.classList.add("scrolled");
+return;
+}
+
+if(window.scrollY>40)navbar.classList.add("scrolled");
+else navbar.classList.remove("scrolled");
+}
+
+window.addEventListener("scroll",updateNavbar,{passive:true});
+window.addEventListener("hashchange",showPage);
+
+/* TUTUP MENU KLIK LUAR */
+document.addEventListener("click",function(event){
+const nav=document.getElementById("navLinks");
+const button=document.getElementById("menuButton");
+
+if(nav.classList.contains("ref-nav-open")&&!nav.contains(event.target)&&!button.contains(event.target)){
+closeMenu();
+}
+});
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape")closeMenu();
+});
+
+window.addEventListener("resize",function(){
+if(window.innerWidth>850)closeMenu();
+});
+
+showPage();
+updateNavbar();
+</script>
+
+</body>
+</html>
