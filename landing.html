@@ -223,6 +223,11 @@ padding:60px 35px;text-align:center;position:relative;overflow:hidden;
 .page-view{display:none;min-height:70vh}
 .page-view.active{display:block}
 
+/* PENTING: info-page adalah elemen page-view itu sendiri.
+   Jangan biarkan display:flex membuat semua halaman tampil bersamaan. */
+.page-view.info-page{display:none}
+.page-view.info-page.active{display:flex}
+
 .info-page{
 min-height:100vh;
 padding:125px 18px 80px;
