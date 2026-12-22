@@ -579,10 +579,12 @@ body.auth-mode .ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
 </a>
 
 <nav class="ref-nav-links" id="navLinks" aria-label="Navigasi utama">
-<a href="#home" onclick="closeMenu()">Utama</a>
+<a href="#home" onclick="closeMenu()">Beranda</a>
 <a href="#layanan" onclick="closeMenu()">Layanan</a>
 <a href="#tentang" onclick="closeMenu()">Tentang</a>
-<a href="#kontak" onclick="closeMenu()">Kontak</a>
+<a href="#faq" onclick="closeMenu()">FAQ</a>
+<a href="#testimoni" onclick="closeMenu()">Testimoni</a>
+<a href="#bantuan" onclick="closeMenu()">Kontak</a>
 </nav>
 
 <div class="ref-nav-actions">
@@ -679,6 +681,9 @@ body.auth-mode .ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
 <div class="faq-answer"><div class="faq-answer-inner">Kamu bisa menghubungi Customer Service melalui WhatsApp di 0858-1777-1741, Telegram @csnarepedia, atau email support@narepedia.biz.id. Jam layanan mengikuti informasi operasional yang diumumkan NARE PEDIA.</div></div>
 </div>
 
+</div>
+<div style="text-align:center;margin-top:28px">
+<a href="#faq-page" class="ref-btn ref-btn-primary">Semua FAQ</a>
 </div>
 </section>
 
@@ -1183,6 +1188,47 @@ body.auth-mode .ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
 </div>
 </section>
 
+<!-- FAQ LENGKAP -->
+<section class="page-view info-page" id="faqPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Pusat Bantuan &amp; FAQ</h1>
+<p>Jawaban untuk pertanyaan seputar akun, layanan, pemesanan, dan bantuan NARE PEDIA.</p>
+</div>
+<div class="ref-faq">
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana cara mulai menggunakan NARE PEDIA?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Buat akun melalui halaman Daftar. Setelah akun berhasil dibuat, masuk menggunakan email dan password untuk mulai menjelajahi layanan yang tersedia.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana proses melakukan pemesanan layanan?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Masuk ke akun NARE PEDIA, pilih layanan yang tersedia, kemudian baca detail serta ketentuannya. Ikuti instruksi pemesanan yang ditampilkan pada platform sampai proses pemesanan selesai.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Di mana saya bisa melihat harga dan detail layanan?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Informasi harga dan detail layanan dapat dilihat melalui katalog setelah kamu masuk ke akun. Pastikan membaca deskripsi, harga, dan ketentuan sebelum melakukan pemesanan.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana jika pesanan saya mengalami kendala?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Siapkan ID atau informasi pesanan yang mengalami kendala, lalu hubungi Customer Service melalui WhatsApp atau Telegram resmi agar tim dapat membantu melakukan pengecekan.</div></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button" onclick="toggleFaq(this)" aria-expanded="false"><span class="faq-question-text">Bagaimana cara menghubungi Customer Service?</span><span class="faq-icon"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+<div class="faq-answer"><div class="faq-answer-inner">Kamu bisa menghubungi Customer Service melalui WhatsApp di 0858-1777-1741, Telegram @csnarepedia, atau email support@narepedia.biz.id. Jam layanan mengikuti informasi operasional yang diumumkan NARE PEDIA.</div></div>
+</div>
+
+</div>
+<div style="text-align:center;margin-top:28px">
+<a href="#customer-service" class="ref-btn ref-btn-primary">Masih butuh bantuan? Hubungi CS</a>
+</div>
+</div>
+</section>
+
 <!-- KONTAK -->
 <section class="page-view info-page" id="contactPage">
 <div class="info-page-inner">
@@ -1346,7 +1392,7 @@ untuk verifikasi OTP berbagai aplikasi. Cepat, otomatis 24 jam, dan mudah diguna
 <h3>Customer Service</h3>
 <ul>
 <li><a href="#customer-service">Hubungi CS</a></li>
-<li><a href="#faq">FAQ</a></li>
+<li><a href="#faq-page">Semua FAQ</a></li>
 <li><a href="#customer-service">Status Layanan</a></li>
 </ul>
 </div>
@@ -1501,6 +1547,7 @@ policy:"policyPage",
 refund:"refundPage",
 nokos:"nokosPage",
 kontak:"contactPage",
+"faq-page":"faqPage",
 "cara-kerja":"cara-kerjaPage",
 deposit:"depositPage",
 login:"loginPage",
@@ -1512,6 +1559,22 @@ const homeSections=["home","layanan","tentang","bantuan","faq","testimoni"];
 
 function showPage(){
 const hash=location.hash.replace("#","").split("?")[0]||"home";
+
+/* Route halaman mandiri diprioritaskan sebelum anchor beranda. */
+if(routes[hash] && !homeSections.includes(hash)){
+const page=routes[hash];
+document.querySelectorAll(".page-view").forEach(el=>el.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+document.body.classList.add("auth-mode");
+document.getElementById("navbar").style.display="flex";
+document.getElementById("footer").style.display="block";
+closeMenu();
+window.scrollTo(0,0);
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+updateNavbar();
+return;
+}
 
 if(homeSections.includes(hash)){
 document.body.classList.remove("auth-mode");
@@ -1559,7 +1622,9 @@ document.getElementById("navbar").style.display="flex";
 document.getElementById("footer").style.display="block";
 
 closeMenu();
-window.scrollTo({top:0,behavior:"instant"});
+window.scrollTo(0,0);
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
 updateNavbar();
 }
 
