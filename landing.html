@@ -720,7 +720,7 @@ body.auth-mode .ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
 </div>
 </section>
 
-<section class="ref-cta" id="kontak">
+<section class="ref-cta" id="bantuan">
 <h2>Butuh Bantuan?</h2>
 <p>Tim Customer Service siap membantu melalui kanal komunikasi resmi NARE PEDIA.</p>
 <div class="ref-cta-actions">
@@ -1178,6 +1178,28 @@ body.auth-mode .ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
 </div>
 </section>
 
+<!-- KONTAK -->
+<section class="page-view info-page" id="contactPage">
+<div class="info-page-inner">
+<div class="info-hero">
+<h1>Kontak NARE PEDIA</h1>
+<p>Hubungi kanal resmi kami untuk pertanyaan, informasi, dan bantuan.</p>
+</div>
+<div class="info-document">
+<h2>1. Customer Service</h2>
+<p>Tim Customer Service membantu pertanyaan seputar akun, layanan, pesanan, dan transaksi NARE PEDIA.</p>
+<div class="info-contact"><p><strong>WhatsApp</strong><br><a href="https://wa.me/6285817771741" target="_blank" rel="noopener">0858-1777-1741</a></p></div>
+<h2>2. Telegram</h2>
+<p>Kamu juga dapat menghubungi kanal Telegram resmi kami.</p>
+<div class="info-contact"><p><strong>Telegram Customer Service</strong><br><a href="https://t.me/csnarepedia" target="_blank" rel="noopener">@csnarepedia</a></p></div>
+<h2>3. Email</h2>
+<p>Untuk pertanyaan melalui email, silakan gunakan alamat berikut.</p>
+<div class="info-contact"><p><strong>Email NARE PEDIA</strong><br><a href="mailto:support@narepedia.biz.id">support@narepedia.biz.id</a></p></div>
+<div class="info-note"><p>Jangan pernah membagikan password, kode OTP, atau informasi autentikasi akun kepada siapa pun. Sertakan ID pesanan jika pertanyaan berkaitan dengan transaksi.</p></div>
+</div>
+</div>
+</section>
+
 <!-- LOGIN -->
 <section class="page-view" id="loginPage">
 <div class="auth-wrap">
@@ -1473,6 +1495,7 @@ privacy:"privacyPage",
 policy:"policyPage",
 refund:"refundPage",
 nokos:"nokosPage",
+kontak:"contactPage",
 "cara-kerja":"cara-kerjaPage",
 deposit:"depositPage",
 login:"loginPage",
@@ -1480,7 +1503,7 @@ register:"registerPage",
 "forgot-password":"forgot-passwordPage"
 };
 
-const homeSections=["home","layanan","tentang","kontak","faq","testimoni"];
+const homeSections=["home","layanan","tentang","bantuan","faq","testimoni"];
 
 function showPage(){
 const hash=location.hash.replace("#","").split("?")[0]||"home";
