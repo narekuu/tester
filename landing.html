@@ -417,6 +417,20 @@ font-size:12px;font-weight:700;transition:.25s;
 .auth-links{display:flex;justify-content:flex-start;gap:10px;margin-top:20px;font-size:12px;color:var(--blue)}
 .auth-links a:hover{text-decoration:underline}
 .auth-bottom{text-align:center;margin:25px 0 0;font-size:12px;color:#81949b}
+.auth-terms-check{
+display:flex;align-items:flex-start;gap:10px;margin:18px 0 15px;
+color:#71858e;font-size:11px;line-height:1.7;cursor:pointer;
+}
+.auth-terms-check input{
+width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;
+accent-color:#168eb5;cursor:pointer;
+}
+.auth-terms-check a,.auth-google-terms a{
+color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px;
+}
+.auth-google-terms{
+margin:12px 3px 0;color:#81949b;font-size:10px;line-height:1.7;text-align:center;
+}
 .auth-bottom a{color:var(--blue);font-weight:800}
 .auth-back{display:block;text-align:center;margin-top:22px;color:#80949b;font-size:12px}
 .auth-back:hover{color:var(--blue)}
@@ -1363,12 +1377,24 @@ body.auth-mode .ref-nav-actions .ref-btn{padding:9px 12px;font-size:10px}
 </button>
 </div>
 </div>
+<label class="auth-terms-check" for="registerTerms">
+<input type="checkbox" id="registerTerms" name="registerTerms" required>
+<span>Saya telah membaca dan menyetujui:
+<a href="#terms" target="_blank">Syarat &amp; Ketentuan</a>,
+<a href="#privacy" target="_blank">Kebijakan Privasi</a>, dan
+<a href="#policy" target="_blank">Kebijakan Penggunaan Layanan</a>.</span>
+</label>
 <button class="auth-submit" type="submit">Daftar Sekarang</button>
 </form>
 <div class="auth-divider">ATAU DAFTAR DENGAN</div>
 <button class="google-btn" type="button" onclick="googleLogin()">
 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">Daftar dengan Google
 </button>
+<p class="auth-google-terms">Dengan mendaftar lewat Google, Anda menyetujui
+<a href="#terms" target="_blank">Syarat &amp; Ketentuan</a>,
+<a href="#privacy" target="_blank">Kebijakan Privasi</a>, dan
+<a href="#policy" target="_blank">Kebijakan Penggunaan Layanan</a>.
+</p>
 <p class="auth-bottom">Sudah punya akun? <a href="#login">Masuk</a></p>
 <a class="auth-back" href="#home">← Kembali ke Beranda</a>
 </div>
@@ -1558,6 +1584,11 @@ return;
 
 if(password!==confirm){
 showMessage("registerMessage","Konfirmasi password tidak sama.","error");
+return;
+}
+
+if(!document.getElementById("registerTerms").checked){
+showMessage("registerMessage","Centang persetujuan Syarat & Ketentuan, Kebijakan Privasi, dan Kebijakan Penggunaan Layanan terlebih dahulu.","error");
 return;
 }
 
