@@ -1711,14 +1711,13 @@ main.container {
 .nokos-history-status{font-size:9px;font-weight:800;padding:5px 8px;border-radius:7px;background:#fff5df;color:#c38620}
 .nokos-history-card p{font-size:10px;color:var(--muted);line-height:1.6}
 
-.nare-nokos-toast{position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top));left:50%;width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fff;border:1px solid #e6edf3;border-radius:16px;box-shadow:0 12px 36px rgba(16,29,61,.22);opacity:0;pointer-events:none;transform:translate(-50%,-22px) scale(.98);transition:opacity .24s ease,transform .24s ease;cursor:pointer}
+.nare-nokos-toast{position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top));left:50%;width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:11px;padding:13px 15px;background:#fff;border:1px solid #e6edf3;border-radius:16px;box-shadow:0 12px 36px rgba(16,29,61,.22);opacity:0;pointer-events:none;transform:translate(-50%,-22px) scale(.98);transition:opacity .24s ease,transform .24s ease;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .nare-nokos-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
 .nare-nokos-toast-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#e8f7fb;color:#168eb5;font-size:17px}
 .nare-nokos-toast-copy{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}
 .nare-nokos-toast-copy .nare-nokos-toast-brand{font-size:8px;letter-spacing:.55px;font-weight:800;color:#168eb5}
 .nare-nokos-toast-copy strong{font-size:12px;color:#101d3d}
 .nare-nokos-toast-copy .nare-nokos-toast-message{font-size:10px;line-height:1.45;color:#718096}
-.nare-nokos-toast>button{border:0;background:transparent;color:#718096;font-size:20px;padding:2px 5px}
 .nokos-modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(16,29,61,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .nokos-modal-overlay.hidden{display:none}
 .nokos-modal{width:100%;max-width:410px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:19px;box-shadow:0 15px 45px rgba(16,29,61,.2)}
@@ -2959,7 +2958,9 @@ setInterval(()=>{nareNokosRefreshStatuses();if(nareNokosCurrentDetailId){const t
 
 /* ================= DEPOSIT QRIS DEMO ================= */
 let selectedDepositAmount = 50000;
-let demoDepositBalance = 150000;
+const NARE_BALANCE_STORAGE_KEY='narePediaSharedBalance';
+let demoDepositBalance=150000;
+try{const savedBalance=Number(localStorage.getItem(NARE_BALANCE_STORAGE_KEY));if(Number.isFinite(savedBalance)&&savedBalance>=0)demoDepositBalance=savedBalance}catch(e){}
 let currentDemoInvoice = null;
 let demoDepositInvoices = [];
 const ACTIVE_DEPOSIT_STORAGE_KEY = 'narePediaActiveDemoDeposits';
@@ -3062,6 +3063,8 @@ function updateDepositSummary() {
     });
     const balance = document.getElementById('depositCurrentBalance');
     if (balance) balance.textContent = formatRupiah(demoDepositBalance);
+    const homeBalance=document.getElementById('balanceAmount');
+    if(homeBalance&&balanceVisible)homeBalance.textContent=formatRupiah(demoDepositBalance);
     const createButton = document.getElementById('createDepositButton');
     if (createButton) createButton.disabled = selectedDepositAmount < 1000 || selectedDepositAmount % 1000 !== 0;
 }
@@ -3131,6 +3134,7 @@ function simulateDepositSuccess() {
         return;
     }
     demoDepositBalance += currentDemoInvoice.amount;
+    try{localStorage.setItem(NARE_BALANCE_STORAGE_KEY,String(demoDepositBalance))}catch(e){}
     document.getElementById('depositCurrentBalance').textContent = formatRupiah(demoDepositBalance);
     document.getElementById('depositSuccessAmount').textContent = formatRupiah(currentDemoInvoice.amount);
     demoDepositInvoices = demoDepositInvoices.filter(item => item.id !== currentDemoInvoice.id);
@@ -3173,7 +3177,9 @@ function toggleBalance() {
     balanceVisible = !balanceVisible;
 
     if (balanceVisible) {
-        amount.textContent = 'Rp 150.000';
+        let sharedBalance=demoDepositBalance;
+        try{const stored=Number(localStorage.getItem('narePediaSharedBalance'));if(Number.isFinite(stored)&&stored>=0)sharedBalance=stored}catch(e){}
+        amount.textContent = formatRupiah(sharedBalance);
         icon.className = 'fa-regular fa-eye';
     } else {
         amount.textContent = 'Rp •••••••';
@@ -3193,18 +3199,21 @@ function nareNokosShowToast(title,description,kind){
   let toast=document.getElementById('nareNokosToast');
   if(!toast){
     toast=document.createElement('div');toast.id='nareNokosToast';toast.className='nare-nokos-toast';
-    toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><span class="nare-nokos-toast-brand">NARE PEDIA · PESAN BARU</span><strong></strong><span class="nare-nokos-toast-message"></span></div><button type="button" aria-label="Tutup">×</button>';
+    toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><span class="nare-nokos-toast-brand">NARE PEDIA · PESAN BARU</span><strong></strong><span class="nare-nokos-toast-message"></span></div>';
     document.body.appendChild(toast);
-    toast.querySelector('button').addEventListener('click',()=>toast.classList.remove('show'));
-    toast.addEventListener('click',e=>{if(e.target.closest('button'))return;showPage('notifications');toast.classList.remove('show')});
+    let startX=0,startY=0,dragX=0,dragY=0,swiping=false;
+    const dismiss=()=>{toast.classList.remove('show');toast.style.transform='translate(-50%,-28px)';toast.style.opacity='0';setTimeout(()=>{toast.style.transform='';toast.style.opacity=''},260)};
+    toast.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;dragX=0;dragY=0;swiping=true;toast.style.transition='none';if(toast.setPointerCapture)toast.setPointerCapture(e.pointerId)});
+    toast.addEventListener('pointermove',e=>{if(!swiping)return;dragX=e.clientX-startX;dragY=e.clientY-startY;if(Math.abs(dragX)>Math.abs(dragY)&&Math.abs(dragX)>8)toast.style.transform='translate(calc(-50% + '+dragX+'px),'+Math.min(18,Math.max(-18,dragY))+'px)';else if(Math.abs(dragY)>8)toast.style.transform='translate(-50%,'+dragY+'px)'});
+    toast.addEventListener('pointerup',()=>{if(!swiping)return;swiping=false;toast.style.transition='opacity .22s ease,transform .22s ease';if(Math.abs(dragX)>65||dragY<-48||dragY>65){dismiss();return}toast.style.transform='';if(Math.abs(dragX)<10&&Math.abs(dragY)<10){showPage('notifications');toast.classList.remove('show')}});
+    toast.addEventListener('pointercancel',()=>{swiping=false;toast.style.transition='';toast.style.transform=''});
   }
   const icons={purchase:'fa-bag-shopping',otp:'fa-message',deposit:'fa-wallet',failed:'fa-circle-exclamation',cancel:'fa-ban',expired:'fa-clock'};
   const icon=toast.querySelector('.nare-nokos-toast-icon i');if(icon)icon.className='fa-solid '+(icons[kind]||'fa-bell');
-  toast.querySelector('strong').textContent=title;
-  toast.querySelector('.nare-nokos-toast-message').textContent=description;
+  toast.querySelector('strong').textContent=title;toast.querySelector('.nare-nokos-toast-message').textContent=description;
+  toast.style.transition='';toast.style.transform='';toast.style.opacity='';
   toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
-  clearTimeout(window.nareNokosToastTimer);
-  window.nareNokosToastTimer=setTimeout(()=>toast.classList.remove('show'),6500);
+  clearTimeout(window.nareNokosToastTimer);window.nareNokosToastTimer=setTimeout(()=>toast.classList.remove('show'),8000);
 }
 function nareNokosRequestNotificationPermission(){
   if(!('Notification' in window))return Promise.resolve('unsupported');
@@ -3669,6 +3678,14 @@ document.addEventListener('DOMContentLoaded', function() {
     applyHistoryFilter();
     updateDepositSummary();
     restoreActiveDemoDeposit();
+});
+
+// Sinkronkan data lintas tab: saldo, deposit, transaksi Nokos, dan notifikasi.
+window.addEventListener('storage',event=>{
+  if(event.key===NARE_NOKOS_NOTIFICATIONS_KEY){try{const incoming=JSON.parse(event.newValue||'[]');if(Array.isArray(incoming)){nareNokosNotifications=incoming;nareNokosRenderNotifications()}}catch(e){}}
+  if(event.key===NARE_NOKOS_STORAGE){try{const incoming=JSON.parse(event.newValue||'[]');if(Array.isArray(incoming)){nareNokosTransactions=incoming;if(nareNokosCurrentDetailId){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t)nareNokosRenderDetail(t)}if(document.getElementById('nareNokosHistoryView').style.display!=='none')nareNokosRenderHistory()}}catch(e){}}
+  if(event.key===ACTIVE_DEPOSIT_STORAGE_KEY){try{const incoming=JSON.parse(event.newValue||'[]');demoDepositInvoices=Array.isArray(incoming)?incoming:[];updateActiveDepositCard()}catch(e){}}
+  if(event.key===NARE_BALANCE_STORAGE_KEY){const value=Number(event.newValue);if(Number.isFinite(value)&&value>=0){demoDepositBalance=value;updateDepositSummary()}}
 });
 
 /* TUTUP MODAL DENGAN ESC */
