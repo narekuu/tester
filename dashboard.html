@@ -1711,7 +1711,7 @@ main.container {
 .nokos-history-status{font-size:9px;font-weight:800;padding:5px 8px;border-radius:7px;background:#fff5df;color:#c38620}
 .nokos-history-card p{font-size:10px;color:var(--muted);line-height:1.6}
 
-.nare-nokos-toast{position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top));left:50%;width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:11px;padding:13px 15px;background:#fff;border:1px solid #e6edf3;border-radius:16px;box-shadow:0 12px 36px rgba(16,29,61,.22);opacity:0;pointer-events:none;transform:translate(-50%,-22px) scale(.98);transition:opacity .24s ease,transform .24s ease;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.nare-nokos-toast{position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top));left:50%;width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:11px;padding:13px 15px;background:#fff;border:1px solid #e6edf3;border-radius:16px;box-shadow:0 12px 36px rgba(16,29,61,.22);opacity:0;pointer-events:none;transform:translate(-50%,-22px) scale(.98);transition:opacity .24s ease,transform .24s ease;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
 .nare-nokos-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
 .nare-nokos-toast-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#e8f7fb;color:#168eb5;font-size:17px}
 .nare-nokos-toast-copy{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}
@@ -3154,11 +3154,13 @@ function nareNokosShowToast(title,description,kind){
     toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><span class="nare-nokos-toast-brand">NARE PEDIA · PESAN BARU</span><strong></strong><span class="nare-nokos-toast-message"></span></div>';
     document.body.appendChild(toast);
     let startX=0,startY=0,dragX=0,dragY=0,swiping=false;
-    const dismiss=()=>{toast.classList.remove('show');toast.style.transform='translate(-50%,-28px)';toast.style.opacity='0';setTimeout(()=>{toast.style.transform='';toast.style.opacity=''},260)};
-    toast.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;dragX=0;dragY=0;swiping=true;toast.style.transition='none';if(toast.setPointerCapture)toast.setPointerCapture(e.pointerId)});
-    toast.addEventListener('pointermove',e=>{if(!swiping)return;dragX=e.clientX-startX;dragY=e.clientY-startY;if(Math.abs(dragX)>Math.abs(dragY)&&Math.abs(dragX)>8)toast.style.transform='translate(calc(-50% + '+dragX+'px),'+Math.min(18,Math.max(-18,dragY))+'px)';else if(Math.abs(dragY)>8)toast.style.transform='translate(-50%,'+dragY+'px)'});
-    toast.addEventListener('pointerup',()=>{if(!swiping)return;swiping=false;toast.style.transition='opacity .22s ease,transform .22s ease';if(Math.abs(dragX)>65||dragY<-48||dragY>65){dismiss();return}toast.style.transform='';if(Math.abs(dragX)<10&&Math.abs(dragY)<10){showPage('notifications');toast.classList.remove('show')}});
-    toast.addEventListener('pointercancel',()=>{swiping=false;toast.style.transition='';toast.style.transform=''});
+    const resetToast=()=>{swiping=false;toast.style.transition='transform .22s ease,opacity .22s ease';toast.style.transform='translate(-50%,0) scale(1)';toast.style.opacity='1'};
+    const dismiss=()=>{toast.classList.remove('show');toast.style.transition='opacity .2s ease,transform .2s ease';toast.style.transform='translate(-50%,-90px)';toast.style.opacity='0';setTimeout(()=>{toast.style.transform='';toast.style.opacity=''},230)};
+    toast.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragX=0;dragY=0;swiping=true;toast.style.transition='none';if(toast.setPointerCapture)toast.setPointerCapture(e.pointerId)});
+    toast.addEventListener('pointermove',e=>{if(!swiping)return;dragX=e.clientX-startX;dragY=e.clientY-startY;const horizontal=Math.abs(dragX)>=Math.abs(dragY);if(horizontal){dragX=Math.max(-105,Math.min(105,dragX));dragY=0;toast.style.transform='translate(calc(-50% + '+dragX+'px),0)'}else{dragX=0;dragY=Math.max(-105,Math.min(0,dragY));toast.style.transform='translate(-50%,'+dragY+'px)'}});
+    toast.addEventListener('pointerup',()=>{if(!swiping)return;const shouldDismiss=Math.abs(dragX)>=75||dragY<=-65;if(shouldDismiss){swiping=false;dismiss();return}const wasTap=Math.abs(dragX)<10&&Math.abs(dragY)<10;resetToast();if(wasTap){showPage('notifications');toast.classList.remove('show')}});
+    toast.addEventListener('pointercancel',resetToast);
+    toast.addEventListener('lostpointercapture',()=>{if(swiping)resetToast()});
   }
   const icons={purchase:'fa-bag-shopping',otp:'fa-message',deposit:'fa-wallet',failed:'fa-circle-exclamation',cancel:'fa-ban',expired:'fa-clock'};
   const icon=toast.querySelector('.nare-nokos-toast-icon i');if(icon)icon.className='fa-solid '+(icons[kind]||'fa-bell');
@@ -3449,6 +3451,15 @@ function nareReconcileActivityNotifications(){
   });
   if(changed){nareNokosNotifications.sort((a,b)=>Number(b.createdAt)-Number(a.createdAt));nareNokosSaveNotifications()}
 }
+function nareUpdateHistoryStats(rows){
+  const counts={total:rows.length,success:0,pending:0,failed:0};
+  rows.forEach(row=>{if(row.status==='success')counts.success++;else if(row.status==='pending')counts.pending++;else counts.failed++});
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value)};
+  set('totalTransactions',counts.total);
+  set('successfulTransactions',counts.success);
+  set('pendingTransactions',counts.pending);
+  set('failedTransactions',counts.failed);
+}
 function nareRenderUnifiedHistory(){
   nareRenderHomeRecentTransactions();
   const host=document.getElementById('historyTransactions');if(!host)return;
@@ -3463,6 +3474,7 @@ function nareRenderUnifiedHistory(){
     rows.push({type:'deposit',status,title:'Deposit Saldo',price:'+Rp'+Number(d.amount||0).toLocaleString('id-ID'),createdAt:Number(d.createdAt)||Date.now(),id:d.id,method:'QRIS'});
   });
   rows.sort((a,b)=>b.createdAt-a.createdAt);
+  nareUpdateHistoryStats(rows);
   host.innerHTML=rows.map(r=>{
     const date=new Date(r.createdAt);
     const iso=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
