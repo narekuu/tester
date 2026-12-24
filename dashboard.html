@@ -1687,6 +1687,14 @@ main.container {
 .nokos-detail-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f0f3f6;padding-bottom:10px;font-size:10px}
 .nokos-detail-row:last-child{border:0;padding-bottom:0}.nokos-detail-row span{color:var(--muted)}.nokos-detail-row strong{text-align:right;color:var(--dark)}
 .nokos-detail-number h3{font-size:12px;color:var(--dark);margin-bottom:12px}
+.nokos-demo-tag{float:right;font-size:8px;letter-spacing:.4px;background:#fff5df;color:#b7791f;border-radius:6px;padding:5px 7px}
+.nokos-demo-credential{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#f5f9fc;border:1px solid var(--border);border-radius:11px;margin-top:9px}
+.nokos-demo-credential>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.nokos-demo-credential span{font-size:9px;color:var(--muted)}
+.nokos-demo-credential strong{font-size:14px;letter-spacing:.4px;color:var(--dark);overflow-wrap:anywhere}
+.nokos-copy-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid rgba(22,142,181,.2);border-radius:8px;background:#eaf8fb;color:var(--blue);font:700 9px Inter,Arial;cursor:pointer}
+.nokos-copy-btn:disabled{opacity:.8}
+
 .nokos-detail-number-value{background:#f5f9fc;border-radius:10px;padding:12px;font-size:13px;font-weight:800;color:var(--blue);margin-bottom:8px}
 .nokos-detail-number p{font-size:10px;color:var(--muted);line-height:1.6;margin:5px 0 12px}
 .nokos-detail-timer{font-size:11px;line-height:1.7;color:var(--muted)}
@@ -1971,9 +1979,10 @@ main.container {
         <div class="nokos-detail-rows" id="nareNokosDetailRows"></div>
       </div>
       <div class="nokos-detail-card nokos-detail-number">
-        <h3>Informasi Nomor</h3><div class="nokos-detail-number-value" id="nareNokosDetailNumber">Nomor demo belum tersedia</div>
-        <p>Nomor virtual dan OTP belum terhubung dengan penyedia layanan.</p>
-        <div class="nokos-detail-number-value" id="nareNokosDetailOtp">OTP belum tersedia</div>
+        <h3>Informasi Nomor <span class="nokos-demo-tag">SIMULASI</span></h3>
+        <p>Nomor dan OTP berikut hanya data demo, bukan nomor aktif dari penyedia layanan.</p>
+        <div class="nokos-demo-credential"><div><span>Nomor Virtual</span><strong id="nareNokosDetailNumber">-</strong></div><button type="button" class="nokos-copy-btn" id="nareNokosCopyNumber" onclick="nareNokosCopy(document.getElementById('nareNokosDetailNumber').textContent,this)"><i class="fa-regular fa-copy"></i> Salin</button></div>
+        <div class="nokos-demo-credential"><div><span>Kode OTP</span><strong id="nareNokosDetailOtp">-</strong></div><button type="button" class="nokos-copy-btn" id="nareNokosCopyOtp" onclick="nareNokosCopy(document.getElementById('nareNokosDetailOtp').textContent,this)"><i class="fa-regular fa-copy"></i> Salin</button></div>
       </div>
       <div class="nokos-detail-card nokos-detail-timer" id="nareNokosDetailTimer"></div>
       <div class="nokos-detail-actions" id="nareNokosDetailActions"></div>
@@ -2787,8 +2796,28 @@ function nareNokosRenderNumbers(){
 }
 let nareNokosHistoryPage=1;
 let nareNokosCurrentDetailId=null;
-const NARE_NOKOS_CANCEL_DELAY=60*1000;
-const NARE_NOKOS_LIFETIME=20*60*1000;
+const NARE_NOKOS_CANCEL_DELAY=2*60*1000;
+const NARE_NOKOS_LIFETIME=15*60*1000;
+function nareNokosEnsureDemoCredentials(trx){
+  if(!trx)return;
+  const digits=String(trx.id||'123456789012').replace(/\\D/g,'').padStart(12,'0');
+  if(!trx.demoNumber){
+    const countryDigits=String(trx.code||'62').replace(/\\D/g,'')||'62';
+    trx.demoNumber='+'+countryDigits+'812'+digits.slice(-7);
+  }
+  if(!trx.demoOtp)trx.demoOtp=digits.slice(-6);
+}
+function nareNokosCopy(value,button){
+  const text=String(value||'');
+  const done=()=>{if(button){const old=button.innerHTML;button.innerHTML='<i class="fa-solid fa-check"></i> Tersalin';button.disabled=true;setTimeout(()=>{button.innerHTML=old;button.disabled=false},1400)}};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(()=>nareNokosCopyFallback(text,done))}
+  else nareNokosCopyFallback(text,done);
+}
+function nareNokosCopyFallback(text,done){
+  const field=document.createElement('textarea');field.value=text;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+  try{if(document.execCommand('copy'))done();else alert('Tidak dapat menyalin otomatis. Silakan salin secara manual.')}catch(e){alert('Tidak dapat menyalin otomatis. Silakan salin secara manual.')}
+  field.remove();
+}
 function nareNokosStatus(trx){
   if(trx.status==='Dibatalkan')return 'dibatalkan';
   if(trx.status==='Selesai')return 'selesai';
@@ -2805,13 +2834,14 @@ function nareNokosBuy(provider,price,stock){
   const now=Date.now();
   const id='NKS-'+String(Math.floor(100000000000+Math.random()*900000000000));
   const trx={id,createdAt:now,service:nareNokosSelectedService.name,country:nareNokosSelectedCountry.name,flag:nareNokosSelectedCountry.flag,code:nareNokosSelectedCountry.code,provider,price,status:'Aktif',cancelAvailableAt:now+NARE_NOKOS_CANCEL_DELAY,expiresAt:now+NARE_NOKOS_LIFETIME};
+  nareNokosEnsureDemoCredentials(trx);
   nareNokosTransactions.unshift(trx);nareNokosSave();
   document.getElementById('nareNokosModalContent').innerHTML=`
     <div class="nokos-info"><strong>Transaksi berhasil dibuat</strong><span>ID transaksi: ${trx.id}</span></div>
     <div class="nokos-number-card">
       <div class="nokos-number-details"><div><div class="nokos-detail-label">Layanan</div><div class="nokos-detail-value">${trx.service}</div></div><div><div class="nokos-detail-label">Negara</div><div class="nokos-detail-value">${trx.flag} ${trx.country}</div></div><div><div class="nokos-detail-label">Provider</div><div class="nokos-detail-value">${trx.provider}</div></div><div><div class="nokos-detail-label">Harga</div><div class="nokos-detail-value">${nareNokosMoney(trx.price)}</div></div></div>
-      <div class="nokos-detail-label">Nomor virtual</div><div class="nokos-detail-value">Nomor demo belum tersedia</div>
-      <div class="nokos-detail-label" style="margin-top:12px">Kode OTP</div><div class="nokos-detail-value">Belum tersedia</div>
+      <div class="nokos-demo-credential"><div><span>Nomor virtual (DEMO)</span><strong>${trx.demoNumber}</strong></div><button type="button" class="nokos-copy-btn" onclick="nareNokosCopy('${trx.demoNumber}',this)"><i class="fa-regular fa-copy"></i> Salin</button></div>
+      <div class="nokos-demo-credential"><div><span>Kode OTP (DEMO)</span><strong>${trx.demoOtp}</strong></div><button type="button" class="nokos-copy-btn" onclick="nareNokosCopy('${trx.demoOtp}',this)"><i class="fa-regular fa-copy"></i> Salin</button></div>
     </div>
     <div class="nokos-modal-actions"><button class="deposit-primary-btn" style="flex:1;margin-top:0" onclick="nareNokosCloseModal();nareNokosOpenTransaction('${trx.id}')">Lihat Detail Transaksi</button></div>`;
   document.getElementById('nareNokosModal').classList.remove('hidden');
@@ -2856,7 +2886,10 @@ function nareNokosOpenTransaction(id){
   nareNokosRenderDetail(trx);
 }
 function nareNokosRenderDetail(trx){
+  nareNokosEnsureDemoCredentials(trx);
   const state=nareNokosStatus(trx);
+  const numberEl=document.getElementById('nareNokosDetailNumber');if(numberEl)numberEl.textContent=trx.demoNumber;
+  const otpEl=document.getElementById('nareNokosDetailOtp');if(otpEl)otpEl.textContent=trx.demoOtp;
   const statusEl=document.getElementById('nareNokosDetailStatus');
   statusEl.textContent=nareNokosStatusLabel(state);statusEl.className='nokos-detail-status '+state;
   const rows=[['ID Transaksi',trx.id],['Tanggal',nareNokosFormatDate(trx.createdAt)],['Layanan',trx.service],['Negara',trx.flag+' '+trx.country],['Kode Negara',trx.code],['Provider',trx.provider],['Harga',nareNokosMoney(trx.price)],['Status',nareNokosStatusLabel(state)]];
