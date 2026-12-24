@@ -3184,6 +3184,7 @@ function toggleBalance() {
 /* ================= NOTIFIKASI ================= */
 
 const NARE_NOKOS_NOTIFICATIONS_KEY='narePediaNokosNotifications';
+let currentFilter='all';
 let nareNokosNotifications=[];
 try{const stored=JSON.parse(localStorage.getItem(NARE_NOKOS_NOTIFICATIONS_KEY)||'[]');if(Array.isArray(stored))nareNokosNotifications=stored}catch(e){}
 nareNokosRenderNotifications();
@@ -3264,15 +3265,14 @@ function updateNotificationSummary() {
 
     const headerDot = document.getElementById('headerNotificationDot');
 
-    if (unreadCount > 0) {
+    if (headerDot && unreadCount > 0) {
         headerDot.textContent = unreadCount > 99
             ? '+99'
             : unreadCount;
 
         headerDot.classList.remove('hidden');
     } else {
-        headerDot.textContent = '';
-        headerDot.classList.add('hidden');
+        if(headerDot){headerDot.textContent = '';headerDot.classList.add('hidden');}
     }
 
     applyNotificationFilter();
@@ -3316,8 +3316,8 @@ function applyNotificationFilter() {
         group.style.display = visibleCards ? 'block' : 'none';
     });
 
-    document.getElementById('emptyNotification')
-        .classList.toggle('show', visibleCount === 0);
+    const emptyState=document.getElementById('emptyNotification');
+    if(emptyState)emptyState.classList.toggle('show', visibleCount === 0);
 }
 
 /* TANDAI SEMUA DIBACA */
