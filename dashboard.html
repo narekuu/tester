@@ -1511,12 +1511,18 @@ a {
 
 /* RUANG AMAN DI BAWAH KONTEN AGAR TIDAK TERTUTUP NAVIGASI */
 main.container {
-    padding-bottom: calc(145px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(190px + env(safe-area-inset-bottom)) !important;
 }
 
 .bottom-nav {
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    min-height:78px;
 }
+
+/* Semua halaman memakai ruang bawah yang sama agar konten terakhir tidak tertutup navigasi. */
+main.container > .page.active { padding-bottom: 8px; }
+#profilePage { margin-top: 0; }
+
 
 
 
@@ -1768,7 +1774,6 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 .profile-menu-item:active{background:#f8fcfd}
 .profile-logout{color:#e05252}
 .profile-logout .profile-menu-icon{background:#fff0f0;color:#e05252}
-.profile-version{text-align:center;color:#a0acb9;font-size:9px;margin:18px 0 4px}
 
 </style>
 </head>
@@ -2591,7 +2596,7 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
       <button class="profile-menu-item profile-logout" onclick="showMessage('Fitur keluar akan aktif setelah sistem login terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span class="profile-menu-copy"><strong>Keluar</strong><small>Keluar dari akun NARE PEDIA</small></span><i class="fa-solid fa-chevron-right"></i></button>
     </div>
   </section>
-  <div class="profile-version">NARE PEDIA • Versi 1.0</div>
+  
 </div>
 
 <!-- ================= BOTTOM NAVIGATION ================= -->
@@ -2664,10 +2669,7 @@ function showPage(page) {
 
     updateActiveNavigation(page);
 
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 /* NAVIGASI MENU */
@@ -3283,12 +3285,12 @@ nareNokosRenderNotifications();
 function nareNokosSaveNotifications(){try{localStorage.setItem(NARE_NOKOS_NOTIFICATIONS_KEY,JSON.stringify(nareNokosNotifications))}catch(e){}}
 function nareNokosShowToast(title,description,kind){
   let toast=document.getElementById('nareNokosToast');
+  let toastDismissed=false;
   if(!toast){
     toast=document.createElement('div');toast.id='nareNokosToast';toast.className='nare-nokos-toast';
     toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><span class="nare-nokos-toast-brand">NARE PEDIA · PESAN BARU</span><strong></strong><span class="nare-nokos-toast-message"></span></div>';
     document.body.appendChild(toast);
     let startX=0,startY=0,dragX=0,dragY=0,swiping=false;
-    let toastDismissed=false;
     const hideToast=()=>{
       swiping=false;toastDismissed=true;toast.classList.remove('show');
       toast.style.transition='opacity .18s ease,transform .18s ease';
