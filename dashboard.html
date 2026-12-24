@@ -1728,6 +1728,15 @@ main.container {
 @media(min-width:650px){.nokos-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.nokos-toolbar{grid-template-columns:minmax(0,1fr) 118px}.nokos-service-card{min-height:116px;padding:14px 12px}}
 
+
+/* Hilangkan kotak/highlight biru transparan saat tombol disentuh atau diklik. */
+button,a,[role="button"],input,select,textarea{
+  -webkit-tap-highlight-color:transparent;
+}
+button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,[role="button"]:focus-visible{
+  outline:none!important;
+  box-shadow:none!important;
+}
 </style>
 </head>
 
@@ -2166,23 +2175,7 @@ main.container {
             >
         </div>
 
-        <div class="history-transactions" id="historyTransactions">
-
-            <!-- TRANSAKSI 1: DEPOSIT -->
-            <button class="history-transaction"
-                data-type="deposit"
-                data-status="success"
-                data-title="Deposit Saldo"
-                data-price="+Rp50.000"
-                data-date="23 Desember 2026 · 12:10"
-                data-date-iso="2026-12-23"
-                data-id="TRX-285810429461"
-                data-method="Transfer Bank"
-                onclick="openTransactionDetail(this)">
-
-                <div class="history-transaction-icon deposit">
-                    <i class="fa-solid fa-wallet"></i>
-                </div>
+        <div class="history-transactions" id="historyTransactions"></div>
 
                 <div class="history-transaction-info">
                     <h4>Deposit Saldo</h4>
@@ -2612,6 +2605,8 @@ function showPage(page) {
 
     if (page === 'notifications') {
         document.getElementById('notificationsPage').classList.add('active');
+        try{const fresh=JSON.parse(localStorage.getItem(NARE_NOKOS_NOTIFICATIONS_KEY)||'[]');if(Array.isArray(fresh))nareNokosNotifications=fresh}catch(e){}
+        nareNokosRenderNotifications();
         updateNotificationSummary();
     } else if (page === 'riwayat') {
         document.getElementById('riwayatPage').classList.add('active');
@@ -2850,7 +2845,7 @@ function nareNokosRefreshStatuses(){
     const state=nareNokosStatus(t);
     if(before!==t.status||state==='kadaluarsa')changed=true;
   });
-  if(changed)nareNokosSave();
+  if(changed){nareNokosSave();nareRenderUnifiedHistory()}
 }
 function nareNokosBuy(provider,price,stock){
   if(!nareNokosSelectedService||!nareNokosSelectedCountry||stock<=0)return;
@@ -2861,7 +2856,7 @@ function nareNokosBuy(provider,price,stock){
   const trx={id,createdAt:now,service:nareNokosSelectedService.name,country:nareNokosSelectedCountry.name,flag:nareNokosSelectedCountry.flag,code:nareNokosSelectedCountry.code,provider,price,status:'Aktif',cancelAvailableAt:now+NARE_NOKOS_CANCEL_DELAY,expiresAt:now+NARE_NOKOS_LIFETIME};
   trx.otpAvailableAt=now+3*60*1000;trx.otpReceived=false;
   nareNokosEnsureDemoCredentials(trx);
-  nareNokosTransactions.unshift(trx);nareNokosSave();
+  nareNokosTransactions.unshift(trx);nareNokosSave();nareRenderUnifiedHistory();
   document.getElementById('nareNokosModalContent').innerHTML=`
     <div class="nokos-info"><strong>Transaksi berhasil dibuat</strong><span>ID transaksi: ${trx.id}</span></div>
     <div class="nokos-number-card">
@@ -2941,7 +2936,7 @@ function nareNokosCancelTransaction(id){
   if(nareNokosStatus(trx)!=='aktif'){alert('Transaksi ini tidak dapat dibatalkan.');return}
   if(Date.now()<Number(trx.cancelAvailableAt)){alert('Pembatalan belum tersedia. Silakan tunggu sampai 2 menit.');return}
   if(!confirm('Yakin ingin membatalkan transaksi ini?'))return;
-  trx.status='Dibatalkan';trx.cancelledAt=Date.now();nareNokosSave();
+  trx.status='Dibatalkan';trx.cancelledAt=Date.now();nareNokosSave();nareRenderUnifiedHistory();
   nareNokosAddNotification('Transaksi Nokos Dibatalkan','Transaksi '+trx.id+' berhasil dibatalkan.','cancel-'+trx.id);
   nareNokosRenderDetail(trx);
 }
@@ -2986,7 +2981,7 @@ function removeExpiredDeposits() {
     demoDepositInvoices = demoDepositInvoices.filter(invoice =>
         invoice && invoice.id && Number(invoice.amount) >= 1000 && Number(invoice.expiresAt) > now
     );
-    expiredInvoices.forEach(invoice=>{if(typeof nareNokosAddNotification==='function')nareNokosAddNotification('Deposit Kedaluwarsa','Waktu pembayaran invoice '+invoice.id+' telah habis.','expired-'+invoice.id)});
+    expiredInvoices.forEach(invoice=>{nareUpsertDepositHistory(invoice,'expired');if(typeof nareNokosAddNotification==='function')nareNokosAddNotification('Deposit Kedaluwarsa','Waktu pembayaran invoice '+invoice.id+' telah habis.','expired-'+invoice.id)});
     if (demoDepositInvoices.length !== before) {
         if (currentDemoInvoice && !demoDepositInvoices.some(item => item.id === currentDemoInvoice.id)) {
             currentDemoInvoice = null;
@@ -3084,6 +3079,7 @@ function createDemoDeposit() {
     // Setiap pembuatan deposit menambah invoice baru, bukan menimpa deposit lama.
     demoDepositInvoices.push(currentDemoInvoice);
     saveActiveDemoDeposit();
+    nareUpsertDepositHistory(currentDemoInvoice,'pending');
     updateActiveDepositCard();
     openDepositInvoice();
     if(typeof nareNokosAddNotification==='function')nareNokosAddNotification('Deposit Dibuat','Invoice '+currentDemoInvoice.id+' sebesar '+formatRupiah(currentDemoInvoice.amount)+' berhasil dibuat.','deposit-create-'+currentDemoInvoice.id);
@@ -3133,6 +3129,7 @@ function simulateDepositSuccess() {
         showMessage('Waktu pembayaran deposit ini sudah habis.');
         return;
     }
+    nareUpsertDepositHistory(completedInvoice,'success');
     demoDepositBalance += currentDemoInvoice.amount;
     try{localStorage.setItem(NARE_BALANCE_STORAGE_KEY,String(demoDepositBalance))}catch(e){}
     document.getElementById('depositCurrentBalance').textContent = formatRupiah(demoDepositBalance);
@@ -3239,8 +3236,8 @@ function nareNokosAddNotification(title,description,id){
 function nareNokosRenderNotifications(){
   const list=document.querySelector('#notificationContainer .notification-group .notification-list');
   if(!list)return;
-  list.querySelectorAll('[data-nare-notification]').forEach(el=>el.remove());
-  nareNokosNotifications.forEach(n=>{
+  list.innerHTML='';
+  nareNokosNotifications.slice().sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).forEach(n=>{
     const card=document.createElement('button');card.type='button';
     card.className='notification-card '+(n.read?'read':'unread');
     card.dataset.read=n.read?'true':'false';card.dataset.category='transaction';card.dataset.nareNotification=n.id;
@@ -3417,6 +3414,48 @@ function getHistoryDate(transaction) {
         return new Date(parts[0], parts[1] - 1, parts[2]);
     }
     return null;
+}
+
+const NARE_DEPOSIT_HISTORY_KEY='narePediaDepositHistory';
+function nareReadDepositHistory(){
+  try{const value=JSON.parse(localStorage.getItem(NARE_DEPOSIT_HISTORY_KEY)||'[]');return Array.isArray(value)?value:[]}catch(e){return[]}
+}
+function nareWriteDepositHistory(items){
+  try{localStorage.setItem(NARE_DEPOSIT_HISTORY_KEY,JSON.stringify(items))}catch(e){}
+}
+function nareUpsertDepositHistory(invoice,status){
+  if(!invoice||!invoice.id)return;
+  const items=nareReadDepositHistory();
+  const index=items.findIndex(x=>x.id===invoice.id);
+  const item={id:invoice.id,amount:Number(invoice.amount)||0,createdAt:Number(invoice.createdAt)||Date.now(),status};
+  if(index>=0)items[index]={...items[index],...item};else items.unshift(item);
+  nareWriteDepositHistory(items);
+  nareRenderUnifiedHistory();
+}
+function nareRenderUnifiedHistory(){
+  const host=document.getElementById('historyTransactions');if(!host)return;
+  const rows=[];
+  (Array.isArray(nareNokosTransactions)?nareNokosTransactions:[]).forEach(t=>{
+    const state=typeof nareNokosStatus==='function'?nareNokosStatus(t):String(t.status||'aktif').toLowerCase();
+    const status=state==='selesai'?'success':state==='dibatalkan'||state==='kadaluarsa'?'failed':'pending';
+    rows.push({type:'purchase',status,title:'Pembelian Nokos - '+(t.service||'Nokos'),price:'-Rp'+Number(t.price||0).toLocaleString('id-ID'),createdAt:Number(t.createdAt)||Date.now(),id:t.id,method:'Saldo NARE PEDIA'});
+  });
+  nareReadDepositHistory().forEach(d=>{
+    const status=d.status==='success'?'success':d.status==='failed'||d.status==='expired'?'failed':'pending';
+    rows.push({type:'deposit',status,title:'Deposit Saldo',price:'+Rp'+Number(d.amount||0).toLocaleString('id-ID'),createdAt:Number(d.createdAt)||Date.now(),id:d.id,method:'QRIS'});
+  });
+  rows.sort((a,b)=>b.createdAt-a.createdAt);
+  host.innerHTML=rows.map(r=>{
+    const date=new Date(r.createdAt);
+    const iso=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+    const dateText=date.toLocaleString('id-ID',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    const statusText=r.status==='success'?'Berhasil':r.status==='pending'?'Pending':'Gagal';
+    const iconClass=r.type==='deposit'?'deposit':r.status==='failed'?'failed':'purchase';
+    const icon=r.type==='deposit'?'fa-wallet':'fa-mobile-screen-button';
+    const priceClass=r.type==='deposit'?'plus':'minus';
+    return '<button class="history-transaction" type="button" data-type="'+r.type+'" data-status="'+r.status+'" data-title="'+String(r.title).replace(/"/g,'&quot;')+'" data-price="'+r.price+'" data-date="'+dateText+'" data-date-iso="'+iso+'" data-id="'+r.id+'" data-method="'+r.method+'" onclick="openTransactionDetail(this)"><div class="history-transaction-icon '+iconClass+'"><i class="fa-solid '+icon+'"></i></div><div class="history-transaction-info"><h4>'+r.title+'</h4><p>'+dateText+'</p></div><div class="history-transaction-right"><div class="history-transaction-price '+priceClass+'">'+r.price+'</div><span class="history-status '+r.status+'">'+statusText+'</span></div></button>';
+  }).join('');
+  applyHistoryFilter();
 }
 
 function applyHistoryFilter() {
@@ -3675,6 +3714,8 @@ startBannerTimer();
 
 /* INISIALISASI FILTER & PAGINATION RIWAYAT */
 document.addEventListener('DOMContentLoaded', function() {
+    nareRenderUnifiedHistory();
+    nareNokosRenderNotifications();
     applyHistoryFilter();
     updateDepositSummary();
     restoreActiveDemoDeposit();
@@ -3683,9 +3724,10 @@ document.addEventListener('DOMContentLoaded', function() {
 // Sinkronkan data lintas tab: saldo, deposit, transaksi Nokos, dan notifikasi.
 window.addEventListener('storage',event=>{
   if(event.key===NARE_NOKOS_NOTIFICATIONS_KEY){try{const incoming=JSON.parse(event.newValue||'[]');if(Array.isArray(incoming)){nareNokosNotifications=incoming;nareNokosRenderNotifications()}}catch(e){}}
-  if(event.key===NARE_NOKOS_STORAGE){try{const incoming=JSON.parse(event.newValue||'[]');if(Array.isArray(incoming)){nareNokosTransactions=incoming;if(nareNokosCurrentDetailId){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t)nareNokosRenderDetail(t)}if(document.getElementById('nareNokosHistoryView').style.display!=='none')nareNokosRenderHistory()}}catch(e){}}
+  if(event.key===NARE_NOKOS_STORAGE){try{const incoming=JSON.parse(event.newValue||'[]');if(Array.isArray(incoming)){nareNokosTransactions=incoming;nareRenderUnifiedHistory();if(nareNokosCurrentDetailId){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t)nareNokosRenderDetail(t)}if(document.getElementById('nareNokosHistoryView').style.display!=='none')nareNokosRenderHistory()}}catch(e){}}
   if(event.key===ACTIVE_DEPOSIT_STORAGE_KEY){try{const incoming=JSON.parse(event.newValue||'[]');demoDepositInvoices=Array.isArray(incoming)?incoming:[];updateActiveDepositCard()}catch(e){}}
   if(event.key===NARE_BALANCE_STORAGE_KEY){const value=Number(event.newValue);if(Number.isFinite(value)&&value>=0){demoDepositBalance=value;updateDepositSummary()}}
+  if(event.key===NARE_DEPOSIT_HISTORY_KEY)nareRenderUnifiedHistory();
 });
 
 /* TUTUP MODAL DENGAN ESC */
