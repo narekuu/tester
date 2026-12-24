@@ -1659,6 +1659,45 @@ main.container {
 .status.pending{color:#b7791f;background:#fff7df}
 .status.failed{color:#d34b4b;background:#fff0f0}
 .nokos-history-card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:9px}
+.deposit-page-title{font-size:22px;font-weight:800;color:var(--dark);margin:0 0 18px}
+.nokos-history-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.nokos-history-heading .nokos-description{margin-bottom:0}
+.nokos-history-count{white-space:nowrap;background:#eaf8fb;color:var(--blue);border-radius:20px;padding:7px 10px;font-size:10px;font-weight:800}
+.nokos-history-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.nokos-history-filters label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:var(--muted)}
+.nokos-history-filters select{height:42px;min-width:0;border:1px solid var(--border);border-radius:10px;background:#fff;padding:0 10px;font:11px Inter,Arial;color:var(--text)}
+.nokos-history-search{width:100%;margin-bottom:14px}
+.nokos-history-table-wrap{width:100%;overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+.nokos-history-table{width:100%;min-width:790px;border-collapse:collapse;text-align:left}
+.nokos-history-table th{background:#f5f9fc;color:#68788d;font-size:10px;font-weight:800;padding:13px 12px;white-space:nowrap}
+.nokos-history-table td{padding:13px 12px;border-top:1px solid var(--border);font-size:10px;color:var(--text);white-space:nowrap}
+.nokos-history-table .nokos-table-id{font-weight:800;color:var(--blue)}
+.nokos-table-status{display:inline-block;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800}
+.nokos-table-status.aktif{background:#e8f8f0;color:#159b69}.nokos-table-status.selesai{background:#eaf8fb;color:#168eb5}.nokos-table-status.dibatalkan{background:#fff0f0;color:#d34b4b}.nokos-table-status.kadaluarsa{background:#f1f2f4;color:#778397}
+.nokos-table-action{padding:7px 9px;border-radius:8px;background:#eaf8fb;color:var(--blue);font:700 9px Inter,Arial}
+.nokos-history-empty{text-align:center;padding:35px 15px;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:13px}
+.nokos-history-empty i{display:block;font-size:25px;margin-bottom:10px;color:#9aa9b9}.nokos-history-empty strong{display:block;font-size:12px;color:var(--dark);margin-bottom:5px}.nokos-history-empty span{font-size:10px}
+.nokos-history-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.nokos-history-pagination button{background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 11px;color:var(--blue);font:700 10px Inter,Arial}
+.nokos-history-pagination button:disabled{opacity:.4;cursor:not-allowed}.nokos-history-pagination span{font-size:10px;color:var(--muted);font-weight:700}
+.nokos-detail-card{background:#fff;border:1px solid var(--border);border-radius:15px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.nokos-detail-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:var(--dark);margin-bottom:14px}
+.nokos-detail-status{font-size:9px;border-radius:20px;padding:6px 9px;background:#e8f8f0;color:#159b69}
+.nokos-detail-rows{display:flex;flex-direction:column;gap:12px}
+.nokos-detail-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #f0f3f6;padding-bottom:10px;font-size:10px}
+.nokos-detail-row:last-child{border:0;padding-bottom:0}.nokos-detail-row span{color:var(--muted)}.nokos-detail-row strong{text-align:right;color:var(--dark)}
+.nokos-detail-number h3{font-size:12px;color:var(--dark);margin-bottom:12px}
+.nokos-detail-number-value{background:#f5f9fc;border-radius:10px;padding:12px;font-size:13px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.nokos-detail-number p{font-size:10px;color:var(--muted);line-height:1.6;margin:5px 0 12px}
+.nokos-detail-timer{font-size:11px;line-height:1.7;color:var(--muted)}
+.nokos-detail-timer strong{display:block;color:var(--dark);font-size:17px;margin:4px 0}
+.nokos-detail-actions{display:flex;gap:9px;flex-wrap:wrap}
+.nokos-detail-actions button{flex:1;min-width:135px;padding:12px;border-radius:10px;font:750 11px Inter,Arial}
+.nokos-detail-cancel{background:#fff0f0;color:#d34b4b;border:1px solid #f3caca}
+.nokos-detail-cancel:disabled{opacity:.45;cursor:not-allowed}
+.nokos-detail-back{background:#eaf8fb;color:var(--blue)}
+@media(max-width:480px){.nokos-history-heading{flex-direction:column}.nokos-history-filters{grid-template-columns:1fr 1fr}.nokos-detail-actions{flex-direction:column}.nokos-detail-actions button{width:100%}}
+
 .nokos-history-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .nokos-history-id{font-size:10px;color:var(--blue);font-weight:800}
 .nokos-history-status{font-size:9px;font-weight:800;padding:5px 8px;border-radius:7px;background:#fff5df;color:#c38620}
@@ -1869,7 +1908,7 @@ main.container {
   <div class="nokos-page">
     <section id="nareNokosServiceView">
       <div class="nokos-service-header">
-        <h3 class="nokos-section-title">Semua Layanan</h3>
+        <h3 class="nokos-section-title">Nokos</h3>
         <button class="nokos-history-shortcut" type="button" onclick="nareNokosShow('history')">
           <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Nomor
         </button>
@@ -1914,9 +1953,30 @@ main.container {
 
     <section id="nareNokosHistoryView" style="display:none">
       <button class="nokos-back" type="button" onclick="nareNokosShow('service')"><i class="fa-solid fa-arrow-left"></i> Kembali ke layanan</button>
-      <h2 class="nokos-heading">Riwayat Nomor</h2>
-      <p class="nokos-description">Daftar transaksi pembelian nomor virtual.</p>
-      <div id="nareNokosHistoryList"></div>
+      <div class="nokos-history-heading"><div><h2 class="nokos-heading">Riwayat Nomor</h2><p class="nokos-description">Pantau transaksi dan status pembelian nomor virtual.</p></div><span class="nokos-history-count" id="nareNokosHistoryCount">0 Transaksi</span></div>
+      <div class="nokos-history-filters">
+        <label><span>Periode</span><select id="nareNokosHistoryPeriod" onchange="nareNokosRenderHistory()"><option value="all">Semua Waktu</option><option value="today">Hari Ini</option><option value="7">7 Hari Terakhir</option><option value="30">30 Hari Terakhir</option><option value="90">90 Hari Terakhir</option></select></label>
+        <label><span>Status</span><select id="nareNokosHistoryStatus" onchange="nareNokosRenderHistory()"><option value="all">Semua Status</option><option value="aktif">Aktif</option><option value="selesai">Selesai</option><option value="dibatalkan">Dibatalkan</option><option value="kadaluarsa">Kedaluwarsa</option></select></label>
+      </div>
+      <label class="nokos-search nokos-history-search"><i class="fa-solid fa-magnifying-glass"></i><input id="nareNokosHistorySearch" type="search" placeholder="Cari ID, layanan, negara..." oninput="nareNokosRenderHistory()"></label>
+      <div class="nokos-history-table-wrap"><table class="nokos-history-table"><thead><tr><th>ID Transaksi</th><th>Tanggal</th><th>Layanan</th><th>Negara</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="nareNokosHistoryList"></tbody></table></div>
+      <div class="nokos-history-empty" id="nareNokosHistoryEmpty" style="display:none"><i class="fa-regular fa-folder-open"></i><strong>Belum ada transaksi</strong><span>Transaksi yang sesuai filter tidak ditemukan.</span></div>
+      <div class="nokos-history-pagination" id="nareNokosHistoryPagination"><button type="button" id="nareNokosHistoryPrev" onclick="nareNokosChangeHistoryPage(-1)">Sebelumnya</button><span id="nareNokosHistoryPageLabel">1 / 1</span><button type="button" id="nareNokosHistoryNext" onclick="nareNokosChangeHistoryPage(1)">Berikutnya</button></div>
+    </section>
+    <section id="nareNokosDetailView" style="display:none">
+      <button class="nokos-back" type="button" onclick="nareNokosShow('history')"><i class="fa-solid fa-arrow-left"></i> Kembali ke riwayat</button>
+      <h2 class="nokos-heading">Detail Transaksi</h2><p class="nokos-description">Informasi lengkap transaksi pembelian nomor virtual.</p>
+      <div class="nokos-detail-card">
+        <div class="nokos-detail-card-head"><span>Detail Transaksi</span><strong id="nareNokosDetailStatus" class="nokos-detail-status">Aktif</strong></div>
+        <div class="nokos-detail-rows" id="nareNokosDetailRows"></div>
+      </div>
+      <div class="nokos-detail-card nokos-detail-number">
+        <h3>Informasi Nomor</h3><div class="nokos-detail-number-value" id="nareNokosDetailNumber">Nomor demo belum tersedia</div>
+        <p>Nomor virtual dan OTP belum terhubung dengan penyedia layanan.</p>
+        <div class="nokos-detail-number-value" id="nareNokosDetailOtp">OTP belum tersedia</div>
+      </div>
+      <div class="nokos-detail-card nokos-detail-timer" id="nareNokosDetailTimer"></div>
+      <div class="nokos-detail-actions" id="nareNokosDetailActions"></div>
     </section>
   </div>
 </div>
@@ -1932,6 +1992,7 @@ main.container {
 <!-- ================= DEPOSIT PAGE ================= -->
 <div class="page" id="depositPage">
     <div class="deposit-page">
+        <h2 class="deposit-page-title">Deposit</h2>
         <section class="deposit-balance-card">
             <small>Saldo Saat Ini</small>
             <strong id="depositCurrentBalance">Rp 150.000</strong>
@@ -2652,11 +2713,13 @@ try{const saved=JSON.parse(localStorage.getItem(NARE_NOKOS_STORAGE)||'[]');if(Ar
 function nareNokosMoney(n){return 'Rp'+Number(n).toLocaleString('id-ID')}
 function nareNokosSave(){try{localStorage.setItem(NARE_NOKOS_STORAGE,JSON.stringify(nareNokosTransactions))}catch(e){}}
 function nareNokosShow(view){
-  ['service','country','number','history'].forEach(v=>{const el=document.getElementById('nareNokos'+v.charAt(0).toUpperCase()+v.slice(1)+'View');if(el)el.style.display=v===view?'block':'none'});
+  ['service','country','number','history','detail'].forEach(v=>{const el=document.getElementById('nareNokos'+v.charAt(0).toUpperCase()+v.slice(1)+'View');if(el)el.style.display=v===view?'block':'none'});
   if(view==='service'){document.getElementById('nareNokosSearch').value='';nareNokosRenderServices()}
+  if(view==='detail'){}
   if(view==='country')nareNokosRenderCountries()
   if(view==='number')nareNokosRenderNumbers()
-  if(view==='history')nareNokosRenderHistory()
+  if(view==='history'){nareNokosHistoryPage=1;nareNokosRenderHistory()}
+  if(view==='detail'){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t)nareNokosRenderDetail(t)}
   // Each Nokos screen has its own visual starting position.
   window.scrollTo(0,0);
 }
@@ -2722,52 +2785,101 @@ function nareNokosRenderNumbers(){
       <div class="nokos-number-bottom"><strong class="nokos-price">${nareNokosMoney(n.price)}</strong><button class="nokos-buy" type="button" ${n.stock<=0?'disabled':''} onclick="nareNokosBuy('${n.name}',${n.price},${n.stock})">Beli</button></div>
     </div>`).join(''):'<div class="nokos-empty">Nomor tidak ditemukan.</div>';
 }
+let nareNokosHistoryPage=1;
+let nareNokosCurrentDetailId=null;
+const NARE_NOKOS_CANCEL_DELAY=60*1000;
+const NARE_NOKOS_LIFETIME=20*60*1000;
+function nareNokosStatus(trx){
+  if(trx.status==='Dibatalkan')return 'dibatalkan';
+  if(trx.status==='Selesai')return 'selesai';
+  if(trx.status==='Kedaluwarsa')return 'kadaluarsa';
+  if(trx.expiresAt&&Date.now()>=Number(trx.expiresAt)){trx.status='Kedaluwarsa';return 'kadaluarsa'}
+  return 'aktif';
+}
+function nareNokosStatusLabel(status){return ({aktif:'Aktif',selesai:'Selesai',dibatalkan:'Dibatalkan',kadaluarsa:'Kedaluwarsa'})[status]||status}
+function nareNokosFormatDate(value){return new Date(value).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function nareNokosRemaining(ms){const sec=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function nareNokosRefreshStatuses(){let changed=false;nareNokosTransactions.forEach(t=>{const before=t.status;const state=nareNokosStatus(t);if(before!==t.status||state==='kadaluarsa')changed=true});if(changed)nareNokosSave()}
 function nareNokosBuy(provider,price,stock){
   if(!nareNokosSelectedService||!nareNokosSelectedCountry||stock<=0)return;
+  const now=Date.now();
   const id='NKS-'+String(Math.floor(100000000000+Math.random()*900000000000));
-  const trx={id,createdAt:Date.now(),service:nareNokosSelectedService.name,country:nareNokosSelectedCountry.name,flag:nareNokosSelectedCountry.flag,code:nareNokosSelectedCountry.code,provider,price,status:'Menunggu'};
+  const trx={id,createdAt:now,service:nareNokosSelectedService.name,country:nareNokosSelectedCountry.name,flag:nareNokosSelectedCountry.flag,code:nareNokosSelectedCountry.code,provider,price,status:'Aktif',cancelAvailableAt:now+NARE_NOKOS_CANCEL_DELAY,expiresAt:now+NARE_NOKOS_LIFETIME};
   nareNokosTransactions.unshift(trx);nareNokosSave();
   document.getElementById('nareNokosModalContent').innerHTML=`
-    <div class="nokos-info"><strong>Transaksi demo berhasil dibuat</strong><span>ID transaksi: ${trx.id}</span></div>
+    <div class="nokos-info"><strong>Transaksi berhasil dibuat</strong><span>ID transaksi: ${trx.id}</span></div>
     <div class="nokos-number-card">
       <div class="nokos-number-details"><div><div class="nokos-detail-label">Layanan</div><div class="nokos-detail-value">${trx.service}</div></div><div><div class="nokos-detail-label">Negara</div><div class="nokos-detail-value">${trx.flag} ${trx.country}</div></div><div><div class="nokos-detail-label">Provider</div><div class="nokos-detail-value">${trx.provider}</div></div><div><div class="nokos-detail-label">Harga</div><div class="nokos-detail-value">${nareNokosMoney(trx.price)}</div></div></div>
       <div class="nokos-detail-label">Nomor virtual</div><div class="nokos-detail-value">Nomor demo belum tersedia</div>
       <div class="nokos-detail-label" style="margin-top:12px">Kode OTP</div><div class="nokos-detail-value">Belum tersedia</div>
     </div>
-    <div class="nokos-modal-actions">
-      <button class="nokos-cancel-btn" type="button" onclick="nareNokosCancelTransaction('${trx.id}');nareNokosCloseModal()">Batalkan Pembelian</button>
-      <button class="deposit-primary-btn" style="flex:1;margin-top:0" onclick="nareNokosCloseModal();nareNokosShow('history')">Lihat Riwayat</button>
-    </div>`;
+    <div class="nokos-modal-actions"><button class="deposit-primary-btn" style="flex:1;margin-top:0" onclick="nareNokosCloseModal();nareNokosOpenTransaction('${trx.id}')">Lihat Detail Transaksi</button></div>`;
   document.getElementById('nareNokosModal').classList.remove('hidden');
 }
 function nareNokosCloseModal(){document.getElementById('nareNokosModal').classList.add('hidden')}
-function nareNokosCancelTransaction(id){
-  const trx=nareNokosTransactions.find(t=>t.id===id);
-  if(!trx||trx.status==='Dibatalkan')return;
-  trx.status='Dibatalkan';
-  trx.cancelledAt=Date.now();
-  nareNokosSave();
-  nareNokosRenderHistory();
-}
 function nareNokosRenderHistory(){
+  nareNokosRefreshStatuses();
   const el=document.getElementById('nareNokosHistoryList');
-  el.innerHTML=nareNokosTransactions.length?`
-    <div class="transaction-list">
-      ${nareNokosTransactions.map(t=>`
-        <div class="transaction-item nokos-history-transaction">
-          <div class="transaction-icon"><i class="fa-solid ${t.status==='Dibatalkan'?'fa-ban':'fa-sim-card'}"></i></div>
-          <div class="transaction-info">
-            <h4>${t.service} · ${t.flag} ${t.country}</h4>
-            <p>${t.id} · ${t.provider}</p>
-            <p>${new Date(t.createdAt).toLocaleString('id-ID')}</p>
-            ${t.status==='Menunggu'?`<button class="nokos-history-cancel" type="button" onclick="nareNokosCancelTransaction('${t.id}')">Batalkan pembelian</button>`:''}
-          </div>
-          <div class="transaction-right">
-            <div class="transaction-price">-${nareNokosMoney(t.price)}</div>
-            <span class="status ${t.status==='Dibatalkan'?'failed':'pending'}">${t.status}</span>
-          </div>
-        </div>`).join('')}
-    </div>`:'<div class="nokos-empty">Belum ada transaksi nomor.</div>';
+  const period=document.getElementById('nareNokosHistoryPeriod')?.value||'all';
+  const status=document.getElementById('nareNokosHistoryStatus')?.value||'all';
+  const keyword=(document.getElementById('nareNokosHistorySearch')?.value||'').toLowerCase().trim();
+  const now=new Date();now.setHours(0,0,0,0);
+  const filtered=nareNokosTransactions.filter(t=>{
+    const state=nareNokosStatus(t);
+    const d=new Date(t.createdAt);d.setHours(0,0,0,0);
+    const days=period==='today'?0:Number(period);
+    const matchesPeriod=period==='all'||(period==='today'?d.getTime()===now.getTime():((now-d)/86400000)<days);
+    const matchesStatus=status==='all'||state===status;
+    const text=[t.id,t.service,t.country,t.provider].join(' ').toLowerCase();
+    return matchesPeriod&&matchesStatus&&text.includes(keyword);
+  }).sort((a,b)=>b.createdAt-a.createdAt);
+  const count=document.getElementById('nareNokosHistoryCount');if(count)count.textContent=filtered.length+' Transaksi';
+  const pageSize=10,totalPages=Math.max(1,Math.ceil(filtered.length/pageSize));
+  nareNokosHistoryPage=Math.min(Math.max(1,nareNokosHistoryPage),totalPages);
+  const pageItems=filtered.slice((nareNokosHistoryPage-1)*pageSize,nareNokosHistoryPage*pageSize);
+  el.innerHTML=pageItems.map(t=>{
+    const state=nareNokosStatus(t);
+    return `<tr><td class="nokos-table-id">${t.id}</td><td>${nareNokosFormatDate(t.createdAt)}</td><td>${t.service}</td><td>${t.flag} ${t.country}</td><td>${nareNokosMoney(t.price)}</td><td><span class="nokos-table-status ${state}">${nareNokosStatusLabel(state)}</span></td><td><button class="nokos-table-action" type="button" onclick="nareNokosOpenTransaction('${t.id}')">Lihat Detail</button></td></tr>`;
+  }).join('');
+  document.getElementById('nareNokosHistoryEmpty').style.display=filtered.length?'none':'block';
+  document.getElementById('nareNokosHistoryPagination').style.display=filtered.length>pageSize?'flex':'none';
+  document.getElementById('nareNokosHistoryPrev').disabled=nareNokosHistoryPage<=1;
+  document.getElementById('nareNokosHistoryNext').disabled=nareNokosHistoryPage>=totalPages;
+  document.getElementById('nareNokosHistoryPageLabel').textContent=nareNokosHistoryPage+' / '+totalPages;
+}
+function nareNokosChangeHistoryPage(delta){nareNokosHistoryPage+=delta;nareNokosRenderHistory()}
+function nareNokosOpenTransaction(id){
+  nareNokosRefreshStatuses();
+  const trx=nareNokosTransactions.find(t=>t.id===id);if(!trx)return;
+  nareNokosCurrentDetailId=id;
+  nareNokosShow('detail');
+  nareNokosRenderDetail(trx);
+}
+function nareNokosRenderDetail(trx){
+  const state=nareNokosStatus(trx);
+  const statusEl=document.getElementById('nareNokosDetailStatus');
+  statusEl.textContent=nareNokosStatusLabel(state);statusEl.className='nokos-detail-status '+state;
+  const rows=[['ID Transaksi',trx.id],['Tanggal',nareNokosFormatDate(trx.createdAt)],['Layanan',trx.service],['Negara',trx.flag+' '+trx.country],['Kode Negara',trx.code],['Provider',trx.provider],['Harga',nareNokosMoney(trx.price)],['Status',nareNokosStatusLabel(state)]];
+  document.getElementById('nareNokosDetailRows').innerHTML=rows.map(r=>`<div class="nokos-detail-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('');
+  const timer=document.getElementById('nareNokosDetailTimer');
+  const actions=document.getElementById('nareNokosDetailActions');
+  if(state==='aktif'){
+    const left=Math.max(0,Number(trx.expiresAt)-Date.now());
+    const cancelLeft=Math.max(0,Number(trx.cancelAvailableAt)-Date.now());
+    timer.innerHTML=`<strong><i class="fa-regular fa-clock"></i> ${nareNokosRemaining(left)}</strong><span>Sisa waktu transaksi sebelum kedaluwarsa.</span><p>${cancelLeft>0?'Pembatalan tersedia dalam '+nareNokosRemaining(cancelLeft):'Transaksi sudah bisa dibatalkan.'}</p>`;
+    actions.innerHTML=`<button type="button" class="nokos-detail-cancel" onclick="nareNokosCancelTransaction('${trx.id}')" ${cancelLeft>0?'disabled':''}>Batalkan Transaksi</button><button type="button" class="nokos-detail-back" onclick="nareNokosShow('history')">Kembali ke Riwayat</button>`;
+  }else{
+    timer.innerHTML=state==='dibatalkan'?'Transaksi ini sudah dibatalkan.':state==='kadaluarsa'?'Masa berlaku transaksi sudah habis.':'Transaksi telah selesai.';
+    actions.innerHTML='<button type="button" class="nokos-detail-back" onclick="nareNokosShow(\'history\')">Kembali ke Riwayat</button>';
+  }
+}
+function nareNokosCancelTransaction(id){
+  const trx=nareNokosTransactions.find(t=>t.id===id);if(!trx)return;
+  if(nareNokosStatus(trx)!=='aktif'){alert('Transaksi ini tidak dapat dibatalkan.');return}
+  if(Date.now()<Number(trx.cancelAvailableAt)){alert('Pembatalan belum tersedia. Silakan tunggu hitung mundur selesai.');return}
+  if(!confirm('Yakin ingin membatalkan transaksi ini?'))return;
+  trx.status='Dibatalkan';trx.cancelledAt=Date.now();nareNokosSave();
+  nareNokosRenderDetail(trx);
 }
 document.getElementById('nareNokosSearch').addEventListener('input',nareNokosRenderServices);
 document.getElementById('nareNokosSort').addEventListener('change',nareNokosRenderServices);
@@ -2777,6 +2889,7 @@ document.getElementById('nareNokosNumberSearch').addEventListener('input',nareNo
 document.getElementById('nareNokosNumberSort').addEventListener('change',nareNokosRenderNumbers);
 document.getElementById('nareNokosModal').addEventListener('click',e=>{if(e.target.id==='nareNokosModal')nareNokosCloseModal()});
 nareNokosRenderServices();
+setInterval(()=>{nareNokosRefreshStatuses();if(nareNokosCurrentDetailId){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t&&document.getElementById('nareNokosDetailView').style.display!=='none')nareNokosRenderDetail(t)}},1000);
 
 
 /* ================= DEPOSIT QRIS DEMO ================= */
