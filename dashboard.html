@@ -1711,12 +1711,13 @@ main.container {
 .nokos-history-status{font-size:9px;font-weight:800;padding:5px 8px;border-radius:7px;background:#fff5df;color:#c38620}
 .nokos-history-card p{font-size:10px;color:var(--muted);line-height:1.6}
 
-.nare-nokos-toast{position:fixed;z-index:9999;top:calc(14px + env(safe-area-inset-top));left:50%;width:min(440px,calc(100% - 28px));display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fff;border:1px solid #e6edf3;border-radius:15px;box-shadow:0 12px 36px rgba(16,29,61,.2);opacity:0;pointer-events:none;transform:translate(-50%,-18px);transition:opacity .22s ease,transform .22s ease}
-.nare-nokos-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-.nare-nokos-toast-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#e8f7fb;color:#168eb5;font-size:16px}
+.nare-nokos-toast{position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top));left:50%;width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fff;border:1px solid #e6edf3;border-radius:16px;box-shadow:0 12px 36px rgba(16,29,61,.22);opacity:0;pointer-events:none;transform:translate(-50%,-22px) scale(.98);transition:opacity .24s ease,transform .24s ease;cursor:pointer}
+.nare-nokos-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+.nare-nokos-toast-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#e8f7fb;color:#168eb5;font-size:17px}
 .nare-nokos-toast-copy{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}
+.nare-nokos-toast-copy .nare-nokos-toast-brand{font-size:8px;letter-spacing:.55px;font-weight:800;color:#168eb5}
 .nare-nokos-toast-copy strong{font-size:12px;color:#101d3d}
-.nare-nokos-toast-copy span{font-size:10px;line-height:1.45;color:#718096}
+.nare-nokos-toast-copy .nare-nokos-toast-message{font-size:10px;line-height:1.45;color:#718096}
 .nare-nokos-toast>button{border:0;background:transparent;color:#718096;font-size:20px;padding:2px 5px}
 .nokos-modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(16,29,61,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .nokos-modal-overlay.hidden{display:none}
@@ -2808,12 +2809,11 @@ const NARE_NOKOS_CANCEL_DELAY=2*60*1000;
 const NARE_NOKOS_LIFETIME=15*60*1000;
 function nareNokosEnsureDemoCredentials(trx){
   if(!trx)return;
-  const digits=String(trx.id||'123456789012').replace(/\\D/g,'').padStart(12,'0');
-  const existingDigits=String(trx.demoNumber||'').replace(/\\D/g,'');
-  const countryDigits=String(trx.code||'62').replace(/\\D/g,'')||'62';
-  const cleanDigits=existingDigits||countryDigits+'812'+digits.slice(-7);
-  trx.demoNumber='+'+cleanDigits.replace(/^0+/,'');
-  if(!trx.demoOtp)trx.demoOtp=digits.slice(-6);
+  const idDigits=String(trx.id||'123456789012').replace(/\D/g,'').padStart(12,'0');
+  const countryDigits=String(trx.code||'62').replace(/\D/g,'').replace(/^0+/,'')||'62';
+  trx.demoNumberDigits=countryDigits+'812'+idDigits.slice(-7);
+  trx.demoNumber='+'+trx.demoNumberDigits;
+  if(!trx.demoOtp)trx.demoOtp=idDigits.slice(-6);
   if(!trx.otpAvailableAt)trx.otpAvailableAt=Number(trx.createdAt||Date.now())+3*60*1000;
   if(typeof trx.otpReceived!=='boolean')trx.otpReceived=!!trx.otpReceivedAt;
 }
@@ -2980,10 +2980,12 @@ function saveActiveDemoDeposit() {
 
 function removeExpiredDeposits() {
     const now = Date.now();
+    const expiredInvoices=demoDepositInvoices.filter(invoice=>invoice&&invoice.id&&Number(invoice.expiresAt)<=now);
     const before = demoDepositInvoices.length;
     demoDepositInvoices = demoDepositInvoices.filter(invoice =>
         invoice && invoice.id && Number(invoice.amount) >= 1000 && Number(invoice.expiresAt) > now
     );
+    expiredInvoices.forEach(invoice=>{if(typeof nareNokosAddNotification==='function')nareNokosAddNotification('Deposit Kedaluwarsa','Waktu pembayaran invoice '+invoice.id+' telah habis.','expired-'+invoice.id)});
     if (demoDepositInvoices.length !== before) {
         if (currentDemoInvoice && !demoDepositInvoices.some(item => item.id === currentDemoInvoice.id)) {
             currentDemoInvoice = null;
@@ -3081,6 +3083,7 @@ function createDemoDeposit() {
     saveActiveDemoDeposit();
     updateActiveDepositCard();
     openDepositInvoice();
+    if(typeof nareNokosAddNotification==='function')nareNokosAddNotification('Deposit Dibuat','Invoice '+currentDemoInvoice.id+' sebesar '+formatRupiah(currentDemoInvoice.amount)+' berhasil dibuat.','deposit-create-'+currentDemoInvoice.id);
 }
 
 function openDepositInvoice() {
@@ -3121,6 +3124,7 @@ function continueActiveDeposit(id) {
 
 function simulateDepositSuccess() {
     if (!currentDemoInvoice) return;
+    const completedInvoice={...currentDemoInvoice};
     if (Date.now() >= Number(currentDemoInvoice.expiresAt)) {
         removeExpiredDeposits();
         showMessage('Waktu pembayaran deposit ini sudah habis.');
@@ -3137,6 +3141,7 @@ function simulateDepositSuccess() {
     document.getElementById('depositSuccess').classList.add('show');
     const balanceAmount = document.getElementById('balanceAmount');
     if (balanceAmount) balanceAmount.textContent = formatRupiah(demoDepositBalance);
+    if(typeof nareNokosAddNotification==='function')nareNokosAddNotification('Deposit Berhasil','Saldo berhasil ditambahkan sebesar '+formatRupiah(completedInvoice.amount)+'.','deposit-success-'+completedInvoice.id);
 }
 
 function resetDepositDemo() {
@@ -3183,17 +3188,22 @@ let nareNokosNotifications=[];
 try{const stored=JSON.parse(localStorage.getItem(NARE_NOKOS_NOTIFICATIONS_KEY)||'[]');if(Array.isArray(stored))nareNokosNotifications=stored}catch(e){}
 nareNokosRenderNotifications();
 function nareNokosSaveNotifications(){try{localStorage.setItem(NARE_NOKOS_NOTIFICATIONS_KEY,JSON.stringify(nareNokosNotifications))}catch(e){}}
-function nareNokosShowToast(title,description){
+function nareNokosShowToast(title,description,kind){
   let toast=document.getElementById('nareNokosToast');
   if(!toast){
     toast=document.createElement('div');toast.id='nareNokosToast';toast.className='nare-nokos-toast';
-    toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><strong></strong><span></span></div><button type="button" aria-label="Tutup">×</button>';
+    toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><span class="nare-nokos-toast-brand">NARE PEDIA · PESAN BARU</span><strong></strong><span class="nare-nokos-toast-message"></span></div><button type="button" aria-label="Tutup">×</button>';
     document.body.appendChild(toast);
     toast.querySelector('button').addEventListener('click',()=>toast.classList.remove('show'));
+    toast.addEventListener('click',e=>{if(e.target.closest('button'))return;showPage('notifications');toast.classList.remove('show')});
   }
-  toast.querySelector('strong').textContent=title;toast.querySelector('span').textContent=description;
-  toast.classList.add('show');clearTimeout(window.nareNokosToastTimer);
-  window.nareNokosToastTimer=setTimeout(()=>toast.classList.remove('show'),5200);
+  const icons={purchase:'fa-bag-shopping',otp:'fa-message',deposit:'fa-wallet',failed:'fa-circle-exclamation',cancel:'fa-ban',expired:'fa-clock'};
+  const icon=toast.querySelector('.nare-nokos-toast-icon i');if(icon)icon.className='fa-solid '+(icons[kind]||'fa-bell');
+  toast.querySelector('strong').textContent=title;
+  toast.querySelector('.nare-nokos-toast-message').textContent=description;
+  toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
+  clearTimeout(window.nareNokosToastTimer);
+  window.nareNokosToastTimer=setTimeout(()=>toast.classList.remove('show'),6500);
 }
 function nareNokosRequestNotificationPermission(){
   if(!('Notification' in window))return Promise.resolve('unsupported');
@@ -3213,7 +3223,7 @@ function nareNokosAddNotification(title,description,id){
   nareNokosNotifications.unshift({id,title,description,createdAt:Date.now(),read:false});
   nareNokosSaveNotifications();
   nareNokosRenderNotifications();
-  nareNokosShowToast(title,description);
+  nareNokosShowToast(title,description,(id||'').startsWith('otp-')?'otp':(id||'').startsWith('purchase-')?'purchase':(id||'').startsWith('cancel-')?'cancel':(id||'').startsWith('deposit-')?'deposit':(id||'').startsWith('expired-')?'expired':'failed');
   nareNokosSystemNotification(title,description);
 }
 function nareNokosRenderNotifications(){
