@@ -1737,6 +1737,39 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
   outline:none!important;
   box-shadow:none!important;
 }
+
+/* ================= PROFILE PAGE ================= */
+.profile-page-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.profile-page-heading h2{font-size:20px;color:var(--dark);font-weight:800}
+.profile-settings-btn{width:39px;height:39px;border-radius:12px;background:#fff;color:var(--blue);box-shadow:var(--shadow)}
+.profile-main-card{background:linear-gradient(120deg,#168eb5,#36bfd0);border-radius:20px;padding:23px;color:#fff;box-shadow:0 10px 25px rgba(22,142,181,.17);margin-bottom:22px}
+.profile-user-top{display:flex;align-items:center;gap:14px}
+.profile-avatar-large{width:62px;height:62px;min-width:62px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;overflow:hidden}
+.profile-avatar-large img{width:100%;height:100%;object-fit:cover}
+.profile-user-meta{min-width:0;flex:1}
+.profile-user-meta h3{font-size:17px;font-weight:800;margin-bottom:5px;overflow-wrap:anywhere}
+.profile-user-meta p{font-size:11px;opacity:.9;overflow-wrap:anywhere}
+.profile-active-label{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:5px 9px;border-radius:20px;background:rgba(255,255,255,.17);font-size:9px;font-weight:700}
+.profile-id-row{margin-top:20px;padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.profile-id-copy{min-width:0}
+.profile-id-copy span{display:block;font-size:9px;opacity:.85;margin-bottom:5px}
+.profile-id-copy strong{font-size:13px;letter-spacing:.7px}
+.profile-copy-btn{width:34px;height:34px;flex-shrink:0;border-radius:9px;background:#fff;color:var(--blue)}
+.profile-menu-section{margin-bottom:21px}
+.profile-menu-section h3{font-size:14px;color:var(--dark);font-weight:800;margin-bottom:11px}
+.profile-menu-list{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.profile-menu-item{width:100%;display:flex;align-items:center;gap:12px;padding:15px;text-align:left;background:#fff;border-bottom:1px solid #f0f3f6;color:var(--text)}
+.profile-menu-item:last-child{border-bottom:0}
+.profile-menu-icon{width:38px;height:38px;min-width:38px;border-radius:11px;background:#eaf8fb;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:15px}
+.profile-menu-copy{flex:1;min-width:0}
+.profile-menu-copy strong{display:block;font-size:11px;font-weight:750;margin-bottom:4px}
+.profile-menu-copy small{display:block;font-size:9px;color:var(--muted)}
+.profile-menu-item>i:last-child{font-size:12px;color:#a0acb9}
+.profile-menu-item:active{background:#f8fcfd}
+.profile-logout{color:#e05252}
+.profile-logout .profile-menu-icon{background:#fff0f0;color:#e05252}
+.profile-version{text-align:center;color:#a0acb9;font-size:9px;margin:18px 0 4px}
+
 </style>
 </head>
 
@@ -2510,6 +2543,57 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
     </div>
 </div>
 
+
+<!-- ================= PROFILE PAGE ================= -->
+<div class="page" id="profilePage">
+  <div class="profile-page-heading">
+    <h2>Profile Saya</h2>
+    <button class="profile-settings-btn" onclick="showMessage('Pengaturan akun akan tersedia setelah fitur akun terhubung.')" aria-label="Pengaturan"><i class="fa-solid fa-gear"></i></button>
+  </div>
+
+  <section class="profile-main-card">
+    <div class="profile-user-top">
+      <div class="profile-avatar-large" id="profileAvatarLarge">N</div>
+      <div class="profile-user-meta">
+        <h3 id="profileDisplayName">Pengguna NARE PEDIA</h3>
+        <p id="profileDisplayEmail">Email belum ditambahkan</p>
+        <span class="profile-active-label"><i class="fa-solid fa-circle-check"></i> Akun Aktif</span>
+      </div>
+    </div>
+    <div class="profile-id-row">
+      <div class="profile-id-copy"><span>ID Pengguna</span><strong id="profileUserId">NARE-000000</strong></div>
+      <button class="profile-copy-btn" onclick="copyProfileId()" aria-label="Salin ID Pengguna"><i class="fa-regular fa-copy"></i></button>
+    </div>
+  </section>
+
+  <section class="profile-menu-section">
+    <h3>Akun Saya</h3>
+    <div class="profile-menu-list">
+      <button class="profile-menu-item" onclick="editProfileInfo()"><span class="profile-menu-icon"><i class="fa-regular fa-user"></i></span><span class="profile-menu-copy"><strong>Informasi Pribadi</strong><small>Atur nama dan email akun kamu</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('Fitur keamanan akun akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-shield-halved"></i></span><span class="profile-menu-copy"><strong>Keamanan Akun</strong><small>Kelola keamanan akun kamu</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('Fitur ubah password akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-lock"></i></span><span class="profile-menu-copy"><strong>Ubah Password</strong><small>Perbarui password akun</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showPage('deposit')"><span class="profile-menu-icon"><i class="fa-solid fa-wallet"></i></span><span class="profile-menu-copy"><strong>Informasi Saldo</strong><small>Lihat saldo dan aktivitas deposit</small></span><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <section class="profile-menu-section">
+    <h3>Lainnya</h3>
+    <div class="profile-menu-list">
+      <button class="profile-menu-item" onclick="showMessage('Pengaturan notifikasi akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-regular fa-bell"></i></span><span class="profile-menu-copy"><strong>Pengaturan Notifikasi</strong><small>Atur pemberitahuan dari NARE PEDIA</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('Silakan hubungi layanan bantuan NARE PEDIA.')"><span class="profile-menu-icon"><i class="fa-regular fa-circle-question"></i></span><span class="profile-menu-copy"><strong>Pusat Bantuan</strong><small>Temukan bantuan dan informasi</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="window.location.href='syarat-ketentuan.html'"><span class="profile-menu-icon"><i class="fa-solid fa-file-contract"></i></span><span class="profile-menu-copy"><strong>Syarat &amp; Ketentuan</strong><small>Ketentuan penggunaan layanan</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="window.location.href='kebijakan-privasi.html'"><span class="profile-menu-icon"><i class="fa-solid fa-user-shield"></i></span><span class="profile-menu-copy"><strong>Kebijakan Privasi</strong><small>Informasi perlindungan data</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('NARE PEDIA — Platform layanan digital.')"><span class="profile-menu-icon"><i class="fa-solid fa-circle-info"></i></span><span class="profile-menu-copy"><strong>Tentang NARE PEDIA</strong><small>Informasi aplikasi</small></span><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+  <section class="profile-menu-section">
+    <div class="profile-menu-list">
+      <button class="profile-menu-item profile-logout" onclick="showMessage('Fitur keluar akan aktif setelah sistem login terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span class="profile-menu-copy"><strong>Keluar</strong><small>Keluar dari akun NARE PEDIA</small></span><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+  <div class="profile-version">NARE PEDIA • Versi 1.0</div>
+</div>
+
 <!-- ================= BOTTOM NAVIGATION ================= -->
 
 <nav class="bottom-nav">
@@ -2568,6 +2652,9 @@ function showPage(page) {
     } else if (page === 'nokos') {
         document.getElementById('nokosPage').classList.add('active');
         nareNokosShow('service');
+    } else if (page === 'profile') {
+        document.getElementById('profilePage').classList.add('active');
+        renderProfilePage();
     } else {
         document.getElementById('homePage').classList.add('active');
         try{const stored=Number(localStorage.getItem(NARE_BALANCE_STORAGE_KEY));if(Number.isFinite(stored)&&stored>=0)demoDepositBalance=stored}catch(e){}
@@ -2601,8 +2688,7 @@ function navigate(page) {
         return;
     }
 
-    const pages = { profile: 'profile.html' };
-    if (pages[page]) window.location.href = pages[page];
+    if (page === 'profile') { showPage('profile'); return; }
 }
 
 /* NAVIGASI AKTIF */
@@ -2625,8 +2711,56 @@ function updateActiveNavigation(page) {
     if (page === 'nokos') {
         document.querySelector('.nav-item:nth-child(4)').classList.add('active');
     }
+    if (page === 'profile') {
+        document.querySelector('.nav-item:nth-child(5)').classList.add('active');
+    }
 }
 
+
+
+/* ================= PROFILE USER ================= */
+const NARE_PROFILE_KEY='narePediaProfile';
+function nareGetProfile(){
+  try{const saved=JSON.parse(localStorage.getItem(NARE_PROFILE_KEY)||'{}');if(saved&&typeof saved==='object')return saved}catch(e){}
+  return {};
+}
+function nareSaveProfile(profile){try{localStorage.setItem(NARE_PROFILE_KEY,JSON.stringify(profile))}catch(e){}}
+function nareEnsureProfileId(){
+  const profile=nareGetProfile();
+  if(!/^NARE-\\d{6}$/.test(profile.id||'')){
+    profile.id='NARE-'+String(Math.floor(100000+Math.random()*900000));
+    nareSaveProfile(profile);
+  }
+  return profile;
+}
+function renderProfilePage(){
+  const profile=nareEnsureProfileId();
+  const name=String(profile.name||'Pengguna NARE PEDIA');
+  const email=String(profile.email||'Email belum ditambahkan');
+  const nameEl=document.getElementById('profileDisplayName');
+  const emailEl=document.getElementById('profileDisplayEmail');
+  const idEl=document.getElementById('profileUserId');
+  const avatar=document.getElementById('profileAvatarLarge');
+  if(nameEl)nameEl.textContent=name;
+  if(emailEl)emailEl.textContent=email;
+  if(idEl)idEl.textContent=profile.id;
+  if(avatar){avatar.textContent=(name.trim().charAt(0)||'N').toUpperCase();if(profile.avatar){avatar.innerHTML='';const img=document.createElement('img');img.src=profile.avatar;img.alt='Foto profil';avatar.appendChild(img)}}
+}
+function copyProfileId(){
+  const id=(document.getElementById('profileUserId')||{}).textContent||'';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(id).then(()=>showMessage('ID pengguna berhasil disalin.')).catch(()=>showMessage('ID Pengguna: '+id))}
+  else showMessage('ID Pengguna: '+id);
+}
+function editProfileInfo(){
+  const profile=nareEnsureProfileId();
+  const name=prompt('Masukkan nama kamu:',profile.name||'');
+  if(name===null)return;
+  const email=prompt('Masukkan email kamu:',profile.email||'');
+  if(email===null)return;
+  profile.name=name.trim()||'Pengguna NARE PEDIA';
+  profile.email=email.trim()||'Email belum ditambahkan';
+  nareSaveProfile(profile);renderProfilePage();
+}
 
 /* ================= NOKOS DEMO ================= */
 const nareNokosServices = [
