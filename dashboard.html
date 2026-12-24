@@ -2944,7 +2944,6 @@ document.getElementById('nareNokosNumberSearch').addEventListener('input',nareNo
 document.getElementById('nareNokosNumberSort').addEventListener('change',nareNokosRenderNumbers);
 document.getElementById('nareNokosModal').addEventListener('click',e=>{if(e.target.id==='nareNokosModal')nareNokosCloseModal()});
 nareNokosRenderServices();
-nareNokosRenderNotifications();
 setInterval(()=>{nareNokosRefreshStatuses();if(nareNokosCurrentDetailId){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t&&document.getElementById('nareNokosDetailView').style.display!=='none')nareNokosRenderDetail(t)}},1000);
 
 
@@ -3172,6 +3171,7 @@ function toggleBalance() {
 const NARE_NOKOS_NOTIFICATIONS_KEY='narePediaNokosNotifications';
 let nareNokosNotifications=[];
 try{const stored=JSON.parse(localStorage.getItem(NARE_NOKOS_NOTIFICATIONS_KEY)||'[]');if(Array.isArray(stored))nareNokosNotifications=stored}catch(e){}
+nareNokosRenderNotifications();
 function nareNokosSaveNotifications(){try{localStorage.setItem(NARE_NOKOS_NOTIFICATIONS_KEY,JSON.stringify(nareNokosNotifications))}catch(e){}}
 function nareNokosAddNotification(title,description,id){
   if(nareNokosNotifications.some(n=>n.id===id))return;
