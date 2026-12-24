@@ -1775,6 +1775,22 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 .profile-logout{color:#e05252}
 .profile-logout .profile-menu-icon{background:#fff0f0;color:#e05252}
 
+
+/* MODAL EDIT PROFIL */
+.profile-edit-card{max-width:420px;padding:24px}
+.profile-edit-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.profile-edit-head .modal-icon{margin:0;flex-shrink:0}
+.profile-edit-head h3{margin:0 0 4px;font-size:17px}
+.profile-edit-head p{font-size:11px;margin:0}
+.profile-edit-field{display:block;margin:15px 0}
+.profile-edit-field span{display:block;color:var(--dark);font-size:11px;font-weight:700;margin-bottom:8px}
+.profile-edit-field input{width:100%;height:46px;border:1px solid #e5edf2;border-radius:12px;padding:0 13px;background:#f8fbfd;color:var(--text);font:inherit;font-size:13px;outline:none}
+.profile-edit-field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(57,167,196,.12)}
+.profile-edit-actions{display:flex;gap:10px;margin-top:20px}
+.profile-edit-actions button{flex:1;padding:13px;border-radius:11px;font-size:12px;font-weight:750}
+.profile-edit-cancel{background:#eef3f6;color:#657386}
+.profile-edit-save{background:linear-gradient(120deg,#168eb5,#36bfd0);color:#fff}
+
 </style>
 </head>
 
@@ -2634,6 +2650,23 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
     </div>
 </nav>
 
+
+<!-- MODAL EDIT INFORMASI PRIBADI -->
+<div class="modal-overlay" id="profileEditModal" onclick="closeProfileEditOutside(event)">
+  <div class="modal-card profile-edit-card">
+    <div class="profile-edit-head">
+      <div class="modal-icon"><i class="fa-solid fa-user-pen"></i></div>
+      <div><h3>Edit Informasi Pribadi</h3><p>Perbarui nama dan email akun kamu.</p></div>
+    </div>
+    <label class="profile-edit-field"><span>Nama Pengguna</span><input id="profileEditName" type="text" maxlength="40" placeholder="Masukkan nama kamu" autocomplete="name"></label>
+    <label class="profile-edit-field"><span>Email</span><input id="profileEditEmail" type="email" maxlength="100" placeholder="Masukkan email kamu" autocomplete="email"></label>
+    <div class="profile-edit-actions">
+      <button type="button" class="profile-edit-cancel" onclick="closeProfileEdit()">Batal</button>
+      <button type="button" class="profile-edit-save" onclick="saveProfileInfo()">Simpan</button>
+    </div>
+  </div>
+</div>
+
 <script>
 
 /* ================= NAVIGASI HALAMAN ================= */
@@ -2757,13 +2790,27 @@ function copyProfileId(){
 }
 function editProfileInfo(){
   const profile=nareEnsureProfileId();
-  const name=prompt('Masukkan nama kamu:',profile.name||'');
-  if(name===null)return;
-  const email=prompt('Masukkan email kamu:',profile.email||'');
-  if(email===null)return;
-  profile.name=name.trim()||'Pengguna NARE PEDIA';
-  profile.email=email.trim()||'Email belum ditambahkan';
-  nareSaveProfile(profile);renderProfilePage();
+  document.getElementById('profileEditName').value=profile.name||'';
+  document.getElementById('profileEditEmail').value=profile.email||'';
+  document.getElementById('profileEditModal').classList.add('show');
+  setTimeout(()=>document.getElementById('profileEditName').focus(),100);
+}
+function closeProfileEdit(){document.getElementById('profileEditModal').classList.remove('show')}
+function closeProfileEditOutside(event){if(event.target.id==='profileEditModal')closeProfileEdit()}
+function saveProfileInfo(){
+  const nameInput=document.getElementById('profileEditName');
+  const emailInput=document.getElementById('profileEditEmail');
+  const name=nameInput.value.trim();
+  const email=emailInput.value.trim();
+  if(!name){nameInput.focus();showMessage('Nama pengguna tidak boleh kosong.');return}
+  if(email&& !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){emailInput.focus();showMessage('Format email belum benar.');return}
+  const profile=nareEnsureProfileId();
+  profile.name=name;
+  profile.email=email||'Email belum ditambahkan';
+  nareSaveProfile(profile);
+  renderProfilePage();
+  closeProfileEdit();
+  showMessage('Informasi pribadi berhasil diperbarui.');
 }
 
 /* ================= NOKOS DEMO ================= */
@@ -3934,6 +3981,7 @@ document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         closeNotificationModal();
         closeTransactionModal();
+        closeProfileEdit();
         closeDepositInvoice();
         nareNokosCloseModal();
     }
