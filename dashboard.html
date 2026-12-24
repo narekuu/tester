@@ -3154,20 +3154,47 @@ function nareNokosShowToast(title,description,kind){
     toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><span class="nare-nokos-toast-brand">NARE PEDIA · PESAN BARU</span><strong></strong><span class="nare-nokos-toast-message"></span></div>';
     document.body.appendChild(toast);
     let startX=0,startY=0,dragX=0,dragY=0,swiping=false;
-    const resetToast=()=>{swiping=false;toast.style.transition='transform .22s ease,opacity .22s ease';toast.style.transform='translate(-50%,0) scale(1)';toast.style.opacity='1'};
-    const dismiss=()=>{toast.classList.remove('show');toast.style.transition='opacity .2s ease,transform .2s ease';toast.style.transform='translate(-50%,-90px)';toast.style.opacity='0';setTimeout(()=>{toast.style.transform='';toast.style.opacity=''},230)};
-    toast.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;startX=e.clientX;startY=e.clientY;dragX=0;dragY=0;swiping=true;toast.style.transition='none';if(toast.setPointerCapture)toast.setPointerCapture(e.pointerId)});
-    toast.addEventListener('pointermove',e=>{if(!swiping)return;dragX=e.clientX-startX;dragY=e.clientY-startY;const horizontal=Math.abs(dragX)>=Math.abs(dragY);if(horizontal){dragX=Math.max(-105,Math.min(105,dragX));dragY=0;toast.style.transform='translate(calc(-50% + '+dragX+'px),0)'}else{dragX=0;dragY=Math.max(-105,Math.min(0,dragY));toast.style.transform='translate(-50%,'+dragY+'px)'}});
-    toast.addEventListener('pointerup',()=>{if(!swiping)return;const shouldDismiss=Math.abs(dragX)>=75||dragY<=-65;if(shouldDismiss){swiping=false;dismiss();return}const wasTap=Math.abs(dragX)<10&&Math.abs(dragY)<10;resetToast();if(wasTap){showPage('notifications');toast.classList.remove('show')}});
-    toast.addEventListener('pointercancel',resetToast);
+    let toastDismissed=false;
+    const hideToast=()=>{
+      swiping=false;toastDismissed=true;toast.classList.remove('show');
+      toast.style.transition='opacity .18s ease,transform .18s ease';
+      toast.style.opacity='0';toast.style.transform='translate(-50%,-90px)';
+      setTimeout(()=>{if(toastDismissed){toast.style.display='none';toast.style.transition='';toast.style.transform='';toast.style.opacity=''}},200);
+    };
+    const resetToast=()=>{
+      swiping=false;toast.style.transition='transform .2s ease,opacity .2s ease';
+      toast.style.transform='translate(-50%,0) scale(1)';toast.style.opacity='1';
+    };
+    toast.addEventListener('pointerdown',e=>{
+      if(e.button!==undefined&&e.button!==0)return;
+      toastDismissed=false;startX=e.clientX;startY=e.clientY;dragX=0;dragY=0;swiping=true;
+      toast.style.transition='none';
+      try{toast.setPointerCapture(e.pointerId)}catch(err){}
+    });
+    toast.addEventListener('pointermove',e=>{
+      if(!swiping)return;
+      const dx=e.clientX-startX,dy=e.clientY-startY;
+      if(Math.abs(dx)>=Math.abs(dy)){dragX=dx;dragY=0;toast.style.transform='translate(calc(-50% + '+Math.max(-140,Math.min(140,dx))+'px),0)'}
+      else{dragX=0;dragY=dy;toast.style.transform='translate(-50%,'+Math.max(-140,Math.min(0,dy))+'px)'}
+    });
+    const finishToastGesture=()=>{
+      if(!swiping)return;
+      const shouldDismiss=Math.abs(dragX)>=55||dragY<=-45;
+      if(shouldDismiss){hideToast();return}
+      const wasTap=Math.abs(dragX)<10&&Math.abs(dragY)<10;
+      resetToast();
+      if(wasTap){showPage('notifications');hideToast()}
+    };
+    toast.addEventListener('pointerup',finishToastGesture);
+    toast.addEventListener('pointercancel',()=>{if(swiping)resetToast()});
     toast.addEventListener('lostpointercapture',()=>{if(swiping)resetToast()});
   }
   const icons={purchase:'fa-bag-shopping',otp:'fa-message',deposit:'fa-wallet',failed:'fa-circle-exclamation',cancel:'fa-ban',expired:'fa-clock'};
   const icon=toast.querySelector('.nare-nokos-toast-icon i');if(icon)icon.className='fa-solid '+(icons[kind]||'fa-bell');
   toast.querySelector('strong').textContent=title;toast.querySelector('.nare-nokos-toast-message').textContent=description;
-  toast.style.transition='';toast.style.transform='';toast.style.opacity='';
+  toastDismissed=false;toast.style.display='flex';toast.style.transition='';toast.style.transform='';toast.style.opacity='';
   toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
-  clearTimeout(window.nareNokosToastTimer);window.nareNokosToastTimer=setTimeout(()=>toast.classList.remove('show'),8000);
+  clearTimeout(window.nareNokosToastTimer);window.nareNokosToastTimer=setTimeout(()=>{toast.classList.remove('show');toast.style.display='none'},8000);
 }
 function nareNokosRequestNotificationPermission(){
   if(!('Notification' in window))return Promise.resolve('unsupported');
