@@ -1710,6 +1710,14 @@ main.container {
 .nokos-history-id{font-size:10px;color:var(--blue);font-weight:800}
 .nokos-history-status{font-size:9px;font-weight:800;padding:5px 8px;border-radius:7px;background:#fff5df;color:#c38620}
 .nokos-history-card p{font-size:10px;color:var(--muted);line-height:1.6}
+
+.nare-nokos-toast{position:fixed;z-index:9999;top:calc(14px + env(safe-area-inset-top));left:50%;width:min(440px,calc(100% - 28px));display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fff;border:1px solid #e6edf3;border-radius:15px;box-shadow:0 12px 36px rgba(16,29,61,.2);opacity:0;pointer-events:none;transform:translate(-50%,-18px);transition:opacity .22s ease,transform .22s ease}
+.nare-nokos-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.nare-nokos-toast-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#e8f7fb;color:#168eb5;font-size:16px}
+.nare-nokos-toast-copy{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1}
+.nare-nokos-toast-copy strong{font-size:12px;color:#101d3d}
+.nare-nokos-toast-copy span{font-size:10px;line-height:1.45;color:#718096}
+.nare-nokos-toast>button{border:0;background:transparent;color:#718096;font-size:20px;padding:2px 5px}
 .nokos-modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(16,29,61,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .nokos-modal-overlay.hidden{display:none}
 .nokos-modal{width:100%;max-width:410px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:19px;box-shadow:0 15px 45px rgba(16,29,61,.2)}
@@ -2847,13 +2855,14 @@ function nareNokosRefreshStatuses(){
 }
 function nareNokosBuy(provider,price,stock){
   if(!nareNokosSelectedService||!nareNokosSelectedCountry||stock<=0)return;
+  // Ask permission only from this explicit user action; the purchase flow itself never waits on it.
+  nareNokosRequestNotificationPermission();
   const now=Date.now();
   const id='NKS-'+String(Math.floor(100000000000+Math.random()*900000000000));
   const trx={id,createdAt:now,service:nareNokosSelectedService.name,country:nareNokosSelectedCountry.name,flag:nareNokosSelectedCountry.flag,code:nareNokosSelectedCountry.code,provider,price,status:'Aktif',cancelAvailableAt:now+NARE_NOKOS_CANCEL_DELAY,expiresAt:now+NARE_NOKOS_LIFETIME};
   trx.otpAvailableAt=now+3*60*1000;trx.otpReceived=false;
   nareNokosEnsureDemoCredentials(trx);
   nareNokosTransactions.unshift(trx);nareNokosSave();
-  nareNokosAddNotification('Pembelian Nokos Berhasil','Transaksi '+trx.id+' untuk '+trx.service+' berhasil dibuat. Nomor demo sudah tersedia.','purchase-'+trx.id);
   document.getElementById('nareNokosModalContent').innerHTML=`
     <div class="nokos-info"><strong>Transaksi berhasil dibuat</strong><span>ID transaksi: ${trx.id}</span></div>
     <div class="nokos-number-card">
@@ -2863,6 +2872,7 @@ function nareNokosBuy(provider,price,stock){
     </div>
     <div class="nokos-modal-actions"><button class="deposit-primary-btn" style="flex:1;margin-top:0" onclick="nareNokosCloseModal();nareNokosOpenTransaction('${trx.id}')">Lihat Detail Transaksi</button></div>`;
   document.getElementById('nareNokosModal').classList.remove('hidden');
+  nareNokosAddNotification('Pembelian Nokos Berhasil','Transaksi '+trx.id+' untuk '+trx.service+' berhasil dibuat. Nomor demo sudah tersedia.','purchase-'+trx.id);
 }
 function nareNokosCloseModal(){document.getElementById('nareNokosModal').classList.add('hidden')}
 function nareNokosRenderHistory(){
@@ -3173,10 +3183,38 @@ let nareNokosNotifications=[];
 try{const stored=JSON.parse(localStorage.getItem(NARE_NOKOS_NOTIFICATIONS_KEY)||'[]');if(Array.isArray(stored))nareNokosNotifications=stored}catch(e){}
 nareNokosRenderNotifications();
 function nareNokosSaveNotifications(){try{localStorage.setItem(NARE_NOKOS_NOTIFICATIONS_KEY,JSON.stringify(nareNokosNotifications))}catch(e){}}
+function nareNokosShowToast(title,description){
+  let toast=document.getElementById('nareNokosToast');
+  if(!toast){
+    toast=document.createElement('div');toast.id='nareNokosToast';toast.className='nare-nokos-toast';
+    toast.innerHTML='<div class="nare-nokos-toast-icon"><i class="fa-solid fa-bell"></i></div><div class="nare-nokos-toast-copy"><strong></strong><span></span></div><button type="button" aria-label="Tutup">×</button>';
+    document.body.appendChild(toast);
+    toast.querySelector('button').addEventListener('click',()=>toast.classList.remove('show'));
+  }
+  toast.querySelector('strong').textContent=title;toast.querySelector('span').textContent=description;
+  toast.classList.add('show');clearTimeout(window.nareNokosToastTimer);
+  window.nareNokosToastTimer=setTimeout(()=>toast.classList.remove('show'),5200);
+}
+function nareNokosRequestNotificationPermission(){
+  if(!('Notification' in window))return Promise.resolve('unsupported');
+  if(Notification.permission==='granted')return Promise.resolve('granted');
+  if(Notification.permission==='denied')return Promise.resolve('denied');
+  return Notification.requestPermission();
+}
+function nareNokosSystemNotification(title,description){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{
+    const note=new Notification(title,{body:description,icon:'https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png',tag:'nare-pedia-'+Date.now()});
+    note.onclick=()=>{window.focus();showPage('notifications');note.close()};
+  }catch(e){}
+}
 function nareNokosAddNotification(title,description,id){
   if(nareNokosNotifications.some(n=>n.id===id))return;
   nareNokosNotifications.unshift({id,title,description,createdAt:Date.now(),read:false});
-  nareNokosSaveNotifications();nareNokosRenderNotifications();
+  nareNokosSaveNotifications();
+  nareNokosRenderNotifications();
+  nareNokosShowToast(title,description);
+  nareNokosSystemNotification(title,description);
 }
 function nareNokosRenderNotifications(){
   const list=document.querySelector('#notificationContainer .notification-group .notification-list');
