@@ -1511,7 +1511,7 @@ a {
 
 /* RUANG AMAN DI BAWAH KONTEN AGAR TIDAK TERTUTUP NAVIGASI */
 main.container {
-    padding-bottom: calc(190px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(105px + env(safe-area-inset-bottom)) !important;
 }
 
 .bottom-nav {
@@ -2473,6 +2473,56 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 
 </div>
 
+<!-- ================= PROFILE PAGE ================= -->
+<div class="page" id="profilePage">
+  <div class="profile-page-heading">
+    <h2>Profile Saya</h2>
+    <button class="profile-settings-btn" onclick="showMessage('Pengaturan akun akan tersedia setelah fitur akun terhubung.')" aria-label="Pengaturan"><i class="fa-solid fa-gear"></i></button>
+  </div>
+
+  <section class="profile-main-card">
+    <div class="profile-user-top">
+      <div class="profile-avatar-large" id="profileAvatarLarge">N</div>
+      <div class="profile-user-meta">
+        <h3 id="profileDisplayName">Pengguna NARE PEDIA</h3>
+        <p id="profileDisplayEmail">Email belum ditambahkan</p>
+        <span class="profile-active-label"><i class="fa-solid fa-circle-check"></i> Akun Aktif</span>
+      </div>
+    </div>
+    <div class="profile-id-row">
+      <div class="profile-id-copy"><span>ID Pengguna</span><strong id="profileUserId">NARE-000000</strong></div>
+      <button class="profile-copy-btn" onclick="copyProfileId()" aria-label="Salin ID Pengguna"><i class="fa-regular fa-copy"></i></button>
+    </div>
+  </section>
+
+  <section class="profile-menu-section">
+    <h3>Akun Saya</h3>
+    <div class="profile-menu-list">
+      <button class="profile-menu-item" onclick="editProfileInfo()"><span class="profile-menu-icon"><i class="fa-regular fa-user"></i></span><span class="profile-menu-copy"><strong>Informasi Pribadi</strong><small>Atur nama dan email akun kamu</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('Fitur keamanan akun akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-shield-halved"></i></span><span class="profile-menu-copy"><strong>Keamanan Akun</strong><small>Kelola keamanan akun kamu</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('Fitur ubah password akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-lock"></i></span><span class="profile-menu-copy"><strong>Ubah Password</strong><small>Perbarui password akun</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showPage('deposit')"><span class="profile-menu-icon"><i class="fa-solid fa-wallet"></i></span><span class="profile-menu-copy"><strong>Informasi Saldo</strong><small>Lihat saldo dan aktivitas deposit</small></span><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <section class="profile-menu-section">
+    <h3>Lainnya</h3>
+    <div class="profile-menu-list">
+      <button class="profile-menu-item" onclick="showMessage('Pengaturan notifikasi akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-regular fa-bell"></i></span><span class="profile-menu-copy"><strong>Pengaturan Notifikasi</strong><small>Atur pemberitahuan dari NARE PEDIA</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('Silakan hubungi layanan bantuan NARE PEDIA.')"><span class="profile-menu-icon"><i class="fa-regular fa-circle-question"></i></span><span class="profile-menu-copy"><strong>Pusat Bantuan</strong><small>Temukan bantuan dan informasi</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="window.location.href='syarat-ketentuan.html'"><span class="profile-menu-icon"><i class="fa-solid fa-file-contract"></i></span><span class="profile-menu-copy"><strong>Syarat &amp; Ketentuan</strong><small>Ketentuan penggunaan layanan</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="window.location.href='kebijakan-privasi.html'"><span class="profile-menu-icon"><i class="fa-solid fa-user-shield"></i></span><span class="profile-menu-copy"><strong>Kebijakan Privasi</strong><small>Informasi perlindungan data</small></span><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="profile-menu-item" onclick="showMessage('NARE PEDIA — Platform layanan digital.')"><span class="profile-menu-icon"><i class="fa-solid fa-circle-info"></i></span><span class="profile-menu-copy"><strong>Tentang NARE PEDIA</strong><small>Informasi aplikasi</small></span><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+  <section class="profile-menu-section">
+    <div class="profile-menu-list">
+      <button class="profile-menu-item profile-logout" onclick="showMessage('Fitur keluar akan aktif setelah sistem login terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span class="profile-menu-copy"><strong>Keluar</strong><small>Keluar dari akun NARE PEDIA</small></span><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+  
+</div>
+
 </main>
 
 <!-- ================= MODAL DETAIL NOTIFIKASI ================= -->
@@ -2549,55 +2599,7 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 </div>
 
 
-<!-- ================= PROFILE PAGE ================= -->
-<div class="page" id="profilePage">
-  <div class="profile-page-heading">
-    <h2>Profile Saya</h2>
-    <button class="profile-settings-btn" onclick="showMessage('Pengaturan akun akan tersedia setelah fitur akun terhubung.')" aria-label="Pengaturan"><i class="fa-solid fa-gear"></i></button>
-  </div>
 
-  <section class="profile-main-card">
-    <div class="profile-user-top">
-      <div class="profile-avatar-large" id="profileAvatarLarge">N</div>
-      <div class="profile-user-meta">
-        <h3 id="profileDisplayName">Pengguna NARE PEDIA</h3>
-        <p id="profileDisplayEmail">Email belum ditambahkan</p>
-        <span class="profile-active-label"><i class="fa-solid fa-circle-check"></i> Akun Aktif</span>
-      </div>
-    </div>
-    <div class="profile-id-row">
-      <div class="profile-id-copy"><span>ID Pengguna</span><strong id="profileUserId">NARE-000000</strong></div>
-      <button class="profile-copy-btn" onclick="copyProfileId()" aria-label="Salin ID Pengguna"><i class="fa-regular fa-copy"></i></button>
-    </div>
-  </section>
-
-  <section class="profile-menu-section">
-    <h3>Akun Saya</h3>
-    <div class="profile-menu-list">
-      <button class="profile-menu-item" onclick="editProfileInfo()"><span class="profile-menu-icon"><i class="fa-regular fa-user"></i></span><span class="profile-menu-copy"><strong>Informasi Pribadi</strong><small>Atur nama dan email akun kamu</small></span><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="profile-menu-item" onclick="showMessage('Fitur keamanan akun akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-shield-halved"></i></span><span class="profile-menu-copy"><strong>Keamanan Akun</strong><small>Kelola keamanan akun kamu</small></span><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="profile-menu-item" onclick="showMessage('Fitur ubah password akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-lock"></i></span><span class="profile-menu-copy"><strong>Ubah Password</strong><small>Perbarui password akun</small></span><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="profile-menu-item" onclick="showPage('deposit')"><span class="profile-menu-icon"><i class="fa-solid fa-wallet"></i></span><span class="profile-menu-copy"><strong>Informasi Saldo</strong><small>Lihat saldo dan aktivitas deposit</small></span><i class="fa-solid fa-chevron-right"></i></button>
-    </div>
-  </section>
-
-  <section class="profile-menu-section">
-    <h3>Lainnya</h3>
-    <div class="profile-menu-list">
-      <button class="profile-menu-item" onclick="showMessage('Pengaturan notifikasi akan tersedia setelah sistem akun terhubung.')"><span class="profile-menu-icon"><i class="fa-regular fa-bell"></i></span><span class="profile-menu-copy"><strong>Pengaturan Notifikasi</strong><small>Atur pemberitahuan dari NARE PEDIA</small></span><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="profile-menu-item" onclick="showMessage('Silakan hubungi layanan bantuan NARE PEDIA.')"><span class="profile-menu-icon"><i class="fa-regular fa-circle-question"></i></span><span class="profile-menu-copy"><strong>Pusat Bantuan</strong><small>Temukan bantuan dan informasi</small></span><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="profile-menu-item" onclick="window.location.href='syarat-ketentuan.html'"><span class="profile-menu-icon"><i class="fa-solid fa-file-contract"></i></span><span class="profile-menu-copy"><strong>Syarat &amp; Ketentuan</strong><small>Ketentuan penggunaan layanan</small></span><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="profile-menu-item" onclick="window.location.href='kebijakan-privasi.html'"><span class="profile-menu-icon"><i class="fa-solid fa-user-shield"></i></span><span class="profile-menu-copy"><strong>Kebijakan Privasi</strong><small>Informasi perlindungan data</small></span><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="profile-menu-item" onclick="showMessage('NARE PEDIA — Platform layanan digital.')"><span class="profile-menu-icon"><i class="fa-solid fa-circle-info"></i></span><span class="profile-menu-copy"><strong>Tentang NARE PEDIA</strong><small>Informasi aplikasi</small></span><i class="fa-solid fa-chevron-right"></i></button>
-    </div>
-  </section>
-  <section class="profile-menu-section">
-    <div class="profile-menu-list">
-      <button class="profile-menu-item profile-logout" onclick="showMessage('Fitur keluar akan aktif setelah sistem login terhubung.')"><span class="profile-menu-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span class="profile-menu-copy"><strong>Keluar</strong><small>Keluar dari akun NARE PEDIA</small></span><i class="fa-solid fa-chevron-right"></i></button>
-    </div>
-  </section>
-  
-</div>
 
 <!-- ================= BOTTOM NAVIGATION ================= -->
 
