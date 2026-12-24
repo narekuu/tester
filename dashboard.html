@@ -2801,11 +2801,13 @@ const NARE_NOKOS_LIFETIME=15*60*1000;
 function nareNokosEnsureDemoCredentials(trx){
   if(!trx)return;
   const digits=String(trx.id||'123456789012').replace(/\\D/g,'').padStart(12,'0');
-  if(!trx.demoNumber){
-    const countryDigits=String(trx.code||'62').replace(/\\D/g,'')||'62';
-    trx.demoNumber='+'+countryDigits+'812'+digits.slice(-7);
-  }
+  const existingDigits=String(trx.demoNumber||'').replace(/\\D/g,'');
+  const countryDigits=String(trx.code||'62').replace(/\\D/g,'')||'62';
+  const cleanDigits=existingDigits||countryDigits+'812'+digits.slice(-7);
+  trx.demoNumber='+'+cleanDigits.replace(/^0+/,'');
   if(!trx.demoOtp)trx.demoOtp=digits.slice(-6);
+  if(!trx.otpAvailableAt)trx.otpAvailableAt=Number(trx.createdAt||Date.now())+3*60*1000;
+  if(typeof trx.otpReceived!=='boolean')trx.otpReceived=!!trx.otpReceivedAt;
 }
 function nareNokosCopy(value,button){
   const text=String(value||'');
@@ -2820,7 +2822,7 @@ function nareNokosCopyFallback(text,done){
 }
 function nareNokosStatus(trx){
   if(trx.status==='Dibatalkan')return 'dibatalkan';
-  if(trx.status==='Selesai')return 'selesai';
+  if(trx.status==='Selesai'||trx.otpReceived)return 'selesai';
   if(trx.status==='Kedaluwarsa')return 'kadaluarsa';
   if(trx.expiresAt&&Date.now()>=Number(trx.expiresAt)){trx.status='Kedaluwarsa';return 'kadaluarsa'}
   return 'aktif';
@@ -2828,14 +2830,30 @@ function nareNokosStatus(trx){
 function nareNokosStatusLabel(status){return ({aktif:'Aktif',selesai:'Selesai',dibatalkan:'Dibatalkan',kadaluarsa:'Kedaluwarsa'})[status]||status}
 function nareNokosFormatDate(value){return new Date(value).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
 function nareNokosRemaining(ms){const sec=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function nareNokosRefreshStatuses(){let changed=false;nareNokosTransactions.forEach(t=>{const before=t.status;const state=nareNokosStatus(t);if(before!==t.status||state==='kadaluarsa')changed=true});if(changed)nareNokosSave()}
+function nareNokosRefreshStatuses(){
+  let changed=false;
+  nareNokosTransactions.forEach(t=>{
+    nareNokosEnsureDemoCredentials(t);
+    const before=t.status;
+    if(t.status!=='Dibatalkan'&&t.status!=='Kedaluwarsa'&&!t.otpReceived&&Date.now()>=Number(t.otpAvailableAt)){
+      t.otpReceived=true;t.otpReceivedAt=Date.now();t.status='Selesai';
+      nareNokosAddNotification('OTP Nokos Telah Masuk','Kode OTP demo untuk '+t.service+' ('+t.id+') sudah diterima. Transaksi tidak dapat dibatalkan lagi.','otp-'+t.id);
+      changed=true;
+    }
+    const state=nareNokosStatus(t);
+    if(before!==t.status||state==='kadaluarsa')changed=true;
+  });
+  if(changed)nareNokosSave();
+}
 function nareNokosBuy(provider,price,stock){
   if(!nareNokosSelectedService||!nareNokosSelectedCountry||stock<=0)return;
   const now=Date.now();
   const id='NKS-'+String(Math.floor(100000000000+Math.random()*900000000000));
   const trx={id,createdAt:now,service:nareNokosSelectedService.name,country:nareNokosSelectedCountry.name,flag:nareNokosSelectedCountry.flag,code:nareNokosSelectedCountry.code,provider,price,status:'Aktif',cancelAvailableAt:now+NARE_NOKOS_CANCEL_DELAY,expiresAt:now+NARE_NOKOS_LIFETIME};
+  trx.otpAvailableAt=now+3*60*1000;trx.otpReceived=false;
   nareNokosEnsureDemoCredentials(trx);
   nareNokosTransactions.unshift(trx);nareNokosSave();
+  nareNokosAddNotification('Pembelian Nokos Berhasil','Transaksi '+trx.id+' untuk '+trx.service+' berhasil dibuat. Nomor demo sudah tersedia.','purchase-'+trx.id);
   document.getElementById('nareNokosModalContent').innerHTML=`
     <div class="nokos-info"><strong>Transaksi berhasil dibuat</strong><span>ID transaksi: ${trx.id}</span></div>
     <div class="nokos-number-card">
@@ -2889,7 +2907,8 @@ function nareNokosRenderDetail(trx){
   nareNokosEnsureDemoCredentials(trx);
   const state=nareNokosStatus(trx);
   const numberEl=document.getElementById('nareNokosDetailNumber');if(numberEl)numberEl.textContent=trx.demoNumber;
-  const otpEl=document.getElementById('nareNokosDetailOtp');if(otpEl)otpEl.textContent=trx.demoOtp;
+  const otpEl=document.getElementById('nareNokosDetailOtp');if(otpEl)otpEl.textContent=trx.otpReceived?trx.demoOtp:'Menunggu OTP demo...';
+  const otpCopy=document.getElementById('nareNokosCopyOtp');if(otpCopy){otpCopy.disabled=!trx.otpReceived;otpCopy.style.opacity=trx.otpReceived?'1':'.45';otpCopy.title=trx.otpReceived?'Salin OTP':'OTP belum masuk';}
   const statusEl=document.getElementById('nareNokosDetailStatus');
   statusEl.textContent=nareNokosStatusLabel(state);statusEl.className='nokos-detail-status '+state;
   const rows=[['ID Transaksi',trx.id],['Tanggal',nareNokosFormatDate(trx.createdAt)],['Layanan',trx.service],['Negara',trx.flag+' '+trx.country],['Kode Negara',trx.code],['Provider',trx.provider],['Harga',nareNokosMoney(trx.price)],['Status',nareNokosStatusLabel(state)]];
@@ -2899,7 +2918,7 @@ function nareNokosRenderDetail(trx){
   if(state==='aktif'){
     const left=Math.max(0,Number(trx.expiresAt)-Date.now());
     const cancelLeft=Math.max(0,Number(trx.cancelAvailableAt)-Date.now());
-    timer.innerHTML=`<strong><i class="fa-regular fa-clock"></i> ${nareNokosRemaining(left)}</strong><span>Sisa waktu transaksi sebelum kedaluwarsa.</span><p>${cancelLeft>0?'Pembatalan tersedia dalam '+nareNokosRemaining(cancelLeft):'Transaksi sudah bisa dibatalkan.'}</p>`;
+    timer.innerHTML=`<strong><i class="fa-regular fa-clock"></i> ${nareNokosRemaining(left)}</strong><span>Sisa waktu transaksi sebelum kedaluwarsa.</span><p>${cancelLeft>0?'Pembatalan tersedia dalam '+nareNokosRemaining(cancelLeft):'Transaksi sudah bisa dibatalkan selama OTP belum masuk.'}</p><small>OTP demo dijadwalkan masuk sekitar 3 menit setelah pembelian.</small>`;
     actions.innerHTML=`<button type="button" class="nokos-detail-cancel" onclick="nareNokosCancelTransaction('${trx.id}')" ${cancelLeft>0?'disabled':''}>Batalkan Transaksi</button><button type="button" class="nokos-detail-back" onclick="nareNokosShow('history')">Kembali ke Riwayat</button>`;
   }else{
     timer.innerHTML=state==='dibatalkan'?'Transaksi ini sudah dibatalkan.':state==='kadaluarsa'?'Masa berlaku transaksi sudah habis.':'Transaksi telah selesai.';
@@ -2908,10 +2927,13 @@ function nareNokosRenderDetail(trx){
 }
 function nareNokosCancelTransaction(id){
   const trx=nareNokosTransactions.find(t=>t.id===id);if(!trx)return;
+  nareNokosRefreshStatuses();
+  if(trx.otpReceived||trx.status==='Selesai'){alert('OTP sudah masuk. Transaksi tidak dapat dibatalkan lagi.');return}
   if(nareNokosStatus(trx)!=='aktif'){alert('Transaksi ini tidak dapat dibatalkan.');return}
-  if(Date.now()<Number(trx.cancelAvailableAt)){alert('Pembatalan belum tersedia. Silakan tunggu hitung mundur selesai.');return}
+  if(Date.now()<Number(trx.cancelAvailableAt)){alert('Pembatalan belum tersedia. Silakan tunggu sampai 2 menit.');return}
   if(!confirm('Yakin ingin membatalkan transaksi ini?'))return;
   trx.status='Dibatalkan';trx.cancelledAt=Date.now();nareNokosSave();
+  nareNokosAddNotification('Transaksi Nokos Dibatalkan','Transaksi '+trx.id+' berhasil dibatalkan.','cancel-'+trx.id);
   nareNokosRenderDetail(trx);
 }
 document.getElementById('nareNokosSearch').addEventListener('input',nareNokosRenderServices);
@@ -2922,6 +2944,7 @@ document.getElementById('nareNokosNumberSearch').addEventListener('input',nareNo
 document.getElementById('nareNokosNumberSort').addEventListener('change',nareNokosRenderNumbers);
 document.getElementById('nareNokosModal').addEventListener('click',e=>{if(e.target.id==='nareNokosModal')nareNokosCloseModal()});
 nareNokosRenderServices();
+nareNokosRenderNotifications();
 setInterval(()=>{nareNokosRefreshStatuses();if(nareNokosCurrentDetailId){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t&&document.getElementById('nareNokosDetailView').style.display!=='none')nareNokosRenderDetail(t)}},1000);
 
 
@@ -3146,7 +3169,37 @@ function toggleBalance() {
 
 /* ================= NOTIFIKASI ================= */
 
-let currentFilter = 'all';
+const NARE_NOKOS_NOTIFICATIONS_KEY='narePediaNokosNotifications';
+let nareNokosNotifications=[];
+try{const stored=JSON.parse(localStorage.getItem(NARE_NOKOS_NOTIFICATIONS_KEY)||'[]');if(Array.isArray(stored))nareNokosNotifications=stored}catch(e){}
+function nareNokosSaveNotifications(){try{localStorage.setItem(NARE_NOKOS_NOTIFICATIONS_KEY,JSON.stringify(nareNokosNotifications))}catch(e){}}
+function nareNokosAddNotification(title,description,id){
+  if(nareNokosNotifications.some(n=>n.id===id))return;
+  nareNokosNotifications.unshift({id,title,description,createdAt:Date.now(),read:false});
+  nareNokosSaveNotifications();nareNokosRenderNotifications();
+}
+function nareNokosRenderNotifications(){
+  const list=document.querySelector('#notificationContainer .notification-group .notification-list');
+  if(!list)return;
+  list.querySelectorAll('[data-nare-notification]').forEach(el=>el.remove());
+  nareNokosNotifications.forEach(n=>{
+    const card=document.createElement('button');card.type='button';
+    card.className='notification-card '+(n.read?'read':'unread');
+    card.dataset.read=n.read?'true':'false';card.dataset.category='transaction';card.dataset.nareNotification=n.id;
+    const icon=document.createElement('div');icon.className='notice-icon transaction';icon.innerHTML='<i class="fa-solid fa-mobile-screen-button"></i>';
+    const content=document.createElement('div');content.className='notice-content';
+    const title=document.createElement('h4');title.textContent=n.title;
+    const desc=document.createElement('p');desc.textContent=n.description;
+    const time=document.createElement('span');time.className='notice-time';time.textContent=new Date(n.createdAt).toLocaleString('id-ID');
+    content.append(title,desc,time);
+    const dot=document.createElement('span');dot.className='unread-dot';
+    card.append(icon,content,dot);
+    card.addEventListener('click',()=>openNotification(card,n.title,n.description,time.textContent,'fa-mobile-screen-button'));
+    list.prepend(card);
+  });
+  updateNotificationSummary();
+}
+
 
 function getNotificationCards() {
     return Array.from(
@@ -3227,7 +3280,8 @@ function markAllRead() {
         card.classList.remove('unread');
         card.classList.add('read');
     });
-
+    nareNokosNotifications.forEach(item=>item.read=true);
+    nareNokosSaveNotifications();
     updateNotificationSummary();
 }
 
@@ -3237,6 +3291,8 @@ function openNotification(card, title, description, time, icon) {
     card.dataset.read = 'true';
     card.classList.remove('unread');
     card.classList.add('read');
+    const generatedId=card.dataset.nareNotification;
+    if(generatedId){const item=nareNokosNotifications.find(n=>n.id===generatedId);if(item){item.read=true;nareNokosSaveNotifications()}}
 
     updateNotificationSummary();
 
