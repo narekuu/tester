@@ -2721,7 +2721,20 @@ function showPage(page) {
 
     updateActiveNavigation(page);
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    // Reset posisi scroll setelah halaman aktif selesai dirender.
+    const resetPageScroll = () => {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        const main = document.querySelector('main.container');
+        if (main) main.scrollTop = 0;
+    };
+    resetPageScroll();
+    requestAnimationFrame(() => {
+        resetPageScroll();
+        requestAnimationFrame(resetPageScroll);
+    });
+    setTimeout(resetPageScroll, 80);
 }
 
 /* NAVIGASI MENU */
