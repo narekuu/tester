@@ -1873,6 +1873,122 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 .profile-support-copy small{display:block;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
 .profile-support-link>i{font-size:12px;color:#9aa8b7}
 
+
+/* DARK MODE: samakan seluruh permukaan halaman dan komponen */
+body.dark-theme {
+ --bg:#101827;--white:#182436;--text:#e5edf6;--dark:#f1f5f9;
+ --muted:#a5b4c5;--border:#29384b;color-scheme:dark;
+}
+body.dark-theme .header {
+ background:#182436 !important;box-shadow:0 2px 12px rgba(0,0,0,.2) !important;
+}
+body.dark-theme .header-shortcuts-outside,
+body.dark-theme /* HEADER */
+
+.header,
+body.dark-theme .header-shortcuts-outside,
+body.dark-theme .balance-btn.deposit,
+body.dark-theme .banner-wrapper,
+body.dark-theme .banner-slide,
+body.dark-theme /* TRANSACTION HOME */
+
+.transaction-list,
+body.dark-theme /* ANNOUNCEMENT */
+
+.announcement,
+body.dark-theme /* HELP */
+
+.help-card,
+body.dark-theme .back-button,
+body.dark-theme .filter-tab,
+body.dark-theme .notification-card,
+body.dark-theme .notification-card.unread,
+body.dark-theme .empty-notification,
+body.dark-theme /* =================================
+   HALAMAN RIWAYAT TRANSAKSI
+================================= */
+
+.history-summary,
+body.dark-theme .total-stat-card,
+body.dark-theme .status-stat-card,
+body.dark-theme /* FILTER TRANSAKSI */
+
+.history-filter-card,
+body.dark-theme .history-filter,
+body.dark-theme .modal-card,
+body.dark-theme .history-time-btn,
+body.dark-theme .history-custom-range input,
+body.dark-theme .history-page-arrow, .history-page-number,
+body.dark-theme .deposit-back,
+body.dark-theme .deposit-section,
+body.dark-theme .deposit-amount,
+body.dark-theme .deposit-qris-logo,
+body.dark-theme .deposit-demo-qr,
+body.dark-theme .deposit-demo-qr:before,.deposit-demo-qr:after,
+body.dark-theme .deposit-demo-qr-center,
+body.dark-theme .deposit-secondary-btn,
+body.dark-theme .deposit-modal-card,
+body.dark-theme .nokos-search,
+body.dark-theme .nokos-sort,
+body.dark-theme .nokos-service-card,
+body.dark-theme .nokos-country-card,
+body.dark-theme .nokos-number-card,
+body.dark-theme .nokos-empty,
+body.dark-theme .nokos-history-card,
+body.dark-theme .nokos-history-filters select,
+body.dark-theme .nokos-history-table-wrap,
+body.dark-theme .nokos-history-table th,
+body.dark-theme .nokos-history-empty,
+body.dark-theme .nokos-history-pagination button,
+body.dark-theme .nokos-detail-card,
+body.dark-theme .nokos-demo-credential,
+body.dark-theme .nokos-detail-number-value,
+body.dark-theme .nare-nokos-toast,
+body.dark-theme .nokos-modal,
+body.dark-theme .nokos-modal-note,
+body.dark-theme .profile-settings-btn,
+body.dark-theme .profile-copy-btn,
+body.dark-theme .profile-menu-list,
+body.dark-theme .profile-menu-item,
+body.dark-theme .profile-support-link {
+ background:#182436 !important;color:var(--text);border-color:var(--border) !important;
+}
+body.dark-theme .total-stat-card,
+body.dark-theme .status-stat-card,
+body.dark-theme .history-filter,
+body.dark-theme .filter-tab:not(.active),
+body.dark-theme .history-filter:not(.active),
+body.dark-theme .history-search input,
+body.dark-theme .history-custom-range input,
+body.dark-theme .nokos-history-filters select,
+body.dark-theme .nokos-history-table th {
+ background:#223147 !important;color:#e5edf6 !important;border-color:#35465c !important;
+}
+body.dark-theme .notification-card.unread {background:#1d3044 !important;border-color:#31506b !important;}
+body.dark-theme .transaction-item,
+body.dark-theme .history-transaction,
+body.dark-theme .nokos-history-table td {border-color:#29384b !important;}
+body.dark-theme .header-shortcut span:last-child,
+body.dark-theme .section-heading h3,
+body.dark-theme .notification-title h2,
+body.dark-theme .notification-group-title,
+body.dark-theme .history-summary-heading h3,
+body.dark-theme .history-filter-heading,
+body.dark-theme .notice-content h4,
+body.dark-theme .history-transaction-info h4,
+body.dark-theme .nokos-history-card,
+body.dark-theme .profile-menu-item {color:#e5edf6 !important;}
+body.dark-theme .header-balance-icon {background:#29384b !important;color:#7dd3fc !important;}
+.header-balance-icon {width:48px !important;height:48px !important;font-size:23px !important;}
+.header-balance-icon i {font-size:23px !important;}
+.theme-toggle {
+ width:38px !important;height:38px !important;padding:0 !important;
+ background:transparent !important;border:0 !important;border-radius:0 !important;
+ box-shadow:none !important;color:var(--blue) !important;
+}
+.theme-toggle svg {width:23px;height:23px;display:block;}
+body.dark-theme .theme-toggle {color:#facc15 !important;}
+
 </style>
 </head>
 
@@ -1890,7 +2006,7 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
         </div>
     </div>
     <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
-        <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+        <svg id="themeToggleIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
 </header>
 
@@ -3380,7 +3496,7 @@ function applyTheme(theme){
     document.body.classList.toggle('dark-theme',dark);
     const icon=document.getElementById('themeToggleIcon');
     const button=document.getElementById('themeToggle');
-    if(icon)icon.className=dark?'fa-solid fa-sun':'fa-solid fa-moon';
+    if(icon)icon.innerHTML=dark?'<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>':'<path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
     if(button)button.setAttribute('aria-label',dark?'Gunakan tema terang':'Gunakan tema gelap');
     const meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.setAttribute('content',dark?'#101827':'#39a7c4');
