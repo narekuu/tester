@@ -342,17 +342,19 @@ body.dark-theme .status.failed { background:#48272d;color:#ff9ba5; }
 .banner-slide {
     min-width: 100%;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    height: auto;
+    aspect-ratio: auto;
     position: relative;
     overflow: hidden;
-    background: #eaf4f7;
+    background: transparent;
 }
 
 .banner-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .banner-indicators {
