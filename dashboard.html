@@ -64,16 +64,41 @@ a {
     box-shadow: 0 2px 12px rgba(0,0,0,.035);
 }
 
-.logo {
+.header-balance {
     display: flex;
     align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: var(--dark);
 }
-
-.logo img {
-    width: 155px;
-    height: 43px;
-    object-fit: contain;
-    object-position: left center;
+.header-balance-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eaf8fb;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+.header-balance-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.header-balance-info small {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+.header-balance-info strong {
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .header-right {
@@ -102,22 +127,14 @@ a {
 
 .notification-dot {
     position: absolute;
-    min-width: 17px;
-    height: 17px;
-    padding: 0 4px;
-    border-radius: 20px;
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: 50%;
     background: #ff6262;
-    color: white;
-    top: -5px;
-    right: -5px;
+    top: 3px;
+    right: 3px;
     border: 2px solid white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 800;
-    line-height: 1;
-    white-space: nowrap;
 }
 
 .notification-dot.hidden {
@@ -1828,13 +1845,17 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 
 <!-- HEADER -->
 <header class="header">
-    <a href="#" class="logo" onclick="showPage('home'); return false;">
-        <img src="https://www.image2url.com/r2/default/images/1797962078698-c6f12223-7eb4-488a-bb1f-36d9265036f6.png" alt="NARE PEDIA">
-    </a>
+    <div class="header-balance" aria-label="Saldo akun">
+        <span class="header-balance-icon"><i class="fa-solid fa-wallet"></i></span>
+        <span class="header-balance-info">
+            <small>Saldo</small>
+            <strong id="headerBalanceAmount">Rp0</strong>
+        </span>
+    </div>
 
     <div class="header-right">
-        <button class="notification" onclick="showPage('notifications')" aria-label="Notifikasi">
-            <i class="fa-regular fa-bell"></i>
+        <button class="notification" onclick="showPage('notifications')" aria-label="Pesan">
+            <i class="fa-regular fa-message"></i>
             <span class="notification-dot hidden" id="headerNotificationDot"></span>
         </button>
 
@@ -3243,6 +3264,8 @@ function updateDepositSummary() {
     if (balance) balance.textContent = formatRupiah(demoDepositBalance);
     const homeBalance=document.getElementById('balanceAmount');
     if(homeBalance&&balanceVisible)homeBalance.textContent=formatRupiah(demoDepositBalance);
+    const headerBalance=document.getElementById('headerBalanceAmount');
+    if(headerBalance)headerBalance.textContent=balanceVisible?formatRupiah(demoDepositBalance):'Rp •••••••';
     const createButton = document.getElementById('createDepositButton');
     if (createButton) createButton.disabled = selectedDepositAmount < 1000 || selectedDepositAmount % 1000 !== 0;
 }
@@ -3356,13 +3379,16 @@ function toggleBalance() {
 
     balanceVisible = !balanceVisible;
 
+    const headerBalance=document.getElementById('headerBalanceAmount');
     if (balanceVisible) {
         let sharedBalance=demoDepositBalance;
         try{const stored=Number(localStorage.getItem('narePediaSharedBalance'));if(Number.isFinite(stored)&&stored>=0)sharedBalance=stored}catch(e){}
         amount.textContent = formatRupiah(sharedBalance);
+        if(headerBalance)headerBalance.textContent=formatRupiah(sharedBalance);
         icon.className = 'fa-regular fa-eye';
     } else {
         amount.textContent = 'Rp •••••••';
+        if(headerBalance)headerBalance.textContent='Rp •••••••';
         icon.className = 'fa-regular fa-eye-slash';
     }
 }
@@ -3503,14 +3529,9 @@ function updateNotificationSummary() {
 
     const headerDot = document.getElementById('headerNotificationDot');
 
-    if (headerDot && unreadCount > 0) {
-        headerDot.textContent = unreadCount > 99
-            ? '+99'
-            : unreadCount;
-
-        headerDot.classList.remove('hidden');
-    } else {
-        if(headerDot){headerDot.textContent = '';headerDot.classList.add('hidden');}
+    if (headerDot) {
+        headerDot.textContent = '';
+        headerDot.classList.toggle('hidden', unreadCount === 0);
     }
 
     applyNotificationFilter();
