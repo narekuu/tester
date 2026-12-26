@@ -53,59 +53,35 @@ a {
 /* HEADER */
 
 .header {
-    background: white;
-    padding: 15px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    background: linear-gradient(135deg,#168eb5,#168fe0);
+    padding: 19px 6% 17px;
+    display: block;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 12px rgba(0,0,0,.035);
+    box-shadow: 0 4px 16px rgba(22,142,181,.13);
+    color: #fff;
 }
-
-.header-balance {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-    color: var(--dark);
-}
+.header-balance { display:flex; align-items:center; min-width:0; color:#fff; }
+.header-balance-line { display:flex; align-items:center; gap:10px; min-width:0; }
 .header-balance-icon {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    background: #eaf8fb;
-    color: var(--blue);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
+    width:31px;height:31px;flex-shrink:0;border-radius:50%;
+    background:rgba(255,255,255,.95);color:#168eb5;
+    display:flex;align-items:center;justify-content:center;font-size:14px;
 }
-.header-balance-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
+.header-balance-line strong { color:#fff;font-size:23px;font-weight:750;white-space:nowrap;letter-spacing:-.5px; }
+.header-eye-button { background:transparent;color:#fff;font-size:15px;padding:5px;display:flex;align-items:center; }
+.header-shortcuts { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px; }
+.header-shortcut {
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:7px;min-width:0;background:transparent;color:#fff;padding:3px 2px;
+    font-size:12px;font-weight:600;
 }
-.header-balance-info small {
-    color: var(--muted);
-    font-size: 9px;
-    font-weight: 600;
-}
-.header-balance-info strong {
-    color: var(--dark);
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
+.header-shortcut>i { font-size:25px;line-height:1.2; }
+.header-shortcut span:last-child { white-space:nowrap; }
+.header-message-icon { position:relative;width:29px;height:29px;display:flex;align-items:center;justify-content:center; }
+.header-message-icon svg { width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.header-shortcut .notification-dot { top:-2px;right:-3px;border:0;width:9px;height:9px; }
 
 .notification {
     position: relative;
@@ -1855,23 +1831,29 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 <!-- HEADER -->
 <header class="header">
     <div class="header-balance" aria-label="Saldo akun">
-        <span class="header-balance-icon"><i class="fa-solid fa-wallet"></i></span>
-        <span class="header-balance-info">
-            <small>Saldo</small>
+        <div class="header-balance-line">
+            <span class="header-balance-icon"><i class="fa-solid fa-wallet"></i></span>
             <strong id="headerBalanceAmount">Rp0</strong>
-        </span>
+            <button class="header-eye-button" onclick="toggleBalance()" aria-label="Tampilkan atau sembunyikan saldo">
+                <i class="fa-regular fa-eye" id="headerEyeIcon"></i>
+            </button>
+        </div>
     </div>
-
-    <div class="header-right">
-        <button class="notification" onclick="showPage('notifications')" aria-label="Pesan">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
-            <span class="notification-dot hidden" id="headerNotificationDot"></span>
+    <nav class="header-shortcuts" aria-label="Menu cepat">
+        <button class="header-shortcut" onclick="navigate('deposit')">
+            <i class="fa-solid fa-circle-plus"></i><span>Deposit</span>
         </button>
-
-        <button class="profile-photo" onclick="navigate('profile')" aria-label="Profile">
-            N
+        <button class="header-shortcut" onclick="showPage('riwayat')">
+            <i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span>
         </button>
-    </div>
+        <button class="header-shortcut" onclick="navigate('nokos')">
+            <i class="fa-solid fa-mobile-screen-button"></i><span>Nokos</span>
+        </button>
+        <button class="header-shortcut header-message" onclick="showPage('notifications')" aria-label="Pesan">
+            <span class="header-message-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span class="notification-dot hidden" id="headerNotificationDot"></span></span>
+            <span>Pesan</span>
+        </button>
+    </nav>
 </header>
 
 <main class="container">
@@ -1879,40 +1861,6 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 <!-- ================= HOME PAGE ================= -->
 
 <div class="page active" id="homePage">
-
-    <section class="greeting">
-        <h2>Halo, Pengguna! 👋</h2>
-        <p>Selamat datang kembali di NARE PEDIA.</p>
-    </section>
-
-    <section class="balance-card">
-        <div class="balance-content">
-
-            <div class="balance-label">
-                Saldo Anda
-                <button class="eye-button" onclick="toggleBalance()" aria-label="Tampilkan atau sembunyikan saldo">
-                    <i class="fa-regular fa-eye" id="eyeIcon"></i>
-                </button>
-            </div>
-
-            <div class="balance-amount" id="balanceAmount">
-                Rp 150.000
-            </div>
-
-            <div class="balance-actions">
-                <button class="balance-btn deposit" onclick="navigate('deposit')">
-                    <i class="fa-solid fa-plus"></i>
-                    Deposit
-                </button>
-
-                <button class="balance-btn history" onclick="showPage('riwayat')">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                    Riwayat
-                </button>
-            </div>
-
-        </div>
-    </section>
 
     <!-- BANNER -->
     <section class="banner-section">
@@ -3271,8 +3219,6 @@ function updateDepositSummary() {
     });
     const balance = document.getElementById('depositCurrentBalance');
     if (balance) balance.textContent = formatRupiah(demoDepositBalance);
-    const homeBalance=document.getElementById('balanceAmount');
-    if(homeBalance&&balanceVisible)homeBalance.textContent=formatRupiah(demoDepositBalance);
     const headerBalance=document.getElementById('headerBalanceAmount');
     if(headerBalance)headerBalance.textContent=balanceVisible?formatRupiah(demoDepositBalance):'Rp •••••••';
     const createButton = document.getElementById('createDepositButton');
@@ -3383,23 +3329,13 @@ setInterval(() => {
 let balanceVisible = true;
 
 function toggleBalance() {
-    const amount = document.getElementById('balanceAmount');
-    const icon = document.getElementById('eyeIcon');
-
     balanceVisible = !balanceVisible;
-
     const headerBalance=document.getElementById('headerBalanceAmount');
-    if (balanceVisible) {
-        let sharedBalance=demoDepositBalance;
-        try{const stored=Number(localStorage.getItem('narePediaSharedBalance'));if(Number.isFinite(stored)&&stored>=0)sharedBalance=stored}catch(e){}
-        amount.textContent = formatRupiah(sharedBalance);
-        if(headerBalance)headerBalance.textContent=formatRupiah(sharedBalance);
-        icon.className = 'fa-regular fa-eye';
-    } else {
-        amount.textContent = 'Rp •••••••';
-        if(headerBalance)headerBalance.textContent='Rp •••••••';
-        icon.className = 'fa-regular fa-eye-slash';
-    }
+    const headerIcon=document.getElementById('headerEyeIcon');
+    let sharedBalance=demoDepositBalance;
+    try{const stored=Number(localStorage.getItem('narePediaSharedBalance'));if(Number.isFinite(stored)&&stored>=0)sharedBalance=stored}catch(e){}
+    if(headerBalance)headerBalance.textContent=balanceVisible?formatRupiah(sharedBalance):'Rp •••••••';
+    if(headerIcon)headerIcon.className=balanceVisible?'fa-regular fa-eye':'fa-regular fa-eye-slash';
 }
 
 /* ================= NOTIFIKASI ================= */
