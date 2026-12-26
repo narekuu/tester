@@ -1816,7 +1816,7 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 <!-- HEADER -->
 <header class="header">
     <a href="#" class="logo" onclick="showPage('home'); return false;">
-        <img src="https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png" alt="NARE PEDIA">
+        <img src="https://www.image2url.com/r2/default/images/1797962078698-c6f12223-7eb4-488a-bb1f-36d9265036f6.png" alt="NARE PEDIA">
     </a>
 
     <div class="header-right">
@@ -3420,7 +3420,7 @@ function nareNokosRequestNotificationPermission(){
 function nareNokosSystemNotification(title,description){
   if(!('Notification' in window)||Notification.permission!=='granted')return;
   try{
-    const note=new Notification(title,{body:description,icon:'https://www.image2url.com/r2/default/images/1795762742080-59989a6f-32b6-4f9e-a1d5-f1563d40d2d3.png',tag:'nare-pedia-'+Date.now()});
+    const note=new Notification(title,{body:description,icon:'https://www.image2url.com/r2/default/images/1797962075477-e55099cd-0012-462f-ac2d-e8b54b8bfd61.png',tag:'nare-pedia-'+Date.now()});
     note.onclick=()=>{window.focus();showPage('notifications');note.close()};
   }catch(e){}
 }
