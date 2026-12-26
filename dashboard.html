@@ -2087,6 +2087,34 @@ body.dark-theme #riwayatPage .status-stat-card {
     border:0 !important;
 }
 
+
+/* HEADER BALANCE: rapatkan nominal saldo dan tombol visibilitas */
+.header-balance-line { gap:4px !important; }
+.header-eye-button { margin-left:0 !important; padding:4px !important; }
+
+/* Transisi halus saat tema terang/gelap berganti */
+body,
+body .header,
+body .container,
+body .page,
+body .section-card,
+body .history-summary,
+body .history-filter-card,
+body .history-transaction,
+body .notification-card,
+body .bottom-nav,
+body .nav-bar,
+body .total-stat-card,
+body .status-stat-card,
+body .filter-tab,
+body .theme-toggle {
+    transition:background-color .32s ease,color .28s ease,border-color .32s ease,box-shadow .32s ease !important;
+}
+.theme-toggle svg {
+    transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .2s ease !important;
+}
+body.dark-theme .theme-toggle svg { transform:rotate(180deg); }
+
 </style>
 </head>
 
