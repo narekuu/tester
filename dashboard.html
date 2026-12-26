@@ -1968,6 +1968,14 @@ body.dark-theme .notification-card.unread {background:#1d3044 !important;border-
 body.dark-theme .transaction-item,
 body.dark-theme .history-transaction,
 body.dark-theme .nokos-history-table td {border-color:#29384b !important;}
+body.dark-theme .history-transaction {
+ background:#182436 !important;
+ color:#e5edf6 !important;
+ border:1px solid #29384b !important;
+}
+body.dark-theme .history-transaction-info h4 {color:#e5edf6 !important;}
+body.dark-theme .history-transaction-info p {color:#a5b4c5 !important;}
+body.dark-theme .history-transaction-price.minus {color:#e5edf6 !important;}
 body.dark-theme .header-shortcut span:last-child,
 body.dark-theme .section-heading h3,
 body.dark-theme .notification-title h2,
@@ -1978,8 +1986,13 @@ body.dark-theme .notice-content h4,
 body.dark-theme .history-transaction-info h4,
 body.dark-theme .nokos-history-card,
 body.dark-theme .profile-menu-item {color:#e5edf6 !important;}
-body.dark-theme .header-balance-icon {background:#29384b !important;color:#7dd3fc !important;}
-.header-balance-icon {width:48px !important;height:48px !important;font-size:23px !important;}
+body.dark-theme .header-balance-icon {background:transparent !important;color:#7dd3fc !important;}
+.header-balance-icon {
+ width:48px !important;height:48px !important;font-size:25px !important;
+ background:transparent !important;border:0 !important;border-radius:0 !important;
+ box-shadow:none !important;padding:0 !important;
+}
+.header-balance-icon i {font-size:25px !important;}
 .header-balance-icon i {font-size:23px !important;}
 .theme-toggle {
  width:38px !important;height:38px !important;padding:0 !important;
@@ -3510,16 +3523,25 @@ try{applyTheme(localStorage.getItem(NARE_THEME_KEY)||'light')}catch(e){applyThem
 
 /* SALDO */
 
+const NARE_BALANCE_VISIBILITY_KEY='narePediaBalanceVisible';
 let balanceVisible = true;
-
-function toggleBalance() {
-    balanceVisible = !balanceVisible;
+try {
+    const savedVisibility=localStorage.getItem(NARE_BALANCE_VISIBILITY_KEY);
+    if(savedVisibility==='false') balanceVisible=false;
+} catch(e) {}
+function renderHeaderBalanceVisibility(){
     const headerBalance=document.getElementById('headerBalanceAmount');
     const headerIcon=document.getElementById('headerEyeIcon');
     let sharedBalance=demoDepositBalance;
     try{const stored=Number(localStorage.getItem('narePediaSharedBalance'));if(Number.isFinite(stored)&&stored>=0)sharedBalance=stored}catch(e){}
     if(headerBalance)headerBalance.textContent=balanceVisible?formatRupiah(sharedBalance):'Rp •••••••';
     if(headerIcon)headerIcon.className=balanceVisible?'fa-regular fa-eye':'fa-regular fa-eye-slash';
+}
+
+function toggleBalance() {
+    balanceVisible = !balanceVisible;
+    try{localStorage.setItem(NARE_BALANCE_VISIBILITY_KEY,String(balanceVisible))}catch(e){}
+    renderHeaderBalanceVisibility();
 }
 
 /* ================= NOTIFIKASI ================= */
@@ -4153,6 +4175,7 @@ document.addEventListener('DOMContentLoaded', function() {
     nareNokosRenderNotifications();
     applyHistoryFilter();
     updateDepositSummary();
+    renderHeaderBalanceVisibility();
     nareRenderHomeRecentTransactions();
     restoreActiveDemoDeposit();
 });
