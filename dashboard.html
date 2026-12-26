@@ -482,12 +482,25 @@ a {
     background: white;
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 18px;
+    padding: 14px 18px;
+    min-height: 76px;
     display: flex;
-    align-items: center;
+    align-items: center !important;
     gap: 13px;
     box-shadow: var(--shadow);
     transition: .25s ease;
+}
+.help-card > .help-icon,
+.help-card > .help-content,
+.help-card > .help-arrow {
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+.help-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .help-icon {
