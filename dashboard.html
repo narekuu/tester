@@ -2033,6 +2033,34 @@ body.dark-theme .notification-card.unread {
  background:#1c2b40 !important;
 }
 
+
+/* RIWAYAT DARK MODE: paksa card transaksi dan wrapper tanpa lapisan putih/transparan */
+body.dark-theme .history-transactions,
+body.dark-theme #historyTransactions {
+ background:transparent !important;
+ background-color:transparent !important;
+ background-image:none !important;
+ border:0 !important;
+ box-shadow:none !important;
+}
+body.dark-theme #historyTransactions > .history-transaction,
+body.dark-theme .history-transactions > .history-transaction,
+body.dark-theme button.history-transaction {
+ background-color:#182436 !important;
+ background-image:none !important;
+ border:0 !important;
+ box-shadow:none !important;
+ outline:none !important;
+}
+body.dark-theme button.history-transaction:hover,
+body.dark-theme button.history-transaction:focus,
+body.dark-theme button.history-transaction:active {
+ background-color:#182436 !important;
+ background-image:none !important;
+ box-shadow:none !important;
+ outline:none !important;
+}
+
 </style>
 </head>
 
