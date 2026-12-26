@@ -72,6 +72,51 @@ a {
 }
 .header-balance-line strong { color:var(--dark);font-size:15px;font-weight:800;white-space:nowrap; }
 .header-eye-button { background:transparent;color:var(--blue);font-size:14px;padding:5px;display:flex;align-items:center; }
+.theme-toggle {
+    width:38px;height:38px;flex:0 0 38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:#eaf8fb;color:var(--blue);font-size:16px;
+    transition:transform .2s ease,background .2s ease;
+}
+.theme-toggle:active { transform:scale(.92); }
+body.dark-theme {
+    --dark:#f1f5f9;--text:#e5edf6;--muted:#a5b4c5;
+    --bg:#101827;--white:#182436;--border:#29384b;
+    --shadow:0 5px 22px rgba(0,0,0,.22);
+    color-scheme:dark;
+}
+body.dark-theme .header,
+body.dark-theme .header-shortcuts-outside,
+body.dark-theme .transaction-list,
+body.dark-theme .announcement,
+body.dark-theme .notification-list,
+body.dark-theme .modal-card,
+body.dark-theme .profile-card,
+body.dark-theme .deposit-card,
+body.dark-theme .history-card,
+body.dark-theme .nokos-card,
+body.dark-theme .section-card {
+    background:#182436;color:var(--text);border-color:var(--border);
+}
+body.dark-theme .header-balance-line strong,
+body.dark-theme .section-heading h3,
+body.dark-theme .transaction-info h4,
+body.dark-theme .announcement,
+body.dark-theme .header-shortcut span:last-child { color:var(--text); }
+body.dark-theme .theme-toggle { background:#29384b;color:#facc15; }
+body.dark-theme .header-balance-icon { background:#29384b;color:#7dd3fc; }
+body.dark-theme input,body.dark-theme select,body.dark-theme textarea {
+    background:#101827;color:#e5edf6;border-color:#35465c;
+}
+body.dark-theme .bottom-nav,body.dark-theme .navbar,body.dark-theme .nav-bar {
+    background:#182436;border-color:#29384b;
+}
+body.dark-theme .notification-dot { border-color:#182436; }
+body.dark-theme .banner-wrapper { background:#182436; }
+body.dark-theme .status.pending { background:#49391c;color:#f5c76b; }
+body.dark-theme .status.success { background:#153b32;color:#70d6ad; }
+body.dark-theme .status.failed { background:#48272d;color:#ff9ba5; }
+
 .header-shortcuts-outside {
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
     margin:0 0 25px;padding:17px 10px;background:#fff;border:1px solid var(--border);
@@ -1844,7 +1889,9 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
             </button>
         </div>
     </div>
-
+    <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Ganti tema terang atau gelap" title="Ganti tema">
+        <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+    </button>
 </header>
 
 <main class="container">
@@ -3326,6 +3373,25 @@ setInterval(() => {
     updateInvoiceCountdown();
 }, 1000);
 
+/* TEMA TERANG / GELAP */
+const NARE_THEME_KEY='narePediaTheme';
+function applyTheme(theme){
+    const dark=theme==='dark';
+    document.body.classList.toggle('dark-theme',dark);
+    const icon=document.getElementById('themeToggleIcon');
+    const button=document.getElementById('themeToggle');
+    if(icon)icon.className=dark?'fa-solid fa-sun':'fa-solid fa-moon';
+    if(button)button.setAttribute('aria-label',dark?'Gunakan tema terang':'Gunakan tema gelap');
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute('content',dark?'#101827':'#39a7c4');
+}
+function toggleTheme(){
+    const next=document.body.classList.contains('dark-theme')?'light':'dark';
+    try{localStorage.setItem(NARE_THEME_KEY,next)}catch(e){}
+    applyTheme(next);
+}
+try{applyTheme(localStorage.getItem(NARE_THEME_KEY)||'light')}catch(e){applyTheme('light')}
+
 /* SALDO */
 
 let balanceVisible = true;
@@ -3977,6 +4043,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Sinkronkan data lintas tab: saldo, deposit, transaksi Nokos, dan notifikasi.
 window.addEventListener('storage',event=>{
+  if(event.key===NARE_THEME_KEY){applyTheme(event.newValue||'light');return}
   if(event.key===NARE_NOKOS_NOTIFICATIONS_KEY){try{const incoming=JSON.parse(event.newValue||'[]');if(Array.isArray(incoming)){nareNokosNotifications=incoming;nareNokosRenderNotifications()}}catch(e){}}
   if(event.key===NARE_NOKOS_STORAGE){try{const incoming=JSON.parse(event.newValue||'[]');if(Array.isArray(incoming)){nareNokosTransactions=incoming;nareReconcileActivityNotifications();nareRenderUnifiedHistory();nareNokosRenderNotifications();if(nareNokosCurrentDetailId){const t=nareNokosTransactions.find(x=>x.id===nareNokosCurrentDetailId);if(t)nareNokosRenderDetail(t)}if(document.getElementById('nareNokosHistoryView').style.display!=='none')nareNokosRenderHistory()}}catch(e){}}
   if(event.key===ACTIVE_DEPOSIT_STORAGE_KEY){try{const incoming=JSON.parse(event.newValue||'[]');demoDepositInvoices=Array.isArray(incoming)?incoming:[];updateActiveDepositCard()}catch(e){}}
