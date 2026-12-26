@@ -2115,6 +2115,22 @@ body .theme-toggle {
 }
 body.dark-theme .theme-toggle svg { transform:rotate(180deg); }
 
+
+/* Efek pergantian tema menyebar dari tombol tema */
+@keyframes nareThemeReveal {
+    from { clip-path:circle(0 at var(--theme-origin-x, 50%) var(--theme-origin-y, 50%)); }
+    to { clip-path:circle(150vmax at var(--theme-origin-x, 50%) var(--theme-origin-y, 50%)); }
+}
+::view-transition-group(root) { animation-duration:.68s; }
+::view-transition-old(root) { animation:none; z-index:1; }
+::view-transition-new(root) {
+    animation:nareThemeReveal .68s cubic-bezier(.22,.75,.25,1) both;
+    z-index:2;
+}
+@media (prefers-reduced-motion:reduce) {
+    ::view-transition-group(root),::view-transition-new(root) { animation-duration:.01ms !important; }
+}
+
 </style>
 </head>
 
@@ -3630,7 +3646,18 @@ function applyTheme(theme){
 function toggleTheme(){
     const next=document.body.classList.contains('dark-theme')?'light':'dark';
     try{localStorage.setItem(NARE_THEME_KEY,next)}catch(e){}
-    applyTheme(next);
+    const button=document.getElementById('themeToggle');
+    if(button){
+        const rect=button.getBoundingClientRect();
+        document.documentElement.style.setProperty('--theme-origin-x',(rect.left+rect.width/2)+'px');
+        document.documentElement.style.setProperty('--theme-origin-y',(rect.top+rect.height/2)+'px');
+    }
+    /* Reveal tema baru bermula tepat dari ikon tombol tema. */
+    if(document.startViewTransition){
+        document.startViewTransition(()=>applyTheme(next));
+    }else{
+        applyTheme(next);
+    }
 }
 try{applyTheme(localStorage.getItem(NARE_THEME_KEY)||'light')}catch(e){applyTheme('light')}
 
