@@ -124,6 +124,11 @@ a {
 .notification:active {
     transform: scale(.88);
 }
+.header-message-emoji {
+    font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    font-size: 19px;
+    line-height: 1;
+}
 
 .notification-dot {
     position: absolute;
@@ -1855,7 +1860,7 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 
     <div class="header-right">
         <button class="notification" onclick="showPage('notifications')" aria-label="Pesan">
-            <i class="fa-regular fa-message"></i>
+            <span class="header-message-emoji" aria-hidden="true">✉️</span>
             <span class="notification-dot hidden" id="headerNotificationDot"></span>
         </button>
 
