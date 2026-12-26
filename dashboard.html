@@ -2002,6 +2002,37 @@ body.dark-theme .header-balance-icon {background:transparent !important;color:#7
 .theme-toggle svg {width:23px;height:23px;display:block;}
 body.dark-theme .theme-toggle {color:#facc15 !important;}
 
+
+/* Bersihkan lapisan/card terang yang masih tersisa pada mode gelap */
+body.dark-theme .history-transaction,
+body.dark-theme .notification-card,
+body.dark-theme .notification-card.unread,
+body.dark-theme .empty-notification {
+ background:#182436 !important;
+ background-image:none !important;
+ border:1px solid #29384b !important;
+ box-shadow:none !important;
+ outline:0 !important;
+ color:#e5edf6 !important;
+}
+body.dark-theme .history-transaction::before,
+body.dark-theme .history-transaction::after,
+body.dark-theme .notification-card::before,
+body.dark-theme .notification-card::after {
+ content:none !important;
+ display:none !important;
+}
+body.dark-theme .history-transactions,
+body.dark-theme .notification-list {
+ background:transparent !important;
+ background-image:none !important;
+ border:0 !important;
+ box-shadow:none !important;
+}
+body.dark-theme .notification-card.unread {
+ background:#1c2b40 !important;
+}
+
 </style>
 </head>
 
