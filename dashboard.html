@@ -53,35 +53,40 @@ a {
 /* HEADER */
 
 .header {
-    background: linear-gradient(135deg,#168eb5,#168fe0);
-    padding: 19px 6% 17px;
-    display: block;
+    background: white;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 4px 16px rgba(22,142,181,.13);
-    color: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.035);
 }
-.header-balance { display:flex; align-items:center; min-width:0; color:#fff; }
-.header-balance-line { display:flex; align-items:center; gap:10px; min-width:0; }
+.header-balance { display:flex;align-items:center;min-width:0;color:var(--dark); }
+.header-balance-line { display:flex;align-items:center;gap:9px;min-width:0; }
 .header-balance-icon {
-    width:31px;height:31px;flex-shrink:0;border-radius:50%;
-    background:rgba(255,255,255,.95);color:#168eb5;
-    display:flex;align-items:center;justify-content:center;font-size:14px;
+    width:38px;height:38px;flex-shrink:0;border-radius:12px;
+    background:#eaf8fb;color:var(--blue);display:flex;align-items:center;
+    justify-content:center;font-size:16px;
 }
-.header-balance-line strong { color:#fff;font-size:23px;font-weight:750;white-space:nowrap;letter-spacing:-.5px; }
-.header-eye-button { background:transparent;color:#fff;font-size:15px;padding:5px;display:flex;align-items:center; }
-.header-shortcuts { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px; }
+.header-balance-line strong { color:var(--dark);font-size:15px;font-weight:800;white-space:nowrap; }
+.header-eye-button { background:transparent;color:var(--blue);font-size:14px;padding:5px;display:flex;align-items:center; }
+.header-shortcuts-outside {
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+    margin:0 0 25px;padding:17px 10px;background:#fff;border:1px solid var(--border);
+    border-radius:16px;box-shadow:var(--shadow);
+}
 .header-shortcut {
-    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:7px;min-width:0;background:transparent;color:#fff;padding:3px 2px;
-    font-size:12px;font-weight:600;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:7px;min-width:0;background:transparent;color:var(--blue);padding:3px 2px;
+    font-size:11px;font-weight:650;
 }
-.header-shortcut>i { font-size:25px;line-height:1.2; }
-.header-shortcut span:last-child { white-space:nowrap; }
-.header-message-icon { position:relative;width:29px;height:29px;display:flex;align-items:center;justify-content:center; }
-.header-message-icon svg { width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
-.header-shortcut .notification-dot { top:-2px;right:-3px;border:0;width:9px;height:9px; }
+.header-shortcut>i { font-size:23px;line-height:1.2; }
+.header-shortcut span:last-child { color:var(--text);white-space:nowrap; }
+.header-message-icon { position:relative;width:26px;height:26px;display:flex;align-items:center;justify-content:center; }
+.header-message-icon svg { width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+.header-shortcut .notification-dot { top:-2px;right:-3px;border:0;width:9px;height:9px;background:#ff6262; }
 
 .notification {
     position: relative;
@@ -1839,21 +1844,13 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
             </button>
         </div>
     </div>
-    <nav class="header-shortcuts" aria-label="Menu cepat">
-        <button class="header-shortcut" onclick="navigate('deposit')">
-            <i class="fa-solid fa-circle-plus"></i><span>Deposit</span>
+    <div class="header-right">
+        <button class="notification" onclick="showPage('notifications')" aria-label="Pesan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+            <span class="notification-dot hidden" id="headerNotificationDot"></span>
         </button>
-        <button class="header-shortcut" onclick="showPage('riwayat')">
-            <i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span>
-        </button>
-        <button class="header-shortcut" onclick="navigate('nokos')">
-            <i class="fa-solid fa-mobile-screen-button"></i><span>Nokos</span>
-        </button>
-        <button class="header-shortcut header-message" onclick="showPage('notifications')" aria-label="Pesan">
-            <span class="header-message-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span class="notification-dot hidden" id="headerNotificationDot"></span></span>
-            <span>Pesan</span>
-        </button>
-    </nav>
+        <button class="profile-photo" onclick="navigate('profile')" aria-label="Profile">N</button>
+    </div>
 </header>
 
 <main class="container">
@@ -1861,6 +1858,17 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 <!-- ================= HOME PAGE ================= -->
 
 <div class="page active" id="homePage">
+
+    <!-- MENU CEPAT DI BAWAH HEADER -->
+    <nav class="header-shortcuts-outside" aria-label="Menu cepat">
+        <button class="header-shortcut" onclick="navigate('deposit')"><i class="fa-solid fa-circle-plus"></i><span>Deposit</span></button>
+        <button class="header-shortcut" onclick="showPage('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i><span>Riwayat</span></button>
+        <button class="header-shortcut" onclick="navigate('nokos')"><i class="fa-solid fa-mobile-screen-button"></i><span>Nokos</span></button>
+        <button class="header-shortcut" onclick="showPage('notifications')" aria-label="Pesan">
+            <span class="header-message-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="m3 6 9 7 9-7"></path></svg><span class="notification-dot hidden" id="homeMessageDot"></span></span>
+            <span>Pesan</span>
+        </button>
+    </nav>
 
     <!-- BANNER -->
     <section class="banner-section">
