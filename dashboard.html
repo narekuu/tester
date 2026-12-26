@@ -1844,13 +1844,7 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
             </button>
         </div>
     </div>
-    <div class="header-right">
-        <button class="notification" onclick="showPage('notifications')" aria-label="Pesan">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
-            <span class="notification-dot hidden" id="headerNotificationDot"></span>
-        </button>
-        <button class="profile-photo" onclick="navigate('profile')" aria-label="Profile">N</button>
-    </div>
+
 </header>
 
 <main class="container">
@@ -3480,11 +3474,10 @@ function updateNotificationSummary() {
         card => card.dataset.read === 'false'
     ).length;
 
-    const headerDot = document.getElementById('headerNotificationDot');
+    const homeDot = document.getElementById('homeMessageDot');
 
-    if (headerDot) {
-        headerDot.textContent = '';
-        headerDot.classList.toggle('hidden', unreadCount === 0);
+    if (homeDot) {
+        homeDot.classList.toggle('hidden', unreadCount === 0);
     }
 
     applyNotificationFilter();
