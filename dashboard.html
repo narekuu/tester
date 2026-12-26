@@ -111,23 +111,27 @@ a {
     position: relative;
     width: 39px;
     height: 39px;
-    border-radius: 12px;
-    background: #f2f9fb;
+    border-radius: 0;
+    background: transparent;
     color: var(--blue);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
     transition: .25s ease;
+}
+.notification svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .notification:active {
     transform: scale(.88);
-}
-.header-message-emoji {
-    font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-    font-size: 19px;
-    line-height: 1;
 }
 
 .notification-dot {
@@ -1860,7 +1864,7 @@ button:focus,button:focus-visible,a:focus,a:focus-visible,[role="button"]:focus,
 
     <div class="header-right">
         <button class="notification" onclick="showPage('notifications')" aria-label="Pesan">
-            <span class="header-message-emoji" aria-hidden="true">✉️</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
             <span class="notification-dot hidden" id="headerNotificationDot"></span>
         </button>
 
