@@ -487,6 +487,37 @@ body.dark-theme .status.failed { background:#48272d;color:#ff9ba5; }
     background: #fff0f0;
 }
 
+/* HOME INFO RUNNING TEXT */
+.home-info-ticker{
+    display:flex;align-items:center;gap:12px;
+    width:100%;margin:0 0 14px;padding:11px 13px;
+    overflow:hidden;background:#fff;border:1px solid var(--border);
+    border-radius:12px;box-shadow:var(--shadow);
+}
+.home-info-ticker-label{
+    display:flex;align-items:center;gap:7px;flex:0 0 auto;
+    color:#168eb5;font-size:11px;font-weight:800;white-space:nowrap;
+}
+.home-info-ticker-window{flex:1;min-width:0;overflow:hidden}
+.home-info-ticker-track{
+    display:flex;width:max-content;align-items:center;
+    animation:homeInfoTickerMove 24s linear infinite;
+}
+.home-info-ticker-track span{
+    flex:0 0 auto;padding-right:48px;
+    color:var(--text);font-size:11px;font-weight:600;white-space:nowrap;
+}
+.home-info-ticker:hover .home-info-ticker-track{animation-play-state:paused}
+@keyframes homeInfoTickerMove{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+body.dark-theme .home-info-ticker{background:#182436;border-color:#29384b;box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+    .home-info-ticker-track{animation:none}
+    .home-info-ticker-window{overflow-x:auto}
+}
+
 /* ANNOUNCEMENT */
 
 .announcement {
@@ -2156,6 +2187,11 @@ body.dark-theme .theme-toggle svg { transform:rotate(180deg); }
 
 <main class="container">
 
+<div class="home-info-ticker" role="status" aria-label="Informasi terbaru">
+    <span class="home-info-ticker-label"><i class="fa-solid fa-bullhorn"></i> Informasi Terbaru</span>
+    <div class="home-info-ticker-window"><div class="home-info-ticker-track"><span>Selamat Datang di NARE PEDIA! Terima kasih telah menggunakan layanan NARE PEDIA. Nikmati pengalaman transaksi digital yang mudah dan praktis.</span><span aria-hidden="true">Selamat Datang di NARE PEDIA! Terima kasih telah menggunakan layanan NARE PEDIA. Nikmati pengalaman transaksi digital yang mudah dan praktis.</span></div></div>
+</div>
+
 <!-- ================= HOME PAGE ================= -->
 
 <div class="page active" id="homePage">
@@ -2204,26 +2240,6 @@ body.dark-theme .theme-toggle svg { transform:rotate(180deg); }
         </div>
 
         <div class="transaction-list" id="homeRecentTransactions"></div>/div>
-    </section>
-
-    <!-- INFORMASI -->
-    <section class="section">
-        <div class="section-heading">
-            <h3>Informasi Terbaru</h3>
-            <a href="#" onclick="showPage('notifications'); return false;">Lihat Semua</a>
-        </div>
-
-        <div class="announcement">
-            <div class="announcement-icon">
-                <i class="fa-solid fa-bullhorn"></i>
-            </div>
-
-            <div class="announcement-content">
-                <h4>Selamat Datang di NARE PEDIA!</h4>
-                <p>Terima kasih telah menggunakan layanan NARE PEDIA. Nikmati pengalaman transaksi digital yang mudah dan praktis.</p>
-                <span>23 Desember 2026</span>
-            </div>
-        </div>
     </section>
 
     <!-- BANTUAN -->
