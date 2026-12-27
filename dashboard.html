@@ -489,6 +489,7 @@ body.dark-theme .status.failed { background:#48272d;color:#ff9ba5; }
 
 /* HOME INFO RUNNING TEXT */
 .home-info-ticker{
+    cursor:pointer;
     display:flex;align-items:center;gap:12px;
     width:100%;margin:0 0 14px;padding:11px 13px;
     overflow:hidden;background:#fff;border:1px solid var(--border);
@@ -2187,7 +2188,7 @@ body.dark-theme .theme-toggle svg { transform:rotate(180deg); }
 
 <main class="container">
 
-<div class="home-info-ticker" role="status" aria-label="Informasi terbaru">
+<div class="home-info-ticker" role="button" tabindex="0" aria-label="Buka informasi terbaru" onclick="openHomeInfoModal()" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();openHomeInfoModal()}">
     <span class="home-info-ticker-label"><i class="fa-solid fa-bullhorn"></i> Informasi Terbaru</span>
     <div class="home-info-ticker-window"><div class="home-info-ticker-track"><span>Selamat Datang di NARE PEDIA! Terima kasih telah menggunakan layanan NARE PEDIA. Nikmati pengalaman transaksi digital yang mudah dan praktis.</span><span aria-hidden="true">Selamat Datang di NARE PEDIA! Terima kasih telah menggunakan layanan NARE PEDIA. Nikmati pengalaman transaksi digital yang mudah dan praktis.</span></div></div>
 </div>
@@ -2873,6 +2874,17 @@ body.dark-theme .theme-toggle svg { transform:rotate(180deg); }
 </div>
 
 </main>
+
+<!-- ================= MODAL INFORMASI TERBARU ================= -->
+<div class="modal-overlay" id="homeInfoModal" onclick="closeHomeInfoOutside(event)">
+    <div class="modal-card">
+        <div class="modal-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <h3>Selamat Datang di NARE PEDIA!</h3>
+        <p>Terima kasih telah menggunakan layanan NARE PEDIA. Nikmati pengalaman transaksi digital yang mudah dan praktis.</p>
+        <span class="modal-time">Informasi Terbaru</span>
+        <button class="modal-close" type="button" onclick="closeHomeInfoModal()">Mengerti</button>
+    </div>
+</div>
 
 <!-- ================= MODAL DETAIL NOTIFIKASI ================= -->
 
@@ -3898,6 +3910,17 @@ function markAllRead() {
     nareNokosNotifications.forEach(item=>item.read=true);
     nareNokosSaveNotifications();
     updateNotificationSummary();
+}
+
+/* POPUP INFORMASI TERBARU */
+function openHomeInfoModal(){
+    document.getElementById('homeInfoModal').classList.add('show');
+}
+function closeHomeInfoModal(){
+    document.getElementById('homeInfoModal').classList.remove('show');
+}
+function closeHomeInfoOutside(event){
+    if(event.target.id==='homeInfoModal') closeHomeInfoModal();
 }
 
 /* DETAIL NOTIFIKASI */
