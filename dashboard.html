@@ -487,6 +487,13 @@ body.dark-theme .status.failed { background:#48272d;color:#ff9ba5; }
     background: #fff0f0;
 }
 
+/* Sembunyikan header, running text, dan navigasi saat membuka Pesan */
+body.notifications-view-active > header.header,
+body.notifications-view-active .home-info-ticker,
+body.notifications-view-active nav.bottom-nav {
+    display:none !important;
+}
+
 /* HOME INFO RUNNING TEXT */
 .home-info-ticker{
     cursor:pointer;
@@ -3017,6 +3024,7 @@ body.dark-theme .theme-toggle svg { transform:rotate(180deg); }
 /* ================= NAVIGASI HALAMAN ================= */
 
 function showPage(page) {
+    document.body.classList.toggle('notifications-view-active', page === 'notifications');
     closeDepositInvoice();
     document.querySelectorAll('.page').forEach(element => {
         element.classList.remove('active');
